@@ -7,21 +7,5 @@
       "window": 60
     }
   },
-  "failures": {
-    "Court dockets: all filings": {
-      "count": 1,
-      "last_error": "EVOX v. Midjourney: HTTP 429",
-      "since": "2026-12-01"
-    },
-    "Court dockets: rulings": {
-      "count": 1,
-      "last_error": "EVOX v. Midjourney: HTTP 429",
-      "since": "2026-12-01"
-    },
-    "EDGAR: Form D naming a partner": {
-      "count": 1,
-      "last_error": "Bridge Neurotech: SEC returned HTTP 500 for https://efts.sec.gov/LATEST/search-index?q=%22Bridge+Neurotech%22&forms=D&dateRange=custom&startdt=2026-11-18&enddt=2026-12-01",
-      "since": "2026-12-01"
-    }
-  }
+  "failures": {}
 }
