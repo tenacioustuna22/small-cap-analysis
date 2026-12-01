@@ -318,7 +318,7 @@ remaining contracted revenue. That figure gives 2026's actual Midjourney revenue
 | Sonic Incytes | Liver assessment (Velacur ONE, FDA 510(k) K251728, letter 2025-06-26) | by Feb 2025 | none | unknown. 2026-11-19: multi-year partnership with Madrigal Pharmaceuticals, no terms (Business Wire). Whether Velacur ONE uses Butterfly's chip is not confirmed; if it does, it is a partner product on sale (watch report 2026-11-20) |
 | Aleph Neuro | Brain imaging and interface research lab | by June 2026 | none | Published brain images in June 2026 |
 | Merge Labs | Ultrasound brain-computer interface; backed by Sam Altman (Digital Health News) | release 2026-09-01 | Multi-year; "upfront and milestone-based license payments, hardware purchase commitments and technology access fees", plus royalties on future sales. Butterfly is its exclusive chip-ultrasound partner but may license others in the field. No amounts, and no 8-K | "a big contributor" in Q3 2026 (CFO) |
-| Bridge Neurotech | Non-invasive brain-computer interface | agreement dated 2026-10-06 | Multi-year R&D; license, hardware purchase commitment and milestones. It raised $13.5M (TheNextWeb), so it can't pay much | Contributed in Q3 (CEO) |
+| Bridge Neurotech | Non-invasive brain-computer interface | announced 2026-10-06, when Bridge "emerged from stealth" (founded 2026). No signing date given; it earned Q3 revenue, so signed by 2026-09-30 | Multi-year R&D; license, hardware purchase commitment and milestones. It raised $13.5M (TheNextWeb), so it can't pay much | Contributed in Q3 (CEO) |
 | A third BCI partner | unknown | Q3 2026 | none, still in stealth | unknown |
 | The rest (to reach 12, CEO 2026-12-01) | unknown, 6 in stealth | | | |
 
@@ -892,13 +892,23 @@ in Events & Presentations on BFLY's investor site. Check quotes there before cit
      another BCI company developing a novel application, and another pursuing a wearable for one
      of the most common areas of women's health" (Motley Fool transcript, verbatim part). The Merge
      release (2026-09-01) says only "today announced", with no signing date.
-   - **Either reading gives 13, not 14:**
-     - If the Q2 BCI partner was Merge, then Bridge and the stealth partner are new since July.
-     - If it was the stealth partner, then Merge and Bridge are new.
-     - 14 needs four brain-interface signings in 2026. The Q3 release's "added three BCI partners"
-       reads more like a year-to-date total.
-   - So the likely gap against the CEO's 12 is one partner (estimate). Net additions since July are
-     1, against about 5 in the first ten months of 2026.
+   - **No partner was signed after Q3 ended.** The CEO said Merge and Bridge "Both contributed to
+     Embedded revenue in the quarter" (Q3 call, verified), so both were signed by 2026-09-30.
+     Bridge's 2026-10-06 date is only its announcement; the release gives no signing date.
+   - **The only firm constraint:** Q2 added one BCI partner (verbatim, above). The 11 counts
+     signings to the end of Q2.
+   - **Two readings fit the evidence, and it can't tell them apart:**
+     - *Overlapping counts, no one left (owner's reading, 2026-12-01).* Two of the three "added" BCI
+       partners were already in the 11: one signed in Q2, one signed earlier but announced in Q3.
+       The Q3 release counts by announcement ("including the announcements of Merge Labs and
+       Bridge Neurotech in the third quarter"). Merge has been public since January 2026; Bridge
+       was founded in 2026 and stayed in stealth until October. The company's counts are loose:
+       "eight or nine" in February, a ninth "as of April", then two in Q2 for 11. No partner
+       leaving has been disclosed.
+     - *A partner left or is counted with another.* One or two of the three are new since Q2, and
+       one partner dropped out of the count (for example Forest merged into Merge).
+   - **Either way net additions since the end of Q2 are 1**, against about 5 in the first ten
+     months of 2026. Under the first reading that 1 is also the only new signing since June.
    - Merge's Q3 revenue (if it is the over-10% customer, our inference) doesn't date the signing.
      Q3 runs from July 1, and an upfront license fee would be booked at signing even in September.
    - "Four neurotechnology BCI companies now" (Q2 call): a tool's summary of the transcript puts

@@ -19,8 +19,9 @@ from outside the filings.
 
 No new filed figures. What it changes (working in [BFLY_detail.md](BFLY_detail.md)):
 - **12 Embedded partners, 6 public and 6 in stealth.** That is net +1 since July's 11 (our "about
-  14" was an inference). Seven are named publicly, so one may no longer be counted. Merge Labs spun
-  out of Forest Neurotech, which may explain it. Ask IR.
+  14" was an inference). Whether anyone left is unclear: the company counts partners loosely and by
+  announcement, and no departure has been disclosed. Seven are named publicly; Merge Labs spun out
+  of Forest Neurotech, so they may count as one. Ask IR.
 - **Only Midjourney is in the top of three exclusivity tiers.** That confirms the concentration.
 - **CFO: start 2027 Embedded from 2026 ÷ 4 a quarter, with growth on top** (unquantified, likely
   vague on purpose). 2026 is about $36-39M (estimate). Our base ($41M) needs about +5-14%, the bull

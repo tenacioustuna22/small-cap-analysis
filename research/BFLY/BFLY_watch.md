@@ -69,7 +69,7 @@ in the format at the bottom. Baselines are as of **2026-11-18** unless the item 
   - Partner announcements (see W2).
 - **Baseline:**
   - **Named partners:** Midjourney (Nov 2025), Forest Neurotech (Oct 2023), Mendaera (Dec 2023),
-    Sonic Incytes, Aleph Neuro, Merge Labs (release 2026-09-01), Bridge Neurotech (2026-10-06),
+    Sonic Incytes, Aleph Neuro, Merge Labs (release 2026-09-01), Bridge Neurotech (announced 2026-10-06; signed by 2026-09-30, as it earned Q3 revenue),
     and one brain-interface partner still in stealth.
   - **Partner count (as of 2026-12-01):** 12 partners, 6 public and 6 in stealth. This is what the
     CEO said at the Evercore Healthcare Conference fireside chat on 2026-12-01 (the owner's notes;
