@@ -887,10 +887,22 @@ in Events & Presentations on BFLY's investor site. Check quotes there before cit
 1. **Partner count: 11 in July, 12 now.**
    - Our "about 14" after Q3 was our own inference from "added three BCI partners". The company
      never gave a total, so 14 → 12 does not show that two partners left.
-   - Known additions since the July count of 11: Bridge (agreement dated 2026-10-06) and probably
-     Merge (release 2026-09-01). If Merge was the Q2 "another BCI company", only Bridge and the
-     stealth partner are new. Either way, net additions since July are 1, against about 5 in the
-     first ten months of 2026.
+   - **The Q2 call already counted one unnamed BCI partner in the 11.** CEO, 2026-07-30: "we've
+     signed two more Embedded partnerships in the second quarter, bringing the total to 11 ... One,
+     another BCI company developing a novel application, and another pursuing a wearable for one
+     of the most common areas of women's health" (Motley Fool transcript, verbatim part). The Merge
+     release (2026-09-01) says only "today announced", with no signing date.
+   - **Either reading gives 13, not 14:**
+     - If the Q2 BCI partner was Merge, then Bridge and the stealth partner are new since July.
+     - If it was the stealth partner, then Merge and Bridge are new.
+     - 14 needs four brain-interface signings in 2026. The Q3 release's "added three BCI partners"
+       reads more like a year-to-date total.
+   - So the likely gap against the CEO's 12 is one partner (estimate). Net additions since July are
+     1, against about 5 in the first ten months of 2026.
+   - Merge's Q3 revenue (if it is the over-10% customer, our inference) doesn't date the signing.
+     Q3 runs from July 1, and an upfront license fee would be booked at signing even in September.
+   - "Four neurotechnology BCI companies now" (Q2 call): a tool's summary of the transcript puts
+     this in the context of Garden, the app program, not Embedded. Not verbatim, so unresolved.
    - **Named publicly: 7, not 6.** Midjourney, Forest, Mendaera, Sonic Incytes, Aleph, Merge and
      Bridge.
    - **One possible reconciliation: Merge Labs spun out of Forest Neurotech.** Forest's co-founders
