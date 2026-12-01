@@ -320,7 +320,7 @@ remaining contracted revenue. That figure gives 2026's actual Midjourney revenue
 | Merge Labs | Ultrasound brain-computer interface; backed by Sam Altman (Digital Health News) | release 2026-09-01 | Multi-year; "upfront and milestone-based license payments, hardware purchase commitments and technology access fees", plus royalties on future sales. Butterfly is its exclusive chip-ultrasound partner but may license others in the field. No amounts, and no 8-K | "a big contributor" in Q3 2026 (CFO) |
 | Bridge Neurotech | Non-invasive brain-computer interface | agreement dated 2026-10-06 | Multi-year R&D; license, hardware purchase commitment and milestones. It raised $13.5M (TheNextWeb), so it can't pay much | Contributed in Q3 (CEO) |
 | A third BCI partner | unknown | Q3 2026 | none, still in stealth | unknown |
-| The rest (to reach 11-14) | unknown | | | |
+| The rest (to reach 12, CEO 2026-12-01) | unknown, 6 in stealth | | | |
 
 **How BFLY earns from partners.** The deals use the same building blocks:
 1. **An upfront or engineering fee.** Reported over the development period.
@@ -773,7 +773,8 @@ Transcript quotes went through a fetch tool. Check them against the replays befo
   - the ninth signed in April
   - 11 in July: the Q2 additions were "another BCI company" and a women's-health wearable
   - three brain-interface partners added in Q3 (Merge Labs, Bridge Neurotech, one in stealth),
-    for about 14.
+    for about 14 by our arithmetic (11 + 3). The company gave no total; the CEO said 12 on
+    2026-12-01 (see "Evercore fireside chat").
   - "four neurotechnology BCI companies now" (Q2 call).
 - **Pipeline:**
   - "an active pipeline of some of the largest technology and healthcare companies in the world"
