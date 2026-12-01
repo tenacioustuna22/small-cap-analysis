@@ -868,8 +868,10 @@ in Events & Presentations on BFLY's investor site. Check quotes there before cit
   (inbound). A B2B sales team is now being built.
 - **Three tiers of exclusivity** for partners. Midjourney is the only one at the third, top tier.
   The owner doesn't recall how the tiers are defined (check the replay).
-- **CFO on modeling Embedded:** take the 2026 figure and divide by 4 per quarter, so 2027 about flat.
-  Revenue should be smooth, not lumpy, as it shifts from contracts to selling products.
+- **CFO on modeling Embedded:** take the 2026 figure and divide by 4 per quarter as the starting
+  point, and he expects growth on top of that. He gave no growth figure; the owner's read is that
+  he kept it vague on purpose. Revenue should be smooth, not lumpy, as it shifts from contracts to
+  selling products.
 - **Product claims:** the fourth-generation probe has the best image quality of any probe. A
   semiconductor scanner can be improved in software after launch; a crystal (piezoelectric) one
   can't, and tech companies find that "addicting".
@@ -910,25 +912,36 @@ in Events & Presentations on BFLY's investor site. Check quotes there before cit
 4. **The CFO's 2027 Embedded figure (estimate):**
    - 2026 Embedded: $27.6M in the first nine months (Q3 2026 10-Q), plus Q4. Q4 total is guided at
      $31-34M; with Core at about $21.5-24M, Q4 Embedded is about $8-11M. That gives about $36-39M
-     for 2026, or about $9-10M a quarter.
-   - That is about our base case for 2027 ($41M), above the bear ($28M) and well below the bull
-     ($53M).
-   - It is a little below "the space we are in now" (about $11M a quarter, Q3 2026 call).
-   - Core for 2026 is about $86-88M ($64.2M plus Q4). At 6% growth, 2027 Core is about $91-93M,
-     and total 2027 revenue about $127-133M.
-   - **That is about $17-23M below the $150.2M consensus** (Yahoo, 2026-11-16). With Embedded
-     flat, consensus needs Core up about 27-30%.
-   - Midjourney's reported revenue falls in 2027 (front-loaded, about $17M, estimate), so a flat
-     total means the other partners roughly double. Our base case already assumes that.
+     for 2026, or about $9-10M a quarter. That is the CFO's starting point, with growth on top.
+   - **How much growth each figure needs over $36-39M:**
+
+     | 2027 Embedded | Growth needed |
+     |---|---|
+     | Our bear, $28M | a fall of about 25% |
+     | Our base, $41M | about +5-14% |
+     | Our bull, $53M | about +36-47% |
+     | Implied by the $150.2M consensus, about $54-58M (Core $92-96M) | about +40-60% |
+
+   - "Growth on top", with no number, fits anything from our base to the bull. It rules out the
+     bear's fall, if he is right. It neither confirms nor rules out consensus, which needs the top
+     of that range.
+   - Earlier wording was similar: "live in the space that we are in now" (about $11M a quarter,
+     Q3 2026 call). The vagueness matches the stated policy: "we guide what is signed".
+   - So February's 2027 guidance will probably start near the floor (about $127-133M in total with
+     Core up 6%) and beat later, as in 2026. For 2026 itself, though, the first guidance was above
+     the $106.5M consensus (see "What the market is pricing"). The size of Q4 deals and 2027
+     guidance decide which.
+   - Midjourney's reported revenue falls in 2027 (front-loaded, about $17M, estimate), so any growth
+     means the other partners more than double. Our base already assumes they about double.
    - "Smooth, not lumpy" conflicts with the Q3 call ("Embedded revenue does not recognize evenly
      quarter to quarter"). Product revenue is still far off: Mendaera's is "a year or two" away and
      Midjourney's chip purchases come in "the outer years".
 5. **$550M by 2030 against 40% a year (estimate):**
    - From 2025 revenue of $97.6M (sum of the four quarters, table above), 40% a year for five years
      gives about $525M. From 2026's guided $124.5M, $550M needs about 45% a year.
-   - 2026 grows about 28% and 2027, on the CFO's own Embedded comment, about 2-7%. So 2028-2030
-     would need about 60% a year. The target is back-loaded onto the Midjourney spa, the Apollo
-     chip and partners' products.
+   - 2026 grows about 28%. If 2027 reaches the $150.2M consensus (+21%), 2028-2030 need about 54%
+     a year; at about $130M (+4%), about 62%. The target is back-loaded onto the Midjourney spa,
+     the Apollo chip and partners' products, whatever 2027 turns out to be.
    - This settles the open question on $550M against $500M: management said $550M again, in
      public.
 6. **Image quality, software-updatable chips, POCUS, non-healthcare:** no figures or independent

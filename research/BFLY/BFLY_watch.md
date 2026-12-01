@@ -84,8 +84,9 @@ in the format at the bottom. Baselines are as of **2026-11-18** unless the item 
     No market or partner has been named. A Morgan Stanley conference summary (2026-09-15)
     mentioned material stress sensing.
   - **Sales:** all 12 partners came inbound; a B2B sales team is being built (2026-12-01).
-  - **2027 Embedded:** the CFO said to model it as the 2026 figure divided by 4 a quarter, so about
-    flat (2026-12-01). Only the 2027 guidance (about late Feb 2027) supersedes this.
+  - **2027 Embedded:** the CFO said to start from the 2026 figure divided by 4 a quarter, and that he
+    expects growth on top, without a figure (2026-12-01). A growth figure or the 2027 guidance
+    (about late Feb 2027) supersedes this.
   - **Disclosed deal sizes:**
     - Midjourney: $65M fixed over 5 years, plus up to $9M of milestones.
     - Forest: $20M over 5 years.

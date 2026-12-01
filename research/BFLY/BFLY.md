@@ -22,14 +22,16 @@ No new filed figures. What it changes (working in [BFLY_detail.md](BFLY_detail.m
   14" was an inference). Seven are named publicly, so one may no longer be counted. Merge Labs spun
   out of Forest Neurotech, which may explain it. Ask IR.
 - **Only Midjourney is in the top of three exclusivity tiers.** That confirms the concentration.
-- **CFO: model 2027 Embedded as 2026 ÷ 4 a quarter** (about $36-39M for the year, estimate). That is
-  about our $41M base. It puts 2027 revenue near $127-133M, about $17-23M under the $150.2M
-  consensus. **This raises the risk that the February 2027 guidance disappoints.**
-- **$550M by 2030 was restated, "40% a year".** With 2027 about flat, 2028-2030 would need about
-  60% a year (estimate). The target is a hockey stick.
+- **CFO: start 2027 Embedded from 2026 ÷ 4 a quarter, with growth on top** (unquantified, likely
+  vague on purpose). 2026 is about $36-39M (estimate). Our base ($41M) needs about +5-14%, the bull
+  ($53M) about +40%, and the $150.2M consensus about +40-60%. So it fits base to bull and rules out
+  the bear's fall, but doesn't confirm consensus. Guidance in February will probably start near
+  the floor, since BFLY guides only what is signed.
+- **$550M by 2030 was restated, "40% a year".** Even from the 2027 consensus, 2028-2030 need about
+  54% a year (estimate). The target is a hockey stick.
 - Claims with nothing to check yet: best image quality, software-upgradable chips, POCUS strength,
   and unnamed non-healthcare markets.
-- **Scenarios unchanged:** the CFO's comment supports the base case over the bull.
+- **Scenarios unchanged:** the CFO's comment fits the range between base and bull.
 
 ## What would change our mind
 
