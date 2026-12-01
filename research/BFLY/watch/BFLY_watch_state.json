@@ -8,9 +8,19 @@
     }
   },
   "failures": {
+    "Court dockets: all filings": {
+      "count": 1,
+      "last_error": "EVOX v. Midjourney: HTTP 429",
+      "since": "2026-12-01"
+    },
     "Court dockets: rulings": {
-      "count": 2,
-      "last_error": "EVOX v. Midjourney: request failed: HTTPSConnectionPool(host='www.courtlistener.com', port=443): Read timed out. (read timeout=30)",
+      "count": 3,
+      "last_error": "EVOX v. Midjourney: HTTP 429",
+      "since": "2026-12-01"
+    },
+    "EDGAR: Form D naming a partner": {
+      "count": 1,
+      "last_error": "Merge Labs: SEC returned HTTP 500 for https://efts.sec.gov/LATEST/search-index?q=%22Merge+Labs%22&forms=D&dateRange=custom&startdt=2026-11-18&enddt=2026-12-01",
       "since": "2026-12-01"
     }
   }
