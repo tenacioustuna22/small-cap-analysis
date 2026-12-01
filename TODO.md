@@ -133,6 +133,16 @@ Started 2026-11-15. Prices as of 2026-11-13 ($6.08). The research behind these d
 
 ## Parked (come back to these, don't let them stall the list above)
 
+- **Evercore fireside chat replay (2026-12-01):** check the owner's notes against the webcast
+  (Events & Presentations on BFLY's investor site). Get:
+  - the three exclusivity tiers and who is in each
+  - the exact partner-count wording
+  - the CFO's 2027 Embedded comment, word for word
+  - any named non-healthcare market.
+
+  Then ask IR how 11 partners (July) became 12, and whether Forest and Merge count as one. Notes
+  are in research/BFLY/BFLY_detail.md, "Evercore fireside chat".
+
 - **Embedded deal log** (from the 2026-11-18 hypothesis in `research/BFLY/BFLY.md`): one row per
   partner. Fields:
   - date announced, partner, field

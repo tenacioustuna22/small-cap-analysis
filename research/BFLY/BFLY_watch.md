@@ -71,8 +71,21 @@ in the format at the bottom. Baselines are as of **2026-11-18** unless the item 
   - **Named partners:** Midjourney (Nov 2025), Forest Neurotech (Oct 2023), Mendaera (Dec 2023),
     Sonic Incytes, Aleph Neuro, Merge Labs (release 2026-09-01), Bridge Neurotech (2026-10-06),
     and one brain-interface partner still in stealth.
-  - **Partner count:** the Q2 2026 release said 11 partners. The Q3 2026 release (2026-10-29) said
-    three brain-interface partners were added, but gave no new total.
+  - **Partner count (as of 2026-12-01):** 12 partners, 6 public and 6 in stealth. This is what the
+    CEO said at the Evercore Healthcare Conference fireside chat on 2026-12-01 (the owner's notes;
+    replay on BFLY's investor site). Earlier: 11 in the Q2 2026 release. The Q3 2026 release said
+    three brain-interface partners were added, but gave no total.
+  - **Seven partners are named publicly, though the CEO said six.** Merge Labs spun out of Forest
+    Neurotech ([TechCrunch, 2026-01-15](https://www.techcrunch.com/2026/01/15/openai-invests-in-sam-altmans-brain-computer-interface-startup-merge-labs/)),
+    so the two may be counted as one. Report any statement that settles this.
+  - **Exclusivity tiers (2026-12-01):** three tiers; only Midjourney is in the top one. The tier
+    definitions are not recorded.
+  - **Outside healthcare:** management says it is moving into non-healthcare markets (2026-12-01).
+    No market or partner has been named. A Morgan Stanley conference summary (2026-09-15)
+    mentioned material stress sensing.
+  - **Sales:** all 12 partners came inbound; a B2B sales team is being built (2026-12-01).
+  - **2027 Embedded:** the CFO said to model it as the 2026 figure divided by 4 a quarter, so about
+    flat (2026-12-01). Only the 2027 guidance (about late Feb 2027) supersedes this.
   - **Disclosed deal sizes:**
     - Midjourney: $65M fixed over 5 years, plus up to $9M of milestones.
     - Forest: $20M over 5 years.
@@ -83,8 +96,10 @@ in the format at the bottom. Baselines are as of **2026-11-18** unless the item 
   - a new partner, with its field and how it is funded
   - any disclosed deal size or revenue-share rate
   - a partner product launch
-  - the stealth partner being named
-  - a partner leaving
+  - a stealth partner being named
+  - a partner leaving, or a new partner total
+  - a partner moving up an exclusivity tier, or tier definitions being published
+  - a named non-healthcare market or partner
   - news on the Apollo chip (the next-generation chip).
 
 ### W2. Funding for the brain-interface partners

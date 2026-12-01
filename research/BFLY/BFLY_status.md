@@ -1,6 +1,7 @@
 # BFLY: where things stand
 
-Updated **2026-11-26**, after the watch reports to 2026-11-25 (pm).
+Updated **2026-12-01**, after the watch reports to 2026-11-25 (pm) and the owner's notes from the
+Evercore fireside chat (2026-12-01).
 
 - **Not yet reviewed:** any [open `watch` issue](https://github.com/tenacioustuna22/small-cap-analysis/issues?q=is%3Aissue+is%3Aopen+label%3Awatch).
 - **Sources** for every figure: [BFLY_watch.md](BFLY_watch.md), under the same W item. A **\***
@@ -10,7 +11,9 @@ Updated **2026-11-26**, after the watch reports to 2026-11-25 (pm).
 ## In short
 
 **The thesis is unchanged since 2026-11-18.** There is no new Embedded deal, and nothing significant
-has happened at the partners. Money keeps flowing to BFLY's kind of buyer: brain-interface funding
+has happened at the partners. At the Evercore conference (2026-12-01) management gave a partner
+count of 12, net +1 since July, and the CFO said 2027 Embedded should be about flat. That supports
+our base case and points to 2027 revenue below the $150.2M consensus. Money keeps flowing to BFLY's kind of buyer: brain-interface funding
 rounds, and AI spending by big tech.
 
 **Worth watching:** Exo Imaging, the main rival chip maker, said in a 2026-11-19 release that it
@@ -26,7 +29,7 @@ case: it targets only the contributory infringement claim\*.
 
 | Item | Where it stands | Since 2026-11-18 | Last change |
 |---|---|---|---|
-| **W1 New Embedded deals** (the core of the thesis) | 11 partners as of Q2 2026; three brain-interface partners added in Q3, no new total. Deal sizes are known only for Midjourney ($65M fixed plus up to $9M of milestones) and Forest ($20M). Mendaera has the only partner product on sale (launched 2026-10-01). One partner is still unnamed | Unchanged | 2026-10-29, Q3 release |
+| **W1 New Embedded deals** (the core of the thesis) | 12 partners, 6 public and 6 in stealth (CEO, 2026-12-01; 11 in July). Only Midjourney is in the top of three exclusivity tiers. Deal sizes are known only for Midjourney ($65M fixed plus up to $9M of milestones) and Forest ($20M). Mendaera has the only partner product on sale (launched 2026-10-01). CFO: 2027 Embedded about flat on 2026 | Slightly weaker: slow net additions, flat 2027 | 2026-12-01, Evercore (owner's notes) |
 | **W2 Partner funding** (can they pay?) | Merge Labs $252M seed (2026-01-15)\*; Bridge $13.5M\*; Mendaera $73M Series B (2024-09-26). Sonic Incytes signed a multi-year deal with Madrigal Pharmaceuticals (2026-11-19, no terms). **Open:** whether its Velacur ONE device uses Butterfly's chip | Slightly better | 2026-11-19 |
 | **W3 Midjourney** (the biggest partner, about $10M a year in fixed fees to 2030) | Scanner: a 40-chip prototype; first spa in San Francisco planned for end-2027 (you expect nearer 2029). Self-funded\*. Studio copyright lawsuit: no settlement or trial date. Midjourney's motion for judgment on the pleadings was heard 2026-11-23; entry #282 (2026-11-25) is likely the minutes, **outcome not yet known** (text on PACER only). A joint mediation report was filed 2026-11-20; the studios moved on 2026-11-21 to compel Midjourney's compliance on its v8 source code. Medical blog unchanged since the June launch post (your check, 2026-11-21) | Unchanged; the case is active | 2026-11-25, docket |
 | **W4 Sector venture money** (the pool future partners draw from) | US venture, 2026 to date: $515.8B, of which AI is 82.7%\*. Q3 alone: $98.4B\*. Brain-interface funding passed $1B in 2026\* | Unchanged, strong | Oct 2026, Q3 report |
@@ -36,6 +39,12 @@ case: it targets only the contributory infringement claim\*.
 
 ## Recent changes, newest first
 
+- **2026-12-01, W1:** Evercore fireside chat (owner's notes; check the replay). 12 partners, 6 public
+  and 6 in stealth, against 11 in July; seven are named publicly, and Merge spun out of Forest, which
+  may explain the gap. Three exclusivity tiers, with only Midjourney at the top. The CFO said to model
+  2027 Embedded as 2026 divided by 4 a quarter. $550M by 2030 restated. Slightly weaker: a flat 2027
+  puts revenue near $127-133M (estimate), under the $150.2M consensus, and the target then needs
+  about 60% a year from 2028.
 - **2026-11-23 to 25, W3:** The hearing on Midjourney's motion for judgment on the pleadings went
   ahead (transcript orders followed), and entry #282, "Judgment on the Pleadings AND Motion
   Hearing", was entered 2026-11-25. Its text is on PACER only, so the outcome is not known. Neutral
@@ -61,7 +70,6 @@ case: it targets only the contributory infringement claim\*.
 
 | When | What | Item |
 |---|---|---|
-| 2026-12-01, 3:50 pm ET | Fireside chat at the Evercore Healthcare Conference (webcast on the IR site): listen for Embedded partner news | W1 |
 | Any day | The text of #282 (on PACER), or a ruling on Midjourney's motion for judgment on the pleadings (#139); a ruling is sent the same day | W3 |
 | Every Saturday | Weekend check: the week's routine court filings; the ARKK correlation monthly | W3, W7 |
 | About late Jan 2027 | PitchBook-NVCA Q4 report | W4 |
@@ -74,3 +82,5 @@ case: it targets only the contributory infringement claim\*.
 - Does Sonic Incytes' Velacur ONE use Butterfly's chip? If so, it's a second partner product on
   sale (W1).
 - Who is the unnamed brain-interface partner (W1)?
+- How did 11 partners (July) become 12, and are Forest and Merge counted as one (W1)? Ask IR.
+- How are the three exclusivity tiers defined (W1)? Check the Evercore replay.

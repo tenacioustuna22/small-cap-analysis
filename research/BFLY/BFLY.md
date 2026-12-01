@@ -1,7 +1,7 @@
 # BFLY: Butterfly Network
 
-Updated 2026-11-18 ("Where things stand" 2026-11-21). Price $5.71 (close 2026-11-16). Working,
-derivations and every source: [BFLY_detail.md](BFLY_detail.md). Open items:
+Updated 2026-11-18 ("Where things stand" 2026-11-21; Evercore notes 2026-12-01). Price $5.71
+(close 2026-11-16). Working, derivations and every source: [BFLY_detail.md](BFLY_detail.md). Open items:
 [TODO.md](../../TODO.md). **(estimate)** marks our own arithmetic; **(unverified)** marks anything
 from outside the filings.
 
@@ -14,6 +14,22 @@ from outside the filings.
   The checks run automatically twice a day; reports arrive as GitHub issues labelled `watch`.
 - **Why these things are watched** (the layers from BFLY's own deals out to the AI spending cycle):
   [BFLY_detail.md](BFLY_detail.md), "What to watch for AI conditions".
+
+## Evercore fireside chat, 2026-12-01 (owner's notes)
+
+No new filed figures. What it changes (working in [BFLY_detail.md](BFLY_detail.md)):
+- **12 Embedded partners, 6 public and 6 in stealth.** That is net +1 since July's 11 (our "about
+  14" was an inference). Seven are named publicly, so one may no longer be counted. Merge Labs spun
+  out of Forest Neurotech, which may explain it. Ask IR.
+- **Only Midjourney is in the top of three exclusivity tiers.** That confirms the concentration.
+- **CFO: model 2027 Embedded as 2026 ÷ 4 a quarter** (about $36-39M for the year, estimate). That is
+  about our $41M base. It puts 2027 revenue near $127-133M, about $17-23M under the $150.2M
+  consensus. **This raises the risk that the February 2027 guidance disappoints.**
+- **$550M by 2030 was restated, "40% a year".** With 2027 about flat, 2028-2030 would need about
+  60% a year (estimate). The target is a hockey stick.
+- Claims with nothing to check yet: best image quality, software-upgradable chips, POCUS strength,
+  and unnamed non-healthcare markets.
+- **Scenarios unchanged:** the CFO's comment supports the base case over the bull.
 
 ## What would change our mind
 
@@ -62,6 +78,9 @@ from outside the filings.
   Forest's ($20M).
 - **The sensor count:** the CEO says "about half a million sensors", but 40 chips × 8,960 is
   358,400.
+- **The three exclusivity tiers:** how they are defined and which tier each partner is in
+  (Evercore, 2026-12-01; check the replay).
+- **The non-healthcare market** management says it is entering.
 - **Through the skull:** whether ultrasound brain interfaces work without removing part of it.
   Forest's UK trial enrolls people with part of the skull removed.
 

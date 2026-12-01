@@ -360,7 +360,8 @@ Bridge and the stealth partner), not from older partners growing.
 | by Feb 2025 | 5 | "Named third partner, Sonic Incytes... and signed two additional new partners in the Neuroscience and Generative AI space" |
 | Apr 2026 | 9 | "Signed ninth company to the portfolio as of April 2026" |
 | Jul 2026 | 11 | "totaling 11 partners" |
-| Oct 2026 | about 14 | "Added three BCI partners" (no total given) |
+| Oct 2026 | about 14 (our inference) | "Added three BCI partners" (no total given) |
+| Dec 2026 | 12: 6 public, 6 in stealth | CEO at the Evercore conference, 2026-12-01 (owner's notes). See "Evercore fireside chat" below |
 
 - The pace is rising: about 1 a year in 2023-24, about 3-4 a year in 2025, and about 5 in the
   first ten months of 2026.
@@ -501,7 +502,8 @@ guidance covers only signed work.
 - **$550M against $500M (unverified):** the only written target found is "over $500 million".
   "At least $550 million" comes from the Q3 2026 transcript, read through a tool. It is either an
   unannounced raise or a transcription error. Check the call replay. No cached SEC filing mentions
-  $550M.
+  $550M. **Update 2026-12-01:** management said $550M by 2030 again at the Evercore conference
+  (owner, live), so it is a raised target, not a transcription error. Still not in a filing.
 - **The quote that it counts only about a quarter of Midjourney (interpretation, unverified):**
   read literally, management expects Midjourney to be worth far more than the fixed contract, most
   likely through the scanning-service revenue share and chip sales. That is the only way
@@ -853,6 +855,97 @@ Transcript quotes went through a fetch tool. Check them against the replays befo
 - royalty or revenue-share rates
 - how much of guidance is Embedded
 - Midjourney's revenue after Q4 2025.
+
+## Evercore fireside chat, 2026-12-01 (owner's notes, unverified)
+
+The 9th Annual Evercore Healthcare Conference, Miami, 3:50 pm ET; CEO Joseph DeVivo and CFO John
+Doherty ([event release, Finviz](https://finviz.com/news/424349/butterfly-network-to-present-at-9th-annual-evercore-healthcare-conference-on-december-1-2026)).
+The owner listened live; these are the owner's notes, not a transcript. The webcast replay should be
+in Events & Presentations on BFLY's investor site. Check quotes there before citing them.
+
+**What was said**
+- **Partners:** 12 Embedded partners, 6 public and 6 still in stealth. All 12 came to Butterfly
+  (inbound). A B2B sales team is now being built.
+- **Three tiers of exclusivity** for partners. Midjourney is the only one at the third, top tier.
+  The owner doesn't recall how the tiers are defined (check the replay).
+- **CFO on modeling Embedded:** take the 2026 figure and divide by 4 per quarter, so 2027 about flat.
+  Revenue should be smooth, not lumpy, as it shifts from contracts to selling products.
+- **Product claims:** the fourth-generation probe has the best image quality of any probe. A
+  semiconductor scanner can be improved in software after launch; a crystal (piezoelectric) one
+  can't, and tech companies find that "addicting".
+- **Core:** very bullish on point-of-care ultrasound (POCUS); ahead of competitors on software; can
+  walk into hospitals and generate new business.
+- **Outside healthcare:** moving into non-healthcare markets, which should grow faster without
+  regulation. No market or partner was named.
+- **2030:** restated "$550M by 2030", described as 40% growth a year.
+
+**Checks against what we already had**
+
+1. **Partner count: 11 in July, 12 now.**
+   - Our "about 14" after Q3 was our own inference from "added three BCI partners". The company
+     never gave a total, so 14 → 12 does not show that two partners left.
+   - Known additions since the July count of 11: Bridge (agreement dated 2026-10-06) and probably
+     Merge (release 2026-09-01). If Merge was the Q2 "another BCI company", only Bridge and the
+     stealth partner are new. Either way, net additions since July are 1, against about 5 in the
+     first ten months of 2026.
+   - **Named publicly: 7, not 6.** Midjourney, Forest, Mendaera, Sonic Incytes, Aleph, Merge and
+     Bridge.
+   - **One possible reconciliation: Merge Labs spun out of Forest Neurotech.** Forest's co-founders
+     Sumner Norman and Tyson Aflalo are Merge co-founders; Forest is said to keep operating
+     ([TechCrunch, 2026-01-15](https://www.techcrunch.com/2026/01/15/openai-invests-in-sam-altmans-brain-computer-interface-startup-merge-labs/),
+     [OpenAI](https://openai.com/index/investing-in-merge-labs/)). If Butterfly now counts Forest
+     and Merge as one relationship, or Forest's agreement has moved to Merge, that removes one
+     partner without bad news. Unconfirmed.
+   - Otherwise one or two small research partners have lapsed. Those earned about $1-2M a quarter
+     together, so the revenue effect is small; the signal is about conversion.
+   - **Ask IR** how 11 (July) becomes 12, and whether Forest is still counted.
+2. **"No new signings since Q3"** covers about a month, too short to mean much alone. Net +1 since
+   July, with a pipeline of "over 40" (Q1 2026 call) and outbound selling since early 2026, is
+   slower conversion than the year's pace.
+3. **Exclusivity tiers fit the path the CEO described on the Q1 2026 call** (lab proof, development
+   agreement, chip purchases, then a product purchase or exclusive license: "the exclusivity is
+   what they're paying for"). Merge's exclusivity runs one way (Butterfly may license others in its
+   field), consistent with Merge being below the top tier. So after about three years of the
+   program, one partner has reached the tier that pays Midjourney-sized fees.
+4. **The CFO's 2027 Embedded figure (estimate):**
+   - 2026 Embedded: $27.6M in the first nine months (Q3 2026 10-Q), plus Q4. Q4 total is guided at
+     $31-34M; with Core at about $21.5-24M, Q4 Embedded is about $8-11M. That gives about $36-39M
+     for 2026, or about $9-10M a quarter.
+   - That is about our base case for 2027 ($41M), above the bear ($28M) and well below the bull
+     ($53M).
+   - It is a little below "the space we are in now" (about $11M a quarter, Q3 2026 call).
+   - Core for 2026 is about $86-88M ($64.2M plus Q4). At 6% growth, 2027 Core is about $91-93M,
+     and total 2027 revenue about $127-133M.
+   - **That is about $17-23M below the $150.2M consensus** (Yahoo, 2026-11-16). With Embedded
+     flat, consensus needs Core up about 27-30%.
+   - Midjourney's reported revenue falls in 2027 (front-loaded, about $17M, estimate), so a flat
+     total means the other partners roughly double. Our base case already assumes that.
+   - "Smooth, not lumpy" conflicts with the Q3 call ("Embedded revenue does not recognize evenly
+     quarter to quarter"). Product revenue is still far off: Mendaera's is "a year or two" away and
+     Midjourney's chip purchases come in "the outer years".
+5. **$550M by 2030 against 40% a year (estimate):**
+   - From 2025 revenue of $97.6M (sum of the four quarters, table above), 40% a year for five years
+     gives about $525M. From 2026's guided $124.5M, $550M needs about 45% a year.
+   - 2026 grows about 28% and 2027, on the CFO's own Embedded comment, about 2-7%. So 2028-2030
+     would need about 60% a year. The target is back-loaded onto the Midjourney spa, the Apollo
+     chip and partners' products.
+   - This settles the open question on $550M against $500M: management said $550M again, in
+     public.
+6. **Image quality, software-updatable chips, POCUS, non-healthcare:** no figures or independent
+   comparison were given. The software point is real as far as it goes: the transmit and receive
+   electronics sit on the chip and are programmable (see "Why partners use the chip"). But
+   piezoelectric systems also improve through back-end software, and Exo Imaging's chip makes the
+   same on-chip argument. The POCUS claim is testable in Core growth (about 6% in the first nine
+   months of 2026). Non-healthcare was first mentioned on the Q3 call ("our first market that we
+   are having dialogue in and doing labs"), and a Morgan Stanley summary mentioned material stress
+   sensing (2026-09-15). No partner yet; worth nothing until one is named.
+
+**Context for the tone.** A $150M ATM has been open since 2026-10-29, so a higher price means
+fewer new shares for the same cash. The CEO made a discretionary sale on 2026-10-30. A conference
+fireside chat is an investor-relations event; confident management is the norm there, not a
+signal. What carries information is specific, checkable statements (the CFO's 2027 Embedded
+comment, the partner count) and what goes unsaid (no tier definitions, no non-healthcare market,
+no deal sizes).
 
 ## What the market is pricing (checked 2026-11-15)
 
