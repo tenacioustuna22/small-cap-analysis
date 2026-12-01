@@ -7,16 +7,5 @@
       "window": 60
     }
   },
-  "failures": {
-    "Court dockets: all filings": {
-      "count": 3,
-      "last_error": "EVOX v. Midjourney: HTTP 429",
-      "since": "2026-12-01"
-    },
-    "Court dockets: rulings": {
-      "count": 3,
-      "last_error": "EVOX v. Midjourney: HTTP 429",
-      "since": "2026-12-01"
-    }
-  }
+  "failures": {}
 }
