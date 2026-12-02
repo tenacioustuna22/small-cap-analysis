@@ -7,21 +7,5 @@
       "window": 60
     }
   },
-  "failures": {
-    "Court dockets: all filings": {
-      "count": 2,
-      "last_error": "Disney v. Midjourney (C.D. Cal. 2:25-cv-05275): HTTP 429",
-      "since": "2026-12-02"
-    },
-    "Court dockets: rulings": {
-      "count": 2,
-      "last_error": "Disney v. Midjourney (C.D. Cal. 2:25-cv-05275): HTTP 429",
-      "since": "2026-12-02"
-    },
-    "News: Butterfly Embedded": {
-      "count": 1,
-      "last_error": "HTTP 429",
-      "since": "2026-12-02"
-    }
-  }
+  "failures": {}
 }
