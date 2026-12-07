@@ -7,11 +7,5 @@
       "window": 60
     }
   },
-  "failures": {
-    "News: Precision Neuroscience": {
-      "count": 1,
-      "last_error": "HTTP 429",
-      "since": "2026-12-06"
-    }
-  }
+  "failures": {}
 }
