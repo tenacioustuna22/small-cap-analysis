@@ -7,5 +7,16 @@
       "window": 60
     }
   },
-  "failures": {}
+  "failures": {
+    "Court dockets: all filings": {
+      "count": 1,
+      "last_error": "Disney v. Midjourney (C.D. Cal. 2:25-cv-05275): HTTP 429",
+      "since": "2026-12-09"
+    },
+    "Court dockets: rulings": {
+      "count": 1,
+      "last_error": "Disney v. Midjourney (C.D. Cal. 2:25-cv-05275): HTTP 429",
+      "since": "2026-12-09"
+    }
+  }
 }
