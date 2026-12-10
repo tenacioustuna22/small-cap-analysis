@@ -235,7 +235,8 @@ in the format at the bottom. Baselines are as of **2026-11-18** unless the item 
         - The rest was routine: sealing, proofs of service, and text-only scheduling notices on
           2026-12-01 and 2026-12-03.
     - EVOX v. Midjourney: an initial order setting the Rule 26 scheduling conference (#35,
-      2026-11-20). No trial date.
+      2026-11-20), an order setting deadlines (#34, 2026-11-20) and the joint Rule 26(f) discovery
+      plan (#36, 2026-11-27). Routine early scheduling; no trial date set (recorded 2026-12-10).
 - **Significant:**
   - **The scanner:** a change to the spa date, a scanner or module count, an FDA submission, or
     research trial results.

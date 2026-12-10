@@ -32,15 +32,9 @@
 
 ## Watch review backlog (2026-12-10)
 
-Cleared on 2026-12-10: duplicates and irrelevant items closed (#42, #44–#49, #51–#56), 55 seen
-rows dismissed, and #29, #31, #41, #43 and #50 baselined. Still to check and baseline (CLAUDE.md
-"Workflow per company", step 3):
-- **Closed by hand but never baselined:**
-  - #18: EVOX scheduling order and discovery plan
-  - #30: Disney post-mediation status conference vacated
-  - #32 and #34: the board appointment (Patty Carrolo) and its 8-K.
-- **Still `reported` in the seen-log:** the Disney order vacating the status conference (#290),
-  EVOX #34–#36, and a few November news items.
+Done 2026-12-10: every watch issue up to #56 reviewed. Duplicates and irrelevant items were dismissed,
+#29, #31, #41, #43 and #50 baselined, and the owner's hand-closed issues (#18, #30, #32, #34)
+recorded: no thesis change. New issues follow CLAUDE.md "Workflow per company", step 3.
 
 ## Daily report redesign (owner, 2026-11-21 to 2026-11-24)
 
