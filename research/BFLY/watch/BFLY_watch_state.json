@@ -9,12 +9,12 @@
   },
   "failures": {
     "Court dockets: all filings": {
-      "count": 13,
+      "count": 14,
       "last_error": "EVOX v. Midjourney: HTTP 429",
       "since": "2026-12-09"
     },
     "Court dockets: rulings": {
-      "count": 13,
+      "count": 14,
       "last_error": "EVOX v. Midjourney: HTTP 429",
       "since": "2026-12-09"
     }
