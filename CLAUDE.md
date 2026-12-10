@@ -3,6 +3,8 @@
 Python tooling for analyzing stocks, mainly US small caps. The owner uses it for both
 long-term holds and shorter swing/catalyst trades.
 
+**Where work stands, and what's next: [HANDOFF.md](HANDOFF.md).** Read it at the start of a session.
+
 ## Watchlist
 
 | Ticker | Company | Business | Status |
