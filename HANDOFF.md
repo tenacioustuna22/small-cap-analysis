@@ -29,15 +29,17 @@ Update or trim this file as items are done.
 
 ## Do first
 
-1. **Fix the cron-job.org "Watch fast" job (the owner does this).** Its request body must be
-   `{"ref":"main","inputs":{"mode":"fast"}}`, in the America/New_York time zone.
-   - It is sending `now` instead: the run at 21:51 UTC on 2026-12-09 logged `mode="now"`, and
-     there is not a single fast-lane report (`<T>_<day>_HHMM.md`).
-   - So the full check runs every 15 minutes. That causes the `am-2` to `am-6` issues carrying
-     copies of one story, extra Opus use, and CourtListener HTTP 429s: the free account allows
-     125 requests a day, so docket checks fail.
-   - After the fix, check a day of runs with `gh run list`: fast runs should log `mode="fast"`, and
-     the 429s should stop.
+1. **Confirm the cron-job.org "Watch fast" fix held (fixed 2026-12-10).**
+   - Until then the job sent `now`, so the full check ran every 15 minutes. That caused the `am-2`
+     to `am-6` issues carrying copies of one story, extra Opus use, and CourtListener HTTP 429s
+     (the free account allows 125 requests a day).
+   - The owner set its body to `{"ref":"main","inputs":{"mode":"fast"}}` (America/New_York). The
+     am, pm and weekend jobs' bodies were checked and are correct.
+   - Test run 48599850751 (17:00 UTC) logged `mode="fast"` and "BFLY: 0 new, 0 waiting for Claude
+     (fast run)", and skipped the issue and Claude steps.
+   - Still to check: one full weekday of runs (`gh run list --workflow watch-check.yml`). Only the
+     am and pm runs should log `mode="now"`, there should be no more `am-N` duplicate issues, and
+     the docket checks should stop reporting HTTP 429.
 2. **Review backlog.** Baselines stop at the 2026-11-25 reports plus the 12-01 fireside notes.
    On GitHub the seen-log had 92 `reported` and 8 `new` rows (2026-12-10). Follow CLAUDE.md
    "Workflow per company", step 3: check, baseline with the status page in the same edit, set the
@@ -55,7 +57,8 @@ Update or trim this file as items are done.
      - #32 and #34: the BFLY board appointment, and its 8-K
      - #18: EVOX scheduling order and discovery plan.
    - The rest (#42, #44–#49, #51–#53) are "nothing new" or skipped. Several say a docket "not
-     checked (HTTP 429)": rerun the court check after step 1.
+     checked (HTTP 429)": once the 429s stop, check that the next court check covers the missed
+     entries.
 
 ## Daily report redesign: steps 1–3 done, 4–5 to do
 
