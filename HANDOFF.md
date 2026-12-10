@@ -56,9 +56,14 @@ Update or trim this file as items are done.
      - #30: Disney status conference vacated
      - #32 and #34: the BFLY board appointment, and its 8-K
      - #18: EVOX scheduling order and discovery plan.
-   - The rest (#42, #44–#49, #51–#53) are "nothing new" or skipped. Several say a docket "not
-     checked (HTTP 429)": once the 429s stop, check that the next court check covers the missed
-     entries.
+   - **Cleared 2026-12-10 (cf6a41d):** #42, #44–#49 and #51–#56 were closed as duplicates or not
+     relevant to the thesis. 55 seen rows were dismissed (noise, opinion pieces, Form 144s, copies,
+     routine sealing and service entries), and the Disney docket to 11-25 was baselined. 30
+     `reported` rows remain, all behind the open issues above, plus EVOX #34–#36 and #38 and the
+     Disney orders, transcripts, oppositions and scheduling notices since 11-26.
+   - When baselining #29, add BCI SONICS's FUSLab research platform (about 2026-12-02) with the W5
+     entry (from #45, now closed).
+   - Once the 429s stop, check that the next court check covers the missed entries.
 
 ## Daily report redesign: steps 1–3 done, 4–5 to do
 
