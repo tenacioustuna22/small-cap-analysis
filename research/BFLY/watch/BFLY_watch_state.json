@@ -8,119 +8,14 @@
     }
   },
   "failures": {
-    "News: Aleph Neuro": {
+    "Court dockets: all filings": {
       "count": 1,
-      "last_error": "HTTP 503",
+      "last_error": "EVOX v. Midjourney: HTTP 429",
       "since": "2026-12-10"
     },
-    "News: Apollo chip": {
+    "Court dockets: rulings": {
       "count": 1,
-      "last_error": "HTTP 503",
-      "since": "2026-12-10"
-    },
-    "News: Bridge Neurotech": {
-      "count": 1,
-      "last_error": "HTTP 503",
-      "since": "2026-12-10"
-    },
-    "News: Butterfly Embedded": {
-      "count": 1,
-      "last_error": "HTTP 503",
-      "since": "2026-12-10"
-    },
-    "News: Butterfly Network": {
-      "count": 1,
-      "last_error": "HTTP 503",
-      "since": "2026-12-10"
-    },
-    "News: Crunchbase quarterly funding": {
-      "count": 1,
-      "last_error": "HTTP 503",
-      "since": "2026-12-10"
-    },
-    "News: Exo Imaging": {
-      "count": 1,
-      "last_error": "HTTP 503",
-      "since": "2026-12-10"
-    },
-    "News: Forest Neurotech": {
-      "count": 1,
-      "last_error": "HTTP 503",
-      "since": "2026-12-10"
-    },
-    "News: Mendaera": {
-      "count": 1,
-      "last_error": "HTTP 503",
-      "since": "2026-12-10"
-    },
-    "News: Merge Labs": {
-      "count": 1,
-      "last_error": "HTTP 503",
-      "since": "2026-12-10"
-    },
-    "News: Midjourney finances": {
-      "count": 1,
-      "last_error": "HTTP 503",
-      "since": "2026-12-10"
-    },
-    "News: Midjourney lawsuit": {
-      "count": 1,
-      "last_error": "HTTP 503",
-      "since": "2026-12-10"
-    },
-    "News: Midjourney medical": {
-      "count": 1,
-      "last_error": "HTTP 503",
-      "since": "2026-12-10"
-    },
-    "News: Neuralink funding": {
-      "count": 1,
-      "last_error": "HTTP 503",
-      "since": "2026-12-10"
-    },
-    "News: PitchBook-NVCA Venture Monitor": {
-      "count": 1,
-      "last_error": "HTTP 503",
-      "since": "2026-12-10"
-    },
-    "News: Poseidon chip": {
-      "count": 1,
-      "last_error": "HTTP 503",
-      "since": "2026-12-10"
-    },
-    "News: Precision Neuroscience": {
-      "count": 1,
-      "last_error": "HTTP 503",
-      "since": "2026-12-10"
-    },
-    "News: Science Corp": {
-      "count": 1,
-      "last_error": "HTTP 503",
-      "since": "2026-12-10"
-    },
-    "News: Sonic Incytes": {
-      "count": 1,
-      "last_error": "HTTP 503",
-      "since": "2026-12-10"
-    },
-    "News: Synchron": {
-      "count": 1,
-      "last_error": "HTTP 503",
-      "since": "2026-12-10"
-    },
-    "News: Ultrasound-on-Chip": {
-      "count": 1,
-      "last_error": "HTTP 503",
-      "since": "2026-12-10"
-    },
-    "News: brain-interface funding rounds": {
-      "count": 1,
-      "last_error": "HTTP 503",
-      "since": "2026-12-10"
-    },
-    "News: ultrasound brain interfaces": {
-      "count": 1,
-      "last_error": "HTTP 503",
+      "last_error": "EVOX v. Midjourney: HTTP 429",
       "since": "2026-12-10"
     }
   }
