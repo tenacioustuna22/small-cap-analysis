@@ -198,8 +198,8 @@ in the format at the bottom. Baselines are as of **2026-11-18** unless the item 
       ([Art Newspaper, 2026-07-09](https://www.theartnewspaper.com/2026/07/09/midjourney-demands-hollywood-AI-secrets),
       [Graphic Policy](https://graphicpolicy.com/2025/11/14/court-suggests-disney-v-midjourney-go-to-mediation/);
       unverified).
-    - The Disney docket to 2026-11-25 ([CourtListener](https://www.courtlistener.com/docket/70513159/disney-enterprises-inc-v-midjourney-inc/),
-      recorded 2026-11-23, updated 2026-11-26):
+    - The Disney docket to 2026-12-04 ([CourtListener](https://www.courtlistener.com/docket/70513159/disney-enterprises-inc-v-midjourney-inc/),
+      recorded 2026-11-23, updated 2026-11-26 and 2026-12-10):
       - Midjourney's motion for judgment on the pleadings (#139, filed 2026-07-21), hearing moved
         to 2026-11-23, 9:00 am (#267). The hearing appears to have gone ahead: transcript order
         forms followed on 2026-11-23 and 2026-11-24 (#276, #278).
@@ -219,6 +219,21 @@ in the format at the bottom. Baselines are as of **2026-11-18** unless the item 
         and the Court's orders" regarding the v8 and "torch-aesthetic-redux" source code (#274).
       - Everything else in the weeks to 2026-11-25 was routine (sealing, transcripts, proofs of
         service, and text-only scheduling notices on 2026-11-20 and 2026-11-25 with no public text).
+      - **2026-11-25 to 2026-12-04** (recorded 2026-12-10, from the 2026-12-05 weekend report;
+        entry titles from the CourtListener API):
+        - The court moved the hearing on Midjourney's motion for review of the magistrate judge's
+          order (Dkt. 255) from 2026-12-28 to a day in January 2027. The exact day is cut off in
+          the entry title ([#281](https://www.courtlistener.com/docket/70513159/disney-enterprises-inc-v-midjourney-inc/?order_by=desc#entry-281), 2026-11-25).
+        - The informal discovery conference was moved to 2026-12-09, 9:30 am, by Zoom
+          ([#289](https://www.courtlistener.com/docket/70513159/disney-enterprises-inc-v-midjourney-inc/?order_by=desc#entry-289), 2026-12-01). Its outcome is not public.
+        - The transcript of the 2026-11-23 hearing was filed (#284, #285, 2026-11-30), confirming
+          the hearing took place. Its text is not on CourtListener.
+        - A sealed motion (#287) and an entry labelled only "Review" (#288), both 2026-11-30.
+          Oppositions to a motion, with sealed declarations: #296 (2026-12-03) and #300
+          (2026-12-04). What they oppose is not public; the v8 source-code motion (#274) and the
+          Dkt. 255 review are the likely ones.
+        - The rest was routine: sealing, proofs of service, and text-only scheduling notices on
+          2026-12-01 and 2026-12-03.
     - EVOX v. Midjourney: an initial order setting the Rule 26 scheduling conference (#35,
       2026-11-20). No trial date.
 - **Significant:**
@@ -272,13 +287,20 @@ in the format at the bottom. Baselines are as of **2026-11-18** unless the item 
 
     | Peer | Latest known | Source |
     |---|---|---|
-    | Neuralink | $650M Series E, June 2025, at about $9B. Aggregators claim 2026 rounds and $22-48B valuations; none confirmed | [Longevity.Technology](https://longevity.technology/news/neuralink-raises-600-million-to-advance-brain-computer-interface-tech/) |
+    | Neuralink | $650M Series E, June 2025, at about $9B. Aggregators claim 2026 rounds and $22-48B valuations; none confirmed. **Reported 2026-11-25:** FDA cleared "LINK", called the first US pivotal trial of an implanted brain-computer interface (N1 implant and R1 surgical robot, ALS patients; "more than 30" people already use the device). Electrodes, not ultrasound | [Longevity.Technology](https://longevity.technology/news/neuralink-raises-600-million-to-advance-brain-computer-interface-tech/), [Investing.com via Yahoo](https://finance.yahoo.com/healthcare/articles/neuralink-secures-fda-approval-first-214923714.html) |
     | Synchron | $200M Series D, 2025-11-06, led by Double Point Ventures. **2026-11-12:** paused enrollment in its second-generation Stentrode trials after a performance problem with the device's lead. The company says it is not a safety issue and the FDA did not order it. A claimed June 2026 Series E is not confirmed | [Fierce Biotech](https://www.fiercebiotech.com/medtech/synchron-raises-200m-advance-its-brain-computer-interface-paralysis), [MD+DI](https://www.mddionline.com/neurological/synchron-s-bci-trial-pause-what-went-wrong-with-stentrode) |
     | Precision Neuroscience | $250M Series D, 2026-09-25, co-led by Pershing Square and the Ackman Oxman Institute. $430M raised in total; about $1B valuation (NYT) | [MassDevice](https://www.massdevice.com/precision-neuroscience-raises-250m-in-series-d-for-its-bci/), [TheNextWeb](https://thenextweb.com/news/precision-neuroscience-250m-series-d-1bn-valuation-ackman) |
-    | Science Corp (added 2026-11-20) | $400M Series D, 2026-11-17/18. Investors: Khosla, Ackman Oxman Institute, Tenet Healthcare and others. More than $900M raised since 2021; a $3.5B valuation from one unnamed source. Its implant (PRIMA, retinal) uses light, not ultrasound. Previous round: $230M Series C, March 2026 | [MedTech Dive](https://www.medtechdive.com/news/science-corporation-raises-400m-to-commercialize-bci-device/875009/) |
+    | Kaon (added 2026-12-10) | Came out of stealth 2026-12-09 with $265M raised to date (no round type or valuation). Leads a16z and UC Investments; also Cerberus, Radical Ventures, Blue Owl Healthcare Opportunities, Lip-Bu Tan. Co-founders Eddie Chang (UCSF neurosurgeon) and Peng Cong (ex-Verily, Medtronic). AI models of brain activity; first product a speech interface, clinical studies "expected in 2027". **Interface type and chip supplier not disclosed**, and no mention of Butterfly: report it if either becomes known | [Business Wire release via Yahoo Finance](https://finance.yahoo.com/technology/ai/articles/kaon-emerges-stealth-265-million-140900533.html) (paid release: the company's own claims) |
+| Science Corp (added 2026-11-20) | $400M Series D, 2026-11-17/18. Investors: Khosla, Ackman Oxman Institute, Tenet Healthcare and others. More than $900M raised since 2021; a $3.5B valuation from one unnamed source. Its implant (PRIMA, retinal) uses light, not ultrasound. Previous round: $230M Series C, March 2026 | [MedTech Dive](https://www.medtechdive.com/news/science-corporation-raises-400m-to-commercialize-bci-device/875009/) |
   - **Ultrasound brain-interface companies:** Nudge (focused-ultrasound stimulation), and Gestala
     and Sisun Tech in China. These are unlikely to buy from a US supplier
     ([InsideBCI](https://insidebci.com/news/2026-09-01-merge-labs-butterfly-network-poseidon-ultrasound-chip-bci-licensing-deal/)).
+    - **Gestala** (recorded 2026-12-10): $21M in March 2026 and $58M in July 2026
+      ([Dealroom](https://dealroom.co/companies/gestala/)); about $84M (RMB 570M) across the two per
+      its release ([TechNode / PR Newswire, 2026-08-26](https://technode.global/prnasia/chinas-bci-race-accelerates-gestala-raises-us84-million-in-six-months/)).
+      A Dealroom headline, "China's Gestala raises $45M for ultrasound brain interface" (dated
+      2026-12-04 by the feed), is **unconfirmed**: no article found, and Dealroom's own table ends
+      in July. All unverified. A confirmed new $45M round would be a large round at a peer.
     - **BCI SONICS** (Shanghai; recorded 2026-12-10): cumulative funding near RMB 300M (about
       US$42M), including a RMB 200M round led by HongShan and Yunqi Partners. Transcranial
       focused-ultrasound stimulation (FUS Neuro, a phased array); a type-testing report on the way
@@ -286,6 +308,10 @@ in the format at the bottom. Baselines are as of **2026-11-18** unless the item 
       ([PR Newswire, 2026-12-02](https://www.prnewswire.com/news-releases/bci-sonics-announces-nearly-us42-million-in-cumulative-funding-outlines-neuroai-strategy-302955059.html)).
       It also opened FUSLab, a focused-ultrasound research platform, about 2026-12-02 (search
       summaries of briefs.co and TechNode Global, unverified).
+  - **Smaller rounds, for context:** Alljoined (non-invasive, EEG, not ultrasound) filed a Form D
+    on 2026-11-23: $16.2M sold of an $18.7M offering, 45 investors
+    ([FourWeekMBA](https://fourweekmba.com/ai-brainwave-reading-start-up-alljoined-has-raised-16-2m/),
+    unverified). Not a peer; rounds this size are not significant.
   - **Exo Imaging:** a piezoelectric ultrasound chip with 4,096 elements, over $300M raised, and a
     Samsung Medison investment in May 2025 ([Pulse 2.0](https://pulse2.com/exo-imaging-35-million/);
     unverified).
@@ -341,8 +367,9 @@ in the format at the bottom. Baselines are as of **2026-11-18** unless the item 
   - +0.72 from 2026-09-22 to 2026-11-16
   - +0.38 from April 2026 to 2026-09-22 (computed in the repo from yfinance).
   - +0.62 over the 60 trading days from 2026-08-27 to 2026-11-19 (yfinance, computed 2026-11-20).
-    This is the window the Saturday run uses, so compare later values with this one, not with
-    the two above.
+  - **Latest: +0.71 over the 60 trading days from 2026-09-11 to 2026-12-04** (yfinance, computed by
+    the free check, 2026-12-05; in `research/BFLY/watch/BFLY_watch_state.json`). This is the
+    window the Saturday run uses, so compare later values with this one, not with the ones above.
 - **If you can't compute it,** say so and skip it.
 - **Significant:**
   - **Falling toward 0.2-0.3:** BFLY is trading on its own news.
@@ -352,6 +379,7 @@ in the format at the bottom. Baselines are as of **2026-11-18** unless the item 
 
 | When | What | Why it matters |
 |---|---|---|
+| January 2027 (day not yet known) | Disney v. Midjourney: hearing on Midjourney's motion for review of the magistrate judge's order, Dkt. 255 (#281) | W3: the source-code discovery fight |
 | Q1 2027 (stated "next quarter", 2026-12-01) | Fourth-generation Core product launch | Core growth; the thesis values Core at about $1.22 a share |
 | Late Jan to early Feb 2027 | Big tech Q4 results and capex guidance | W6 early warning |
 | About late Feb 2027 | BFLY Q4 2026 results, 2027 guidance, and the 2026 10-K (the 2025 10-K was filed 2026-02-27) | Guidance against the $150.2M consensus; Midjourney's remaining contracted revenue; ATM shares sold |

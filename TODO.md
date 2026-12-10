@@ -33,20 +33,14 @@
 ## Watch review backlog (2026-12-10)
 
 Cleared on 2026-12-10: duplicates and irrelevant items closed (#42, #44–#49, #51–#56), 55 seen
-rows dismissed, and #29 baselined. Still to check and baseline (CLAUDE.md "Workflow per company",
-step 3):
-- **Open issues:**
-  - #31: Neuralink's FDA pivotal trial clearance (W5)
-  - #41: Alljoined's $18.7M Form D (W5)
-  - #43: the W7 correlation at +0.71, W3 hearing dates moved and a new sealed motion, and
-    Gestala's $45M (unconfirmed, W5)
-  - #50: Kaon's $265M brain-interface launch (W5).
+rows dismissed, and #29, #31, #41, #43 and #50 baselined. Still to check and baseline (CLAUDE.md
+"Workflow per company", step 3):
 - **Closed by hand but never baselined:**
   - #18: EVOX scheduling order and discovery plan
   - #30: Disney post-mediation status conference vacated
   - #32 and #34: the board appointment (Patty Carrolo) and its 8-K.
-- **Still `reported` in the seen-log:** the Disney orders, transcript, oppositions and scheduling
-  notices since 11-26, and EVOX #34–#36.
+- **Still `reported` in the seen-log:** the Disney order vacating the status conference (#290),
+  EVOX #34–#36, and a few November news items.
 
 ## Daily report redesign (owner, 2026-11-21 to 2026-11-24)
 
