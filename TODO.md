@@ -11,6 +11,42 @@
 - Done 2026-11-23: the EDGAR Form D search and the court dockets moved into the free check
   (`sec_fulltext` and `courtlistener` sources); the Midjourney Medical blog check was dropped
   (Cloudflare refuses automated reads, from the PC too).
+- **Fast lane fixed 2026-12-10.** The cron-job.org fast job had been sending `now`, so the full
+  check ran every 15 minutes:
+  - duplicate `am-N` issues
+  - extra Opus use
+  - CourtListener HTTP 429s (125 requests a day).
+
+  Its body is now `{"ref":"main","inputs":{"mode":"fast"}}`. Every run from 17:00 UTC on 2026-12-10
+  logged `mode="fast"`.
+  - **Still to check:** one full weekday (`gh run list --workflow watch-check.yml`). Only the am
+    and pm runs should be `now`, with no `am-N` duplicates and no more 429s. Then check that the
+    next court check picks up the entries missed while it failed.
+- **Opus usage:** look at the watch runs' usage now that the fast lane is fixed.
+- **Check that the CourtListener links open** in a browser
+  (`.../docket/<id>/<slug>/?order_by=desc#entry-N`, fixed 2026-11-26). Code gets 403 from the
+  pages, so it can't be tested automatically.
+- **Disney docket #282 (2026-11-25):** likely the minutes of the 11-23 hearing on Midjourney's
+  motion (#139). Its text is on PACER only, which is in practice free under the $30-a-quarter fee
+  waiver. Read it there, or wait for news (W3).
+
+## Watch review backlog (2026-12-10)
+
+Cleared on 2026-12-10: duplicates and irrelevant items closed (#42, #44–#49, #51–#56), 55 seen
+rows dismissed, and #29 baselined. Still to check and baseline (CLAUDE.md "Workflow per company",
+step 3):
+- **Open issues:**
+  - #31: Neuralink's FDA pivotal trial clearance (W5)
+  - #41: Alljoined's $18.7M Form D (W5)
+  - #43: the W7 correlation at +0.71, W3 hearing dates moved and a new sealed motion, and
+    Gestala's $45M (unconfirmed, W5)
+  - #50: Kaon's $265M brain-interface launch (W5).
+- **Closed by hand but never baselined:**
+  - #18: EVOX scheduling order and discovery plan
+  - #30: Disney post-mediation status conference vacated
+  - #32 and #34: the board appointment (Patty Carrolo) and its 8-K.
+- **Still `reported` in the seen-log:** the Disney orders, transcript, oppositions and scheduling
+  notices since 11-26, and EVOX #34–#36.
 
 ## Daily report redesign (owner, 2026-11-21 to 2026-11-24)
 
@@ -22,14 +58,33 @@ a notice as a comment on one pinned issue. BFLY only for now; HYPR joins when it
   - the full page and summary renamed to `reports/<T>/full.html` and `reports/summary.html`
   - the old dated pages and `scripts/daily_report.ps1` deleted (the Windows task was never
     registered).
-- **Next:**
-  - the workflow `.github/workflows/daily-report.yml` (daily and weekly). It fetches the issue's
-    comments for notes, commits `reports/` and the flag logs, deploys Pages, and comments on the
-    pinned issue.
-  - Turn Pages on, with the source set to GitHub Actions.
-  - The owner adds two cron-job.org jobs (daily 1:45 pm Pacific on weekdays, weekly Saturday
-    8 am).
-  - The first run shows whether Yahoo answers GitHub's machines.
+- The state file was removed, so the first GitHub run starts empty.
+- **Next, step 4: `.github/workflows/daily-report.yml`.**
+  - **Triggers:** `workflow_dispatch` with input `kind: daily | weekly`. Backup crons: weekdays
+    21:45 UTC, Saturday 16:13 UTC.
+  - **Settings:** concurrency group `daily-report`; `actions/cache` for `data/`; secret
+    `SEC_USER_AGENT`.
+  - **Daily run:**
+    - Find the open issue labelled `daily`, or create and pin it ("BFLY daily").
+    - Fetch its comments: `gh api --paginate repos/$REPO/issues/$N/comments > out/comments.json`.
+    - Run `python scripts/daily.py --refresh --notice out/notice.md --comments out/comments.json`.
+    - Comment the notice on the issue, ending with a mention of the owner's GitHub login.
+  - **Weekly run:** also `python scripts/report.py --refresh`.
+  - **Then, on both:**
+    - Commit `reports/` and `research/*/*_flags.csv`, then `git pull --rebase` and push.
+    - Deploy `reports/` to Pages with `actions/upload-pages-artifact` and `actions/deploy-pages`
+      (permissions `pages: write` and `id-token: write`).
+  - **Turning on Pages:** `gh api -X POST repos/:owner/:repo/pages -f build_type=workflow`. **Ask
+    the owner first**, because it publishes the site.
+  - **Testing:** run one manual `daily` and one `weekly`. The first run shows whether Yahoo answers
+    GitHub's machines. If it doesn't, the page shows the price error and the run fails.
+- **Step 5, the owner:** two more cron-job.org jobs.
+  - They use the same token and headers as the watch jobs.
+  - The URL ends `.../actions/workflows/daily-report.yml/dispatches`.
+  - Times are Pacific:
+    - **daily:** `45 13 * * 1-5`, body `{"ref":"main","inputs":{"kind":"daily"}}`
+    - **weekly:** `0 8 * * 6`, body `{"ref":"main","inputs":{"kind":"weekly"}}`.
+  - Then check the first scheduled day.
 
 ## Readability (owner, 2026-11-21)
 
@@ -120,15 +175,12 @@ Started 2026-11-15. Prices as of 2026-11-13 ($6.08). The research behind these d
 
 ## Parked (come back to these, don't let them stall the list above)
 
-- **Evercore fireside chat replay (2026-12-01):** check the owner's notes against the webcast
-  (Events & Presentations on BFLY's investor site). Get:
-  - the three exclusivity tiers and who is in each
-  - the exact partner-count wording
-  - the CFO's 2027 Embedded comment, word for word
-  - any named non-healthcare market.
-
-  Then ask IR how 11 partners (July) became 12, and whether Forest and Merge count as one. Notes
-  are in research/BFLY/BFLY_detail.md, "Evercore fireside chat".
+- **Evercore fireside chat (2026-12-01):** done 2026-12-10 from Investing.com's write-up, which
+  the owner judged more accurate than their notes. The tiers, the CFO's exit-rate comment, Apollo
+  and the 2030 mix are in research/BFLY/BFLY_detail.md, "Evercore fireside chat". Still open:
+  - Ask IR how 11 partners (July) became 12, and whether Forest and Merge count as one.
+  - The 2027 Embedded floor (about $44M) is about $3M above the base case's $41M. Revisit it with
+    February's guidance.
 
 - **Embedded deal log** (from the 2026-11-18 hypothesis in `research/BFLY/BFLY.md`): one row per
   partner. Fields:

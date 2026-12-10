@@ -71,22 +71,40 @@ in the format at the bottom. Baselines are as of **2026-11-18** unless the item 
   - **Named partners:** Midjourney (Nov 2025), Forest Neurotech (Oct 2023), Mendaera (Dec 2023),
     Sonic Incytes, Aleph Neuro, Merge Labs (release 2026-09-01), Bridge Neurotech (announced 2026-10-06; signed by 2026-09-30, as it earned Q3 revenue),
     and one brain-interface partner still in stealth.
-  - **Partner count (as of 2026-12-01):** 12 partners, 6 public and 6 in stealth. This is what the
-    CEO said at the Evercore Healthcare Conference fireside chat on 2026-12-01 (the owner's notes;
-    replay on BFLY's investor site). Earlier: 11 in the Q2 2026 release. The Q3 2026 release said
-    three brain-interface partners were added, but gave no total.
-  - **Seven partners are named publicly, though the CEO said six.** Merge Labs spun out of Forest
+  - **Source for the 2026-12-01 baselines below:** the [Investing.com write-up, 2026-12-01](https://www.investing.com/news/transcripts/butterfly-network-at-evercore-healthconx-platform-shift-gains-speed-93CH-5059898) of the Evercore Healthcare
+    Conference fireside chat (CEO Joe DeVivo, CFO John Doherty), unverified. It replaced the
+    owner's notes from the live call on 2026-12-10, at the owner's request.
+  - **Partner count (2026-12-01):** "12 signed partnerships", 6 public and 6 in stealth. Earlier:
+    11 in the Q2 2026 release. The Q3 2026 release said three brain-interface partners were added,
+    but gave no total.
+  - **Seven partners are named publicly, though the company says six.** Merge Labs spun out of Forest
     Neurotech ([TechCrunch, 2026-01-15](https://www.techcrunch.com/2026/01/15/openai-invests-in-sam-altmans-brain-computer-interface-startup-merge-labs/)),
-    so the two may be counted as one. Report any statement that settles this.
-  - **Exclusivity tiers (2026-12-01):** three tiers; only Midjourney is in the top one. The tier
-    definitions are not recorded.
-  - **Outside healthcare:** management says it is moving into non-healthcare markets (2026-12-01).
-    No market or partner has been named. A Morgan Stanley conference summary (2026-09-15)
-    mentioned material stress sensing.
-  - **Sales:** all 12 partners came inbound; a B2B sales team is being built (2026-12-01).
-  - **2027 Embedded:** the CFO said to start from the 2026 figure divided by 4 a quarter, and that he
-    expects growth on top, without a figure (2026-12-01). A growth figure or the 2027 guidance
-    (about late Feb 2027) supersedes this.
+    so the two may be counted as one. The write-up names Mendaera, Sonic Incytes, Merge Labs,
+    Midjourney and "multiple" brain-interface companies, which doesn't settle it. Report any
+    statement that does.
+  - **Exclusivity tiers (2026-12-01):**
+    - Tier 1, investigational: partners buy software and hardware for research, with no IP
+      protection. "Most" partners.
+    - Tier 2, development: freedom to operate, and the partner can build its own IP on Butterfly's
+      platform. "About two" partners (Merge's one-way exclusivity fits here; our reading).
+    - Tier 3, commercial: exclusivity and supply-chain protection. One partner, Midjourney.
+  - **Outside healthcare:** the first non-healthcare deal is "close to signing" (2026-12-01). No
+    market or partner named. A Morgan Stanley conference summary (2026-09-15) mentioned material
+    stress sensing.
+  - **Sales:** moved "from mostly inbound interest to proactive outreach"; a dedicated Embedded team,
+    senior B2B hires and weekly pipeline calls (2026-12-01).
+  - **2027 Embedded:** the CFO said to use the 2026 year-end exit rate as the 2027 base, with growth
+    on top (no figure). Embedded is expected to exit 2026 at about $11M a quarter. Initial 2026
+    guidance was $7-8M a quarter, ±$2M with milestones. Some lumpiness remains while partners move
+    from research to commercialization, and deal terms are becoming more back-end weighted
+    (2026-12-01). The 2027 guidance (about late Feb 2027) supersedes this.
+  - **Apollo (next-generation chip):** engineers working on it were redirected to customer
+    development (2026-12-01). No timeline given. That this slows Apollo is our inference; the
+    write-up doesn't say so. Earlier: Apollo chips to Midjourney "by the end of 2027" (Q2 2026 call).
+  - **Core:** the fourth-generation product launches "next quarter", so about Q1 2027 (2026-12-01).
+  - **2030 target:** "at least $550 million", more than 40% a year from the 2026 midpoint guidance of
+    $124.5M. Embedded about two-thirds, Core about one-third. "Midjourney alone could contribute about
+    one-quarter of the 2030 revenue base" (2026-12-01).
   - **Disclosed deal sizes:**
     - Midjourney: $65M fixed over 5 years, plus up to $9M of milestones.
     - Forest: $20M over 5 years.
@@ -99,9 +117,9 @@ in the format at the bottom. Baselines are as of **2026-11-18** unless the item 
   - a partner product launch
   - a stealth partner being named
   - a partner leaving, or a new partner total
-  - a partner moving up an exclusivity tier, or tier definitions being published
-  - a named non-healthcare market or partner
-  - news on the Apollo chip (the next-generation chip).
+  - a partner moving up an exclusivity tier, above all a second Tier 3 (commercial) deal
+  - the first non-healthcare deal signed, or its market named
+  - news on the Apollo chip (the next-generation chip): a timeline, or engineers moved back to it.
 
 ### W2. Funding for the brain-interface partners
 
@@ -261,6 +279,13 @@ in the format at the bottom. Baselines are as of **2026-11-18** unless the item 
   - **Ultrasound brain-interface companies:** Nudge (focused-ultrasound stimulation), and Gestala
     and Sisun Tech in China. These are unlikely to buy from a US supplier
     ([InsideBCI](https://insidebci.com/news/2026-09-01-merge-labs-butterfly-network-poseidon-ultrasound-chip-bci-licensing-deal/)).
+    - **BCI SONICS** (Shanghai; recorded 2026-12-10): cumulative funding near RMB 300M (about
+      US$42M), including a RMB 200M round led by HongShan and Yunqi Partners. Transcranial
+      focused-ultrasound stimulation (FUS Neuro, a phased array); a type-testing report on the way
+      to a Class III device in China, which is not an approval. No chip supplier named
+      ([PR Newswire, 2026-12-02](https://www.prnewswire.com/news-releases/bci-sonics-announces-nearly-us42-million-in-cumulative-funding-outlines-neuroai-strategy-302955059.html)).
+      It also opened FUSLab, a focused-ultrasound research platform, about 2026-12-02 (search
+      summaries of briefs.co and TechNode Global, unverified).
   - **Exo Imaging:** a piezoelectric ultrasound chip with 4,096 elements, over $300M raised, and a
     Samsung Medison investment in May 2025 ([Pulse 2.0](https://pulse2.com/exo-imaging-35-million/);
     unverified).
@@ -327,7 +352,7 @@ in the format at the bottom. Baselines are as of **2026-11-18** unless the item 
 
 | When | What | Why it matters |
 |---|---|---|
-| 2026-12-01, 3:50 pm ET | Fireside chat at the Evercore Healthcare Conference, Miami (CEO, CFO, CAO; webcast on the IR site). [Release, 2026-11-17](https://ir.butterflynetwork.com/News/press-releases/news-details/2026/Butterfly-Network-to-Present-at-9th-Annual-Evercore-Healthcare-Conference-on-December-1-2026/default.aspx) | Any update on Embedded partners, the partner count or new deals (W1) |
+| Q1 2027 (stated "next quarter", 2026-12-01) | Fourth-generation Core product launch | Core growth; the thesis values Core at about $1.22 a share |
 | Late Jan to early Feb 2027 | Big tech Q4 results and capex guidance | W6 early warning |
 | About late Feb 2027 | BFLY Q4 2026 results, 2027 guidance, and the 2026 10-K (the 2025 10-K was filed 2026-02-27) | Guidance against the $150.2M consensus; Midjourney's remaining contracted revenue; ATM shares sold |
 | End of 2027 (stated) | Midjourney's first spa, San Francisco | W3 |

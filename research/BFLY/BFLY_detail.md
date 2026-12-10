@@ -857,30 +857,66 @@ Transcript quotes went through a fetch tool. Check them against the replays befo
 - how much of guidance is Embedded
 - Midjourney's revenue after Q4 2025.
 
-## Evercore fireside chat, 2026-12-01 (owner's notes, unverified)
+## Evercore fireside chat, 2026-12-01 (Investing.com's write-up, unverified)
 
-The 9th Annual Evercore Healthcare Conference, Miami, 3:50 pm ET; CEO Joseph DeVivo and CFO John
-Doherty ([event release, Finviz](https://finviz.com/news/424349/butterfly-network-to-present-at-9th-annual-evercore-healthcare-conference-on-december-1-2026)).
-The owner listened live; these are the owner's notes, not a transcript. The webcast replay should be
-in Events & Presentations on BFLY's investor site. Check quotes there before citing them.
+The 9th Annual Evercore Healthcare Conference, Miami, 3:50 pm ET; CEO Joe DeVivo and CFO John
+Doherty, with Evercore's Daniel Markowitz
+([event release, Finviz](https://finviz.com/news/424349/butterfly-network-to-present-at-9th-annual-evercore-healthcare-conference-on-december-1-2026)).
+
+**Source:** the [Investing.com write-up, 2026-12-01](https://www.investing.com/news/transcripts/butterfly-network-at-evercore-healthconx-platform-shift-gains-speed-93CH-5059898), published 2026-12-01 5:28 pm ("By Investing.com"; key takeaways, sections
+and an appended transcript). Read 2026-12-10: the first half of the page word for word, the rest
+only as a fetch tool's summary. Points from the summary alone are marked. Until 2026-12-10 this
+section held the owner's notes from the live call; the owner judged the write-up more accurate and
+asked for it to replace them. Where the two differed:
+- **2027 base:** the notes said 2026 ÷ 4; the write-up says the year-end exit rate.
+- **Lumpiness:** the notes said revenue will be "smooth, not lumpy"; the write-up says lumpiness
+  remains.
+- **Sales:** the notes said all 12 partners came inbound; the write-up says the company moved from
+  mostly inbound to outreach.
+- **Chip claim:** the notes had a software-upgradable chip claim that the verbatim half of the
+  write-up doesn't contain.
 
 **What was said**
-- **Partners:** 12 Embedded partners, 6 public and 6 still in stealth. All 12 came to Butterfly
-  (inbound). A B2B sales team is now being built.
-- **Three tiers of exclusivity** for partners. Midjourney is the only one at the third, top tier.
-  The owner doesn't recall how the tiers are defined (check the replay).
-- **CFO on modeling Embedded:** take the 2026 figure and divide by 4 per quarter as the starting
-  point, and he expects growth on top of that. He gave no growth figure; the owner's read is that
-  he kept it vague on purpose. Revenue should be smooth, not lumpy, as it shifts from contracts to
-  selling products.
-- **Product claims:** the fourth-generation probe has the best image quality of any probe. A
-  semiconductor scanner can be improved in software after launch; a crystal (piezoelectric) one
-  can't, and tech companies find that "addicting".
-- **Core:** very bullish on point-of-care ultrasound (POCUS); ahead of competitors on software; can
-  walk into hospitals and generate new business.
-- **Outside healthcare:** moving into non-healthcare markets, which should grow faster without
-  regulation. No market or partner was named.
-- **2030:** restated "$550M by 2030", described as 40% growth a year.
+- **Partners:** "12 signed partnerships", 6 public and 6 in stealth, across healthcare and
+  non-healthcare. Named: Mendaera, Sonic Incytes, Merge Labs, Midjourney and "multiple"
+  brain-interface companies.
+- **Three tiers:**
+  - Tier 1, investigational: partners buy software and hardware for research, with no IP protection.
+  - Tier 2, development agreements: freedom to operate, and the partner can build its own IP on
+    Butterfly's platform.
+  - Tier 3, commercial: exclusivity and supply-chain protection.
+
+  "Most current partnerships are still in Tier 1, with about two in Tier 2 and one in Tier 3"
+  (Midjourney, "the most significant partnership so far").
+- **Midjourney's path:** it first approached Butterfly in November 2024 to buy software and chips, and
+  kept buying chips through 2025. By the end of 2025 it wanted to commercialize and asked for
+  supply-chain IP protection and exclusivity. It is pursuing a whole-body scanner on "an aggressive
+  timeline to market" (no date).
+- **CFO on modeling 2027 Embedded:** "use the year-end exit rate as the base for 2027, then divide by
+  four", with growth beyond that. Embedded is expected to exit 2026 at "about an $11 million
+  quarterly run rate". Asked in the Q&A whether $11M a quarter is a fair base, he pointed to the
+  original 2026 guide of $7-8M a quarter (±$2M with milestones) and said the exit rate should be the
+  starting point. Formal 2027 guidance comes in February; he doesn't want to "get out in front of
+  our skis".
+- **Lumpiness:** "some revenue lumpiness remains as new partnerships move from research to
+  commercialization", because revenue depends on milestones. Deal terms are becoming more
+  "backend-weighted". It should become more predictable as the platform matures.
+- **Apollo:** "Engineering resources that had been tied to the next-generation Apollo chip were
+  redirected to customer development work." No timeline.
+- **Core:** the fourth-generation product launches "next quarter", after "nearly three years of iQ3
+  in the market", and "is intended to deliver the best image quality in the market". "Several
+  hundred thousand" devices sold across three chip generations. The approach to hospitals is
+  "software first, then hardware follow-on", with a sales team for hospital executives.
+- **Sales:** moved "from mostly inbound interest to proactive outreach": a dedicated Embedded team,
+  senior B2B hires and weekly pipeline calls.
+- **Outside healthcare:** "close to signing its first non-healthcare deal". It may scale faster
+  because it needs no regulatory approval in the same way. No market named.
+- **2030:** "at least $550 million", raised partly because of Midjourney. Doherty said he is "very
+  confident" and that the target implies growth of more than 40% a year from the 2026 midpoint
+  guidance ($124.5M). Embedded about two-thirds, Core about one-third. "Midjourney alone could
+  contribute about one-quarter of the 2030 revenue base."
+- Investing.com's own additions (InvestingPro and market data, not the company): trailing revenue
+  about $123M, up about 39%; gross margin about 70%. Not used here; our figures come from filings.
 
 **Checks against what we already had**
 
@@ -926,62 +962,75 @@ in Events & Presentations on BFLY's investor site. Check quotes there before cit
    - **Ask IR** how 11 (July) becomes 12, and whether Forest is still counted.
 2. **"No new signings since Q3"** covers about a month, too short to mean much alone. Net +1 since
    July, with a pipeline of "over 40" (Q1 2026 call) and outbound selling since early 2026, is
-   slower conversion than the year's pace.
-3. **Exclusivity tiers fit the path the CEO described on the Q1 2026 call** (lab proof, development
+   slower conversion than the year's pace. The write-up's "close to signing" a first
+   non-healthcare deal would be the next addition.
+3. **The tiers fit the path the CEO described on the Q1 2026 call** (lab proof, development
    agreement, chip purchases, then a product purchase or exclusive license: "the exclusivity is
    what they're paying for"). Merge's exclusivity runs one way (Butterfly may license others in its
-   field), consistent with Merge being below the top tier. So after about three years of the
-   program, one partner has reached the tier that pays Midjourney-sized fees.
-4. **The CFO's 2027 Embedded figure (estimate):**
-   - 2026 Embedded: $27.6M in the first nine months (Q3 2026 10-Q), plus Q4. Q4 total is guided at
-     $31-34M; with Core at about $21.5-24M, Q4 Embedded is about $8-11M. That gives about $36-39M
-     for 2026, or about $9-10M a quarter. That is the CFO's starting point, with growth on top.
-   - **How much growth each figure needs over $36-39M:**
+   field), consistent with Merge being in Tier 2 (our reading). So after about three years of the
+   program, one partner has reached the tier that pays Midjourney-sized fees. About nine of 12 are
+   research buyers (our arithmetic, if all 12 are tiered), which earn small hardware and software
+   sales until they move up.
+4. **The CFO's 2027 Embedded starting point (our arithmetic):**
+   - The year-end exit rate of about $11M a quarter is about $44M a year. That is the floor, with
+     growth on top. The write-up's "then divide by four" is ambiguous (the exit rate is already
+     quarterly), but both readings land at about $11M a quarter. The fetch tool's summary of the
+     later half restates it as "roughly the 2026 total divided by four", which would be about $9-10M
+     a quarter (2026 about $36-39M: $27.6M in the first nine months, Q3 2026 10-Q, plus Q4 Embedded of
+     about $8-11M from the $31-34M Q4 guide less Core). The verbatim Q&A answer is the exit rate,
+     so that is the reading used here.
+   - **How each 2027 figure compares with about $44M:**
 
-     | 2027 Embedded | Growth needed |
+     | 2027 Embedded | Against the floor |
      |---|---|
-     | Our bear, $28M | a fall of about 25% |
-     | Our base, $41M | about +5-14% |
-     | Our bull, $53M | about +36-47% |
-     | Implied by the $150.2M consensus, about $54-58M (Core $92-96M) | about +40-60% |
+     | Our bear, $28M | about 36% below |
+     | Our base, $41M | about 7% below |
+     | Our bull, $53M | about 20% above |
+     | Implied by the $150.2M consensus, about $54-58M (Core $92-96M) | about 23-32% above |
 
-   - "Growth on top", with no number, fits anything from our base to the bull. It rules out the
-     bear's fall, if he is right. It neither confirms nor rules out consensus, which needs the top
-     of that range.
-   - Earlier wording was similar: "live in the space that we are in now" (about $11M a quarter,
-     Q3 2026 call). The vagueness matches the stated policy: "we guide what is signed".
-   - So February's 2027 guidance will probably start near the floor (about $127-133M in total with
-     Core up 6%) and beat later, as in 2026. For 2026 itself, though, the first guidance was above
-     the $106.5M consensus (see "What the market is pricing"). The size of Q4 deals and 2027
-     guidance decide which.
-   - Midjourney's reported revenue falls in 2027 (front-loaded, about $17M, estimate), so any growth
-     means the other partners more than double. Our base already assumes they about double.
-   - "Smooth, not lumpy" conflicts with the Q3 call ("Embedded revenue does not recognize evenly
-     quarter to quarter"). Product revenue is still far off: Mendaera's is "a year or two" away and
-     Midjourney's chip purchases come in "the outer years".
-5. **$550M by 2030 against 40% a year (estimate):**
+   - So the base sits just under management's floor, and the bull and consensus need growth of
+     about a fifth to a third on top of it. It agrees with the Q3 call ("live in the space that we are
+     in now", about $11M a quarter) and with how the base was set on 2026-11-15 ("2027 leans toward
+     ... about $44M"). Base and bull stay as they are until February's guidance; the base could
+     move up by about $3M.
+   - The policy is "we guide what is signed", so February's 2027 guidance will probably start near
+     the floor (about $127-133M in total with Core up 6%) and beat later, as in 2026. For 2026 itself,
+     though, the first guidance was above the $106.5M consensus (see "What the market is pricing").
+   - Midjourney's reported revenue falls in 2027 (front-loaded, about $17M, estimate), so holding $11M
+     a quarter means the other partners more than double. Our base already assumes they about double.
+   - Lumpiness stays, as the Q3 call also said ("Embedded revenue does not recognize evenly quarter
+     to quarter"). Product revenue is still far off: Mendaera's is "a year or two" away and
+     Midjourney's chip purchases come in "the outer years". "Backend-weighted" terms mean less
+     up front and more on partners' commercial success.
+5. **$550M by 2030 against 40% a year (our arithmetic):**
    - From 2025 revenue of $97.6M (sum of the four quarters, table above), 40% a year for five years
      gives about $525M. From 2026's guided $124.5M, $550M needs about 45% a year.
    - 2026 grows about 28%. If 2027 reaches the $150.2M consensus (+21%), 2028-2030 need about 54%
      a year; at about $130M (+4%), about 62%. The target is back-loaded onto the Midjourney spa,
      the Apollo chip and partners' products, whatever 2027 turns out to be.
-   - This settles the open question on $550M against $500M: management said $550M again, in
-     public.
-6. **Image quality, software-updatable chips, POCUS, non-healthcare:** no figures or independent
-   comparison were given. The software point is real as far as it goes: the transmit and receive
-   electronics sit on the chip and are programmable (see "Why partners use the chip"). But
-   piezoelectric systems also improve through back-end software, and Exo Imaging's chip makes the
-   same on-chip argument. The POCUS claim is testable in Core growth (about 6% in the first nine
-   months of 2026). Non-healthcare was first mentioned on the Q3 call ("our first market that we
-   are having dialogue in and doing labs"), and a Morgan Stanley summary mentioned material stress
-   sensing (2026-09-15). No partner yet; worth nothing until one is named.
+   - This settles the open question on $550M against $500M: management said "at least $550
+     million" again, in public.
+   - **The mix:** two-thirds Embedded is about $367M, and Midjourney's quarter is about $137M a year,
+     against fixed fees of about $10M a year to 2030. So the target assumes Midjourney's scanner and
+     spa sales are well under way by 2030, on top of the fees. Core's third, about $183M, needs about
+     21% a year from 2026's $85.5M run rate, against about 6% in the first nine months of 2026.
+     Both halves of the target are steep.
+   - **Apollo was slowed** (engineers moved to customer work; the slowing is our reading), and it is
+     one of the drivers named for 2030. Apollo chips were due to reach Midjourney "by the end of
+     2027" (Q2 2026 call). No new date was given.
+6. **Image quality, POCUS, non-healthcare:** no figures or independent comparison were given. The
+   image-quality claim is testable after the fourth-generation launch (about Q1 2027), and the POCUS
+   claim in Core growth (about 6% in the first nine months of 2026). Non-healthcare was first
+   mentioned on the Q3 call ("our first market that we are having dialogue in and doing labs"), and
+   a Morgan Stanley summary mentioned material stress sensing (2026-09-15). A deal is now "close to
+   signing", but it is worth nothing until it is signed and its market named.
 
 **Context for the tone.** A $150M ATM has been open since 2026-10-29, so a higher price means
 fewer new shares for the same cash. The CEO made a discretionary sale on 2026-10-30. A conference
 fireside chat is an investor-relations event; confident management is the norm there, not a
-signal. What carries information is specific, checkable statements (the CFO's 2027 Embedded
-comment, the partner count) and what goes unsaid (no tier definitions, no non-healthcare market,
-no deal sizes).
+signal. What carries information is specific, checkable statements (the $11M exit rate, the
+partner count and tiers, Apollo's engineers) and what goes unsaid (no non-healthcare market, no deal
+sizes, no Apollo date).
 
 ## What the market is pricing (checked 2026-11-15)
 

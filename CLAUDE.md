@@ -3,7 +3,8 @@
 Python tooling for analyzing stocks, mainly US small caps. The owner uses it for both
 long-term holds and shorter swing/catalyst trades.
 
-**Where work stands, and what's next: [HANDOFF.md](HANDOFF.md).** Read it at the start of a session.
+**What's next:** `TODO.md`, then the open
+[`watch` issues](https://github.com/tenacioustuna22/small-cap-analysis/issues?q=is%3Aissue+is%3Aopen+label%3Awatch).
 
 ## Watchlist
 
@@ -129,6 +130,15 @@ group; a dropped waiting run loses nothing, since the seen-log is the record.
 - Always show the as-of date for prices and the filing date for fundamentals.
 - If data is missing or stale, say so. Do not fill gaps with estimates unless they are
   labeled as estimates with the method shown.
+- **Our own inferences carry their working wherever they appear**, in files and in chat: write
+  "about 14 (11 in July + 3 announced in Q3; the company gave no total)", never a bare "about 14".
+  Before adding counts from two sources, check whether they overlap. When a later source gives the
+  real figure, say that the inference was wrong and why. ("About 14 partners", our sum from
+  2026-11-16, double-counted one partner and was later remembered as the company's figure. The
+  company said 12 on 2026-12-01.)
+- **Conclusions go into the repo in the same turn they are reached.** Chat history does not survive
+  compaction or a new session, and Claude's memory folder stays on one PC. Only the repo files carry
+  over.
 - Small-cap data is messy: check for reverse splits, SPAC-era share counts, and
   restated figures before comparing periods.
 - Output is analysis, not financial advice. Present risks alongside any bullish case.
@@ -158,6 +168,24 @@ group; a dropped waiting run loses nothing, since the seen-log is the record.
 - Cache downloaded data in `data/` and reuse it; don't re-fetch on every run.
 - Keep fetching separate from calculation so metrics can be tested on saved data.
 - Secrets and personal details go in `.env` (git-ignored), never in code.
+
+## Working notes for Claude (Windows)
+
+- **Edit scripts:** Bash heredocs here collapse `\\` to `\`, which breaks Python escapes and
+  Windows paths. Write edit scripts with the Write tool into the scratchpad, or use the Edit tool.
+- **Line endings:** most files are CRLF in the working copy, so match `\r\n` when replacing
+  multi-line text (check the bytes; `grep -c $'\r'` is unreliable here). Change `BFLY_seen.csv`
+  only through its status field or `news_watch.save_seen`, so the diff stays small.
+- **Output:** the console is cp1252, so scripts that print ⚑ call
+  `sys.stdout.reconfigure(encoding="utf-8")`. PowerShell shows UTF-8 CSVs as mojibake unless they
+  are read with `-Encoding utf8`.
+- **gh** is at `C:\Program Files\GitHub CLI\gh.exe` and may not be on PATH.
+- **Screenshots:** headless Edge's minimum window is 477px. For a 390px phone view, load the page in
+  an iframe 390px wide. Use `--blink-settings=preferredColorScheme=1` for light, or `=0` with
+  `--force-dark-mode` for dark.
+- **Owner's notes:** in the flag log, notes are the owner's view; check what can be checked before
+  adding one. When the owner's notes from a call differ from a transcript or write-up of it, use
+  the written source (owner, 2026-12-10).
 
 ## Commands
 

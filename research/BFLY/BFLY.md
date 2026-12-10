@@ -15,24 +15,33 @@ from outside the filings.
 - **Why these things are watched** (the layers from BFLY's own deals out to the AI spending cycle):
   [BFLY_detail.md](BFLY_detail.md), "What to watch for AI conditions".
 
-## Evercore fireside chat, 2026-12-01 (owner's notes)
+## Evercore fireside chat, 2026-12-01
 
-No new filed figures. What it changes (working in [BFLY_detail.md](BFLY_detail.md)):
-- **12 Embedded partners, 6 public and 6 in stealth.** That is net +1 since July's 11 (our "about
-  14" was an inference). Whether anyone left is unclear: the company counts partners loosely and by
-  announcement, and no departure has been disclosed. Seven are named publicly; Merge Labs spun out
-  of Forest Neurotech, so they may count as one. Ask IR.
-- **Only Midjourney is in the top of three exclusivity tiers.** That confirms the concentration.
-- **CFO: start 2027 Embedded from 2026 ÷ 4 a quarter, with growth on top** (unquantified, likely
-  vague on purpose). 2026 is about $36-39M (estimate). Our base ($41M) needs about +5-14%, the bull
-  ($53M) about +40%, and the $150.2M consensus about +40-60%. So it fits base to bull and rules out
-  the bear's fall, but doesn't confirm consensus. Guidance in February will probably start near
-  the floor, since BFLY guides only what is signed.
-- **$550M by 2030 was restated, "40% a year".** Even from the 2027 consensus, 2028-2030 need about
-  54% a year (estimate). The target is a hockey stick.
-- Claims with nothing to check yet: best image quality, software-upgradable chips, POCUS strength,
-  and unnamed non-healthcare markets.
-- **Scenarios unchanged:** the CFO's comment fits the range between base and bull.
+Source: the [Investing.com write-up, 2026-12-01](https://www.investing.com/news/transcripts/butterfly-network-at-evercore-healthconx-platform-shift-gains-speed-93CH-5059898) (unverified). It replaced the owner's notes on 2026-12-10. No new filed
+figures. What it changes (working in [BFLY_detail.md](BFLY_detail.md)):
+- **12 Embedded partners, 6 public and 6 in stealth.** That is net +1 since July's 11. (We had once
+  written "about 14": that was our own sum, July's 11 plus Q3's three announced brain-interface
+  partners, and it double-counted. The Q2 call had already counted one of them.) No departure has
+  been disclosed. Seven are named publicly; Merge Labs spun out of Forest Neurotech, so they may
+  count as one. Ask IR.
+- **Three exclusivity tiers: most partners are research buyers** (software and hardware, no IP
+  rights), **about two have development agreements, and only Midjourney has a commercial,
+  exclusive deal.** After about three years of the program, one partner pays Midjourney-sized fees.
+- **CFO: start 2027 Embedded from the year-end exit rate, about $11M a quarter, with growth on
+  top** (no figure). That is about $44M a year (our arithmetic). Our base ($41M) is about 7% below
+  it, the bull ($53M) is about 20% above, and the $150.2M consensus implies about 23-32% above.
+  So the base looks slightly low for 2027 on management's framing. February's guidance ("we guide
+  what is signed") is the real test.
+- **Apollo, the next chip, slowed:** its engineers were moved to customer development, with no
+  timeline (the slowing is our reading). Apollo is one of the drivers behind the 2030 target.
+- **$550M by 2030, about two-thirds Embedded, with Midjourney alone about a quarter.** A quarter
+  is about $137M a year (our arithmetic), against fixed fees of about $10M a year. So the target
+  assumes the scanner and spa are well under way by 2030. Core at a third (about $183M) needs about
+  21% a year from 2026's $85.5M, against about 6% now (our arithmetic).
+- **First non-healthcare deal "close to signing"**, market not named. Fourth-generation Core
+  product next quarter (about Q1 2027).
+- **Scenarios unchanged for now.** The base's 2027 Embedded figure sits just under the CFO's floor;
+  revisit it with February's guidance.
 
 ## What would change our mind
 
