@@ -15,6 +15,7 @@
   --cat-2: #eb6834;
   --cat-3: #1baf7a;
   --link: #1c5cab;
+  --flag: #c2410c; /* flagged lines; always paired with the ⚑ mark, never colour alone */
   --sans: system-ui, -apple-system, "Segoe UI", sans-serif;
   --mono: ui-monospace, "Cascadia Mono", Consolas, "SF Mono", monospace;
 }
@@ -34,6 +35,7 @@
     --cat-2: #d95926;
     --cat-3: #199e70;
     --link: #86b6ef;
+    --flag: #f08a5d;
   }
 }
 
@@ -350,6 +352,54 @@ footer p { margin: 0 0 4px; }
 .tip[hidden] { display: none; }
 .tip-value { font-size: 15px; font-weight: 650; }
 .tip-detail { margin-top: 2px; font: 11px/1.4 var(--mono); opacity: 0.75; }
+
+/* Daily page: what changed today, then the status page. Phone first. */
+.quote { margin: 0; text-align: right; }
+.quote .close { font-size: 30px; font-weight: 700; letter-spacing: -0.02em; }
+.quote .move { margin-left: 6px; font: 600 17px/1 var(--mono); color: var(--ink-2); }
+.quote .move.flagged { color: var(--flag); }
+.changes { list-style: none; margin: 18px 0 8px; padding: 0; }
+.changes li { padding: 11px 0 12px; border-top: 1px solid var(--grid); }
+.changes li.flagged { padding-left: 12px; border-left: 3px solid var(--flag); }
+.changes .group {
+  display: block;
+  font: 600 11px/1.5 var(--mono);
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.changes .line { display: block; max-width: 72ch; }
+.changes .flag { color: var(--flag); font-weight: 700; }
+.status h3 { margin-top: 28px; }
+.status p, .status li { max-width: 72ch; }
+.status td { font-size: 14px; }
+.status td:first-child { min-width: 14ch; }
+.links { margin: 32px 0 0; font-size: 14px; }
+.flaglog { list-style: none; margin: 18px 0 8px; padding: 0; }
+.flaglog > li { padding: 14px 0 6px; border-top: 1px solid var(--grid); }
+.flaglog .day { margin: 0; font: 600 14px/1.4 var(--mono); }
+.flaglog .changes { margin: 4px 0 0; }
+.flaglog .changes li { padding: 7px 0 8px 12px; border-top: 0; border-left: 3px solid var(--flag); }
+.flaglog .note { overflow-wrap: anywhere; max-width: 72ch; margin: 8px 0 8px; padding: 8px 12px; border-radius: 6px; background: var(--grid); }
+.flaglog .note .label { font: 600 11px/1.5 var(--mono); letter-spacing: 0.07em; text-transform: uppercase; color: var(--muted); margin-right: 6px; }
+.flaglog .note.empty { background: none; padding: 0; color: var(--muted); font-size: 14px; }
+@media (max-width: 600px) {
+  .quote { text-align: left; }
+  .cards, .cards tbody, .cards tr, .cards td { display: block; width: 100%; }
+  .cards thead { display: none; }
+  .cards tr { padding: 12px 0; border-top: 1px solid var(--grid); }
+  .cards td { padding: 3px 0; border: 0; min-width: 0 !important; }
+  .cards td[data-label]::before {
+    content: attr(data-label);
+    display: block;
+    font: 600 11px/1.5 var(--mono);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .cards td:first-child::before { display: none; }
+  .cards td:first-child { font-size: 15.5px; }
+}
 
 @media (max-width: 560px) {
   main { padding: 28px 16px 64px; }

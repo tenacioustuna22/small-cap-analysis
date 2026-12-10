@@ -68,7 +68,6 @@ def make_report(ticker: str = "TEST", **runway_args: float) -> TickerReport:
         offerings_since=date(2024, 11, 11),
         periodic_report=Filing("10-Q", FILED, "10-Q", "https://www.sec.gov/Archives/edgar/data/1/q.htm"),
         quotes=['We may sell up to $50.0 million under the "Sales Agreement" <ATM>.'],
-        earlier_reports=["2026-11-01.html"],
     )
 
 
@@ -118,8 +117,8 @@ def test_ticker_page_contains_figures_sources_charts_and_quotes():
     assert "$150.0M" in text
     assert "<li>We may sell up to $50.0 million under the &quot;Sales Agreement&quot; &lt;ATM&gt;.</li>" in text
     assert "<strong>Data note.</strong> cash figure includes restricted cash" in text
-    assert '<a href="2026-11-01.html">2026-11-01</a>' in text
-    assert '<a href="../index.html">Watchlist summary</a>' in text
+    assert '<a href="../index.html">Daily page</a> · <a href="../summary.html">Watchlist summary</a>' in text
+    assert "Earlier reports" not in text
 
 
 def test_ticker_page_shows_revenue_section_and_debt():
@@ -279,9 +278,9 @@ def test_summary_ranks_by_shortest_runway_and_links_with_the_given_prefix():
     text = render_summary([safe, tight], TODAY, link_prefix="")
 
     assert "TIGHT has the shortest runway: 4 to 6 months." in text
-    assert text.index('href="TIGHT/2026-11-12.html"') < text.index('href="SAFE/2026-11-12.html"')
+    assert text.index('href="TIGHT/full.html"') < text.index('href="SAFE/full.html"')
     assert "<strong>Data note.</strong> SAFE: cash figure includes restricted cash" in text
-    assert 'href="../SAFE/2026-11-12.html"' in render_summary([safe, tight], TODAY)
+    assert 'href="../SAFE/full.html"' in render_summary([safe, tight], TODAY, link_prefix="../")
 
 
 def test_usd():

@@ -1,12 +1,12 @@
 """Write HTML reports for watchlist tickers into reports/.
 
 Each run writes:
-    reports/<TICKER>/<today>.html   the full analysis for one company, with sources
-    reports/_summary/<today>.html   every active ticker side by side
-    reports/index.html              the latest summary: open this one
+    reports/<TICKER>/full.html      the full analysis for one company, with sources
+    reports/summary.html            every active ticker side by side
 
-Running again on the same day overwrites that day's files; earlier days are kept.
-The summary and index are only written when no tickers are named. Peer tables always
+Each run overwrites them; earlier versions are in git history. GitHub rebuilds them weekly
+(.github/workflows/daily-report.yml). reports/index.html is the daily page (scripts/daily.py).
+The summary is only written when no tickers are named. Peer tables always
 compare against every active and peer ticker in watchlist.csv.
 
 Usage:
@@ -268,7 +268,7 @@ def main() -> int:
 
     has_page = set(load_tickers()) | set(tickers)
     peer_rows = {
-        t: PeerRow(t, f"../{t}/{today}.html" if t in has_page else "", r.valuation, r.financials,
+        t: PeerRow(t, f"../{t}/full.html" if t in has_page else "", r.valuation, r.financials,
                    profitability=r.profitability)
         for t, r in built.items()
     }
@@ -280,22 +280,16 @@ def main() -> int:
         if report is None:
             continue
         report.peers = [replace(row, is_self=(t == ticker)) for t, row in peer_rows.items()]
-        path = REPORTS_DIR / ticker / f"{today}.html"
-        if path.parent.exists():
-            report.earlier_reports = sorted(
-                (p.name for p in path.parent.glob("*.html") if p.name != path.name), reverse=True
-            )
+        path = REPORTS_DIR / ticker / "full.html"
         written.append(write(path, render_ticker_report(report)))
         print(f"{ticker}: {path.relative_to(ROOT)}")
         reports.append(report)
 
     to_open = written[0] if written else None
     if reports and whole_watchlist:
-        dated = write(REPORTS_DIR / "_summary" / f"{today}.html", render_summary(reports, today, "../"))
-        index = write(REPORTS_DIR / "index.html", render_summary(reports, today, ""))
-        print(f"Summary: {dated.relative_to(ROOT)}")
-        print(f"Open this: {index.relative_to(ROOT)}")
-        to_open = index
+        summary = write(REPORTS_DIR / "summary.html", render_summary(reports, today))
+        print(f"Summary: {summary.relative_to(ROOT)}")
+        to_open = summary
     elif reports:
         print("Summary not rewritten: run without tickers to refresh it.")
 

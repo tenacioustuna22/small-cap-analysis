@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Watchlist summary, 2026-11-15</title>
+<title>Watchlist summary, 2026-11-24</title>
 <style>
 /* Colour roles. Chart blues were checked with the dataviz palette validator in both modes. */
 :root {
@@ -22,6 +22,7 @@
   --cat-2: #eb6834;
   --cat-3: #1baf7a;
   --link: #1c5cab;
+  --flag: #c2410c; /* flagged lines; always paired with the ⚑ mark, never colour alone */
   --sans: system-ui, -apple-system, "Segoe UI", sans-serif;
   --mono: ui-monospace, "Cascadia Mono", Consolas, "SF Mono", monospace;
 }
@@ -41,6 +42,7 @@
     --cat-2: #d95926;
     --cat-3: #199e70;
     --link: #86b6ef;
+    --flag: #f08a5d;
   }
 }
 
@@ -143,6 +145,11 @@ h3 { margin: 36px 0 10px; font-size: 16px; font-weight: 650; }
   color: var(--ink-2);
 }
 .note strong { color: var(--ink); font-weight: 650; }
+/* Long text columns keep a readable width; on a narrow screen the table scrolls sideways instead */
+th.prose, td.prose { min-width: 34ch; }
+th.prose.narrow, td.prose.narrow { min-width: 22ch; }
+.note ul { margin: 6px 0 0; padding-left: 18px; }
+.note li + li { margin-top: 4px; }
 
 /* Tables */
 .table-wrap { overflow-x: auto; margin: 12px 0 24px; }
@@ -353,6 +360,54 @@ footer p { margin: 0 0 4px; }
 .tip-value { font-size: 15px; font-weight: 650; }
 .tip-detail { margin-top: 2px; font: 11px/1.4 var(--mono); opacity: 0.75; }
 
+/* Daily page: what changed today, then the status page. Phone first. */
+.quote { margin: 0; text-align: right; }
+.quote .close { font-size: 30px; font-weight: 700; letter-spacing: -0.02em; }
+.quote .move { margin-left: 6px; font: 600 17px/1 var(--mono); color: var(--ink-2); }
+.quote .move.flagged { color: var(--flag); }
+.changes { list-style: none; margin: 18px 0 8px; padding: 0; }
+.changes li { padding: 11px 0 12px; border-top: 1px solid var(--grid); }
+.changes li.flagged { padding-left: 12px; border-left: 3px solid var(--flag); }
+.changes .group {
+  display: block;
+  font: 600 11px/1.5 var(--mono);
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.changes .line { display: block; max-width: 72ch; }
+.changes .flag { color: var(--flag); font-weight: 700; }
+.status h3 { margin-top: 28px; }
+.status p, .status li { max-width: 72ch; }
+.status td { font-size: 14px; }
+.status td:first-child { min-width: 14ch; }
+.links { margin: 32px 0 0; font-size: 14px; }
+.flaglog { list-style: none; margin: 18px 0 8px; padding: 0; }
+.flaglog > li { padding: 14px 0 6px; border-top: 1px solid var(--grid); }
+.flaglog .day { margin: 0; font: 600 14px/1.4 var(--mono); }
+.flaglog .changes { margin: 4px 0 0; }
+.flaglog .changes li { padding: 7px 0 8px 12px; border-top: 0; border-left: 3px solid var(--flag); }
+.flaglog .note { overflow-wrap: anywhere; max-width: 72ch; margin: 8px 0 8px; padding: 8px 12px; border-radius: 6px; background: var(--grid); }
+.flaglog .note .label { font: 600 11px/1.5 var(--mono); letter-spacing: 0.07em; text-transform: uppercase; color: var(--muted); margin-right: 6px; }
+.flaglog .note.empty { background: none; padding: 0; color: var(--muted); font-size: 14px; }
+@media (max-width: 600px) {
+  .quote { text-align: left; }
+  .cards, .cards tbody, .cards tr, .cards td { display: block; width: 100%; }
+  .cards thead { display: none; }
+  .cards tr { padding: 12px 0; border-top: 1px solid var(--grid); }
+  .cards td { padding: 3px 0; border: 0; min-width: 0 !important; }
+  .cards td[data-label]::before {
+    content: attr(data-label);
+    display: block;
+    font: 600 11px/1.5 var(--mono);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .cards td:first-child::before { display: none; }
+  .cards td:first-child { font-size: 15.5px; }
+}
+
 @media (max-width: 560px) {
   main { padding: 28px 16px 64px; }
   .toc { margin: 0 -16px; padding: 8px 16px; gap: 2px 14px; }
@@ -370,12 +425,12 @@ footer p { margin: 0 0 4px; }
 </head>
 <body>
 <main>
-<header class="masthead"><div><h1 class="wordmark">Watchlist</h1><p class="company">2 companies, ranked by how soon the cash runs out</p></div><p class="meta">SEC filings as of 2026-11-15</p></header>
-<section class="block"><p class="eyebrow">Cash runway</p><h2>HYPR has the shortest runway: 16 to 19 months.</h2><figure class="chart strip"><div class="legend"><span><i class="sw solid"></i>Cash lasts at both recent burn rates</span><span><i class="sw pale"></i>Only at the lower burn rate</span></div><div class="strip-body named"><div class="strip-grid"><i style="left:8.49%"></i><i style="left:41.79%"></i><i style="left:75.18%"></i><i class="today" style="left:4.20%"><span>today</span></i></div><div class="strip-row"><div class="strip-name"><a href="../HYPR/2026-11-15.html">HYPR</a></div><div class="strip-main"><p class="strip-text"><span>16 to 19 months, running out between Feb 2028 and Apr 2028</span></p><div class="track"><span class="fill solid" style="left:0.00%;width:45.80%" tabindex="0" data-tip="Cash lasts at both burn rates|to Feb 2028|HYPR"></span><span class="fill pale end" style="left:calc(45.80% + 2px);width:calc(6.02% - 2px)" tabindex="0" data-tip="Only at the lower burn rate|to Apr 2028|HYPR"></span></div></div></div><div class="strip-row"><div class="strip-name"><a href="../BFLY/2026-11-15.html">BFLY</a></div><div class="strip-main"><p class="strip-text"><span>5.2 to 13.5 years, running out between Dec 2031 and Mar 2040</span></p><div class="track"><span class="fill solid" style="left:0.00%;width:100.00%" tabindex="0" data-tip="Cash lasts at both burn rates|to Dec 2031|BFLY"></span></div></div></div><div class="strip-axis"><span style="left:8.49%">2027</span><span style="left:41.79%">2028</span><span style="left:75.18%">2029</span></div></div><p class="chart-foot">Timeline starts at the balance sheet date, 2026-09-30, and shows 3 years. A bar that reaches the right edge continues past it.</p></figure><div class="table-wrap"><table><thead><tr><th class="ticker">Ticker</th><th class="date">Balance sheet date</th><th class="num">Cash and investments</th><th class="num">Burn, last quarter</th><th class="num">Burn, four-quarter average</th><th class="num">Runway at last quarter&#x27;s burn</th><th class="num">Runway at average burn</th></tr></thead><tbody><tr><td class="ticker"><a href="../HYPR/2026-11-15.html">HYPR</a></td><td class="date">2026-09-30</td><td class="num">$37.9M</td><td class="num">$6.1M</td><td class="num">$6.9M</td><td class="num">19 months</td><td class="num">16 months</td></tr><tr><td class="ticker"><a href="../BFLY/2026-11-15.html">BFLY</a></td><td class="date">2026-09-30</td><td class="num">$122.3M</td><td class="num">$2.3M</td><td class="num">$5.8M</td><td class="num">13.5 years</td><td class="num">5.2 years</td></tr></tbody></table></div></section>
-<section class="block"><p class="eyebrow">Dilution</p><h2>HYPR added the most shares: +34% in a year.</h2><div class="table-wrap"><table><thead><tr><th class="ticker">Ticker</th><th class="num">Shares outstanding</th><th class="num">One-year change</th><th class="num">Three-year change</th><th class="num">Potential new shares</th><th class="num">Potential as % of shares</th><th class="num">Net financing, last four quarters</th></tr></thead><tbody><tr><td class="ticker"><a href="../HYPR/2026-11-15.html">HYPR</a></td><td class="num">106.2M</td><td class="num">+34%</td><td class="num">+48%</td><td class="num">26.2M</td><td class="num">25%</td><td class="num">$44.5M</td></tr><tr><td class="ticker"><a href="../BFLY/2026-11-15.html">BFLY</a></td><td class="num">267.5M</td><td class="num">+6%</td><td class="num">+29%</td><td class="num">19.3M</td><td class="num">7%</td><td class="num">$5.6M</td></tr></tbody></table></div></section>
-<section class="block"><p class="eyebrow">Growth, valuation and setup</p><h2>HYPR is growing fastest: revenue +80% over four quarters.</h2><div class="table-wrap"><table><thead><tr><th class="ticker">Ticker</th><th class="num">Revenue growth, 4 quarters</th><th class="">Growth by stream, 4 quarters unless stated</th><th class="num">Gross margin, 4 quarters</th><th class="num">EV / sales</th><th class="num">Base case value per share</th><th class="num">Price against 200-day average</th><th class="num">Short interest, % of float</th><th class="num">Insider buys minus sales, 12 months</th><th class="num">8-Ks worth reading, 12 months</th><th class="">Next event</th></tr></thead><tbody><tr><td class="ticker"><a href="../HYPR/2026-11-15.html">HYPR</a></td><td class="num">+80%</td><td class="">Product +100% · Service +10%</td><td class="num">53%</td><td class="num">2.2x</td><td class="num">$1.16 (+84%) in 3 years, placeholder</td><td class="num">-43%</td><td class="num">4.4%</td><td class="num">-$39,245</td><td class="num">2</td><td class="">2027-03-31: 10-K due for the period ended 2026-12-31 (estimate)</td></tr><tr><td class="ticker"><a href="../BFLY/2026-11-15.html">BFLY</a></td><td class="num">+39%</td><td class="">Core business +6% · Embedded 5.2x (first 9 months)</td><td class="num">70%</td><td class="num">12.2x</td><td class="num">$15.54 (+156%) in 3 years, placeholder</td><td class="num">-1%</td><td class="num">15.9%</td><td class="num">-$103.7M</td><td class="num">1</td><td class="">2027-03-31: 10-K due for the period ended 2026-12-31 (estimate)</td></tr></tbody></table></div><p class="small">Revenue and margins from SEC filings; prices and short interest from yfinance (unofficial). Insider figures count open-market and 10b5-1 trades only. Each ticker's page has the sources.</p></section>
-<section class="block"><p class="eyebrow">Data notes</p><p class="note"><strong>Data note.</strong> HYPR: closed below $1.00 for the last 72 sessions. Exchange minimum bid rules (on Nasdaq, 30 consecutive business days) lead to a deficiency notice and often a reverse split; check recent 8-Ks for item 3.01</p></section>
-<footer><p>Generated 2026-11-15 from SEC EDGAR data and yfinance prices. Analysis of public filings and market data, not financial advice.</p></footer>
+<header class="masthead"><div><h1 class="wordmark">Watchlist</h1><p class="company">2 companies, ranked by how soon the cash runs out</p></div><p class="meta">SEC filings as of 2026-11-24<br><a href="index.html">Daily page</a></p></header>
+<section class="block"><p class="eyebrow">Cash runway</p><h2>HYPR has the shortest runway: 16 to 19 months.</h2><figure class="chart strip"><div class="legend"><span><i class="sw solid"></i>Cash lasts at both recent burn rates</span><span><i class="sw pale"></i>Only at the lower burn rate</span></div><div class="strip-body named"><div class="strip-grid"><i style="left:8.49%"></i><i style="left:41.79%"></i><i style="left:75.18%"></i><i class="today" style="left:5.02%"><span>today</span></i></div><div class="strip-row"><div class="strip-name"><a href="HYPR/full.html">HYPR</a></div><div class="strip-main"><p class="strip-text"><span>16 to 19 months, running out between Feb 2028 and Apr 2028</span></p><div class="track"><span class="fill solid" style="left:0.00%;width:45.80%" tabindex="0" data-tip="Cash lasts at both burn rates|to Feb 2028|HYPR"></span><span class="fill pale end" style="left:calc(45.80% + 2px);width:calc(6.02% - 2px)" tabindex="0" data-tip="Only at the lower burn rate|to Apr 2028|HYPR"></span></div></div></div><div class="strip-row"><div class="strip-name"><a href="BFLY/full.html">BFLY</a></div><div class="strip-main"><p class="strip-text"><span>5.2 to 13.5 years, running out between Dec 2031 and Mar 2040</span></p><div class="track"><span class="fill solid" style="left:0.00%;width:100.00%" tabindex="0" data-tip="Cash lasts at both burn rates|to Dec 2031|BFLY"></span></div></div></div><div class="strip-axis"><span style="left:8.49%">2027</span><span style="left:41.79%">2028</span><span style="left:75.18%">2029</span></div></div><p class="chart-foot">Timeline starts at the balance sheet date, 2026-09-30, and shows 3 years. A bar that reaches the right edge continues past it.</p></figure><div class="table-wrap"><table><thead><tr><th class="ticker">Ticker</th><th class="date">Balance sheet date</th><th class="num">Cash and investments</th><th class="num">Burn, last quarter</th><th class="num">Burn, four-quarter average</th><th class="num">Runway at last quarter&#x27;s burn</th><th class="num">Runway at average burn</th></tr></thead><tbody><tr><td class="ticker"><a href="HYPR/full.html">HYPR</a></td><td class="date">2026-09-30</td><td class="num">$37.9M</td><td class="num">$6.1M</td><td class="num">$6.9M</td><td class="num">19 months</td><td class="num">16 months</td></tr><tr><td class="ticker"><a href="BFLY/full.html">BFLY</a></td><td class="date">2026-09-30</td><td class="num">$122.3M</td><td class="num">$2.3M</td><td class="num">$5.8M</td><td class="num">13.5 years</td><td class="num">5.2 years</td></tr></tbody></table></div></section>
+<section class="block"><p class="eyebrow">Dilution</p><h2>HYPR added the most shares: +34% in a year.</h2><div class="table-wrap"><table><thead><tr><th class="ticker">Ticker</th><th class="num">Shares outstanding</th><th class="num">One-year change</th><th class="num">Three-year change</th><th class="num">Potential new shares</th><th class="num">Potential as % of shares</th><th class="num">Net financing, last four quarters</th></tr></thead><tbody><tr><td class="ticker"><a href="HYPR/full.html">HYPR</a></td><td class="num">106.2M</td><td class="num">+34%</td><td class="num">+48%</td><td class="num">26.2M</td><td class="num">25%</td><td class="num">$44.5M</td></tr><tr><td class="ticker"><a href="BFLY/full.html">BFLY</a></td><td class="num">267.5M</td><td class="num">+6%</td><td class="num">+29%</td><td class="num">19.3M</td><td class="num">7%</td><td class="num">$5.6M</td></tr></tbody></table></div></section>
+<section class="block"><p class="eyebrow">Growth, valuation and setup</p><h2>HYPR is growing fastest: revenue +80% over four quarters.</h2><div class="table-wrap"><table><thead><tr><th class="ticker">Ticker</th><th class="num">Revenue growth, 4 quarters</th><th class="">Growth by stream, 4 quarters unless stated</th><th class="num">Gross margin, 4 quarters</th><th class="num">Operating margin, 4 quarters (change in a year)</th><th class="num">Free cash flow / revenue, 4 quarters</th><th class="num">EV / sales</th><th class="num">EV / next year&#x27;s sales, consensus</th><th class="num">Base case value per share</th><th class="num">Price against 200-day average</th><th class="num">Short interest, % of float</th><th class="num">Insider buys minus sales, 12 months</th><th class="num">8-Ks worth reading, 12 months</th><th class="">Next event</th></tr></thead><tbody><tr><td class="ticker"><a href="HYPR/full.html">HYPR</a></td><td class="num">+80%</td><td class="">Product +100% · Service +10%</td><td class="num">53%</td><td class="num">-168% (+212 pts)</td><td class="num">-146%</td><td class="num">2.0x</td><td class="num">1.4x</td><td class="num">$1.01 (+73%) in 3 years, placeholder</td><td class="num">-46%</td><td class="num">4.4%</td><td class="num">-$39,245</td><td class="num">2</td><td class="">2027-03-31: 10-K due for the period ended 2026-12-31 (estimate)</td></tr><tr><td class="ticker"><a href="BFLY/full.html">BFLY</a></td><td class="num">+39%</td><td class="">Core business +6% · Embedded 5.2x (first 9 months)</td><td class="num">70%</td><td class="num">-47% (+32 pts)</td><td class="num">-22%</td><td class="num">11.2x</td><td class="num">9.2x</td><td class="num">$1.22 (-78%) in 3 years</td><td class="num">-10%</td><td class="num">15.9%</td><td class="num">-$115.6M</td><td class="num">1</td><td class="">2026-12-01: Fireside chat at the 9th Annual Evercore Healthcare Conference, Miami, 3:50 pm ET</td></tr></tbody></table></div><p class="small">Revenue and margins from SEC filings; prices and short interest from yfinance (unofficial). Insider figures count open-market and 10b5-1 trades only. Each ticker's page has the sources.</p></section>
+<section class="block"><p class="eyebrow">Data notes</p><p class="note"><strong>Data note.</strong> HYPR: closed below $1.00 for the last 79 sessions. Exchange minimum bid rules (on Nasdaq, 30 consecutive business days) lead to a deficiency notice and often a reverse split; check recent 8-Ks for item 3.01</p></section>
+<footer><p>Generated 2026-11-24 from SEC EDGAR data and yfinance prices. Analysis of public filings and market data, not financial advice.</p></footer>
 </main>
 <div id="tip" class="tip" role="status" hidden></div>
 <script>

@@ -66,6 +66,18 @@ def test_live_session_is_left_out():
     assert completed_bars(series, {**live, "marketState": "POST"}) == (series, False)
 
 
+def test_before_the_open_the_previous_session_is_complete():
+    series = bars([10, 11, 12])
+    last_day = series[-1].day
+    close = (last_day - date(1970, 1, 1)).days * 86400 + 21 * 3600  # 21:00 UTC, the close that day
+    pre = {"marketState": "PRE", "regularMarketTime": close, "gmtOffSetMilliseconds": -18000000}
+    assert completed_bars(series, pre) == (series, False)  # 2026-11-24: this bar was dropped
+    placeholder = series + bars([10, 11, 12, 12.5])[-1:]  # a bar dated the next day, before its open
+    placeholder[-1] = placeholder[-1].__class__(last_day + timedelta(days=1), 12.5, 12.5, 12.5, 12.5, 0)
+    kept, dropped = completed_bars(placeholder, pre)
+    assert dropped and kept == series
+
+
 def test_short_interest_from_quote_data():
     info = {"sharesShort": 34272659, "shortPercentOfFloat": 0.1593, "shortRatio": 6.72,
             "dateShortInterest": 1793318400, "sharesShortPriorMonth": 31641985}

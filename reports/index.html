@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Watchlist summary, 2026-11-17</title>
+<title>Daily watch</title>
 <style>
 /* Colour roles. Chart blues were checked with the dataviz palette validator in both modes. */
 :root {
@@ -22,6 +22,7 @@
   --cat-2: #eb6834;
   --cat-3: #1baf7a;
   --link: #1c5cab;
+  --flag: #c2410c; /* flagged lines; always paired with the ⚑ mark, never colour alone */
   --sans: system-ui, -apple-system, "Segoe UI", sans-serif;
   --mono: ui-monospace, "Cascadia Mono", Consolas, "SF Mono", monospace;
 }
@@ -41,6 +42,7 @@
     --cat-2: #d95926;
     --cat-3: #199e70;
     --link: #86b6ef;
+    --flag: #f08a5d;
   }
 }
 
@@ -358,6 +360,54 @@ footer p { margin: 0 0 4px; }
 .tip-value { font-size: 15px; font-weight: 650; }
 .tip-detail { margin-top: 2px; font: 11px/1.4 var(--mono); opacity: 0.75; }
 
+/* Daily page: what changed today, then the status page. Phone first. */
+.quote { margin: 0; text-align: right; }
+.quote .close { font-size: 30px; font-weight: 700; letter-spacing: -0.02em; }
+.quote .move { margin-left: 6px; font: 600 17px/1 var(--mono); color: var(--ink-2); }
+.quote .move.flagged { color: var(--flag); }
+.changes { list-style: none; margin: 18px 0 8px; padding: 0; }
+.changes li { padding: 11px 0 12px; border-top: 1px solid var(--grid); }
+.changes li.flagged { padding-left: 12px; border-left: 3px solid var(--flag); }
+.changes .group {
+  display: block;
+  font: 600 11px/1.5 var(--mono);
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.changes .line { display: block; max-width: 72ch; }
+.changes .flag { color: var(--flag); font-weight: 700; }
+.status h3 { margin-top: 28px; }
+.status p, .status li { max-width: 72ch; }
+.status td { font-size: 14px; }
+.status td:first-child { min-width: 14ch; }
+.links { margin: 32px 0 0; font-size: 14px; }
+.flaglog { list-style: none; margin: 18px 0 8px; padding: 0; }
+.flaglog > li { padding: 14px 0 6px; border-top: 1px solid var(--grid); }
+.flaglog .day { margin: 0; font: 600 14px/1.4 var(--mono); }
+.flaglog .changes { margin: 4px 0 0; }
+.flaglog .changes li { padding: 7px 0 8px 12px; border-top: 0; border-left: 3px solid var(--flag); }
+.flaglog .note { overflow-wrap: anywhere; max-width: 72ch; margin: 8px 0 8px; padding: 8px 12px; border-radius: 6px; background: var(--grid); }
+.flaglog .note .label { font: 600 11px/1.5 var(--mono); letter-spacing: 0.07em; text-transform: uppercase; color: var(--muted); margin-right: 6px; }
+.flaglog .note.empty { background: none; padding: 0; color: var(--muted); font-size: 14px; }
+@media (max-width: 600px) {
+  .quote { text-align: left; }
+  .cards, .cards tbody, .cards tr, .cards td { display: block; width: 100%; }
+  .cards thead { display: none; }
+  .cards tr { padding: 12px 0; border-top: 1px solid var(--grid); }
+  .cards td { padding: 3px 0; border: 0; min-width: 0 !important; }
+  .cards td[data-label]::before {
+    content: attr(data-label);
+    display: block;
+    font: 600 11px/1.5 var(--mono);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .cards td:first-child::before { display: none; }
+  .cards td:first-child { font-size: 15.5px; }
+}
+
 @media (max-width: 560px) {
   main { padding: 28px 16px 64px; }
   .toc { margin: 0 -16px; padding: 8px 16px; gap: 2px 14px; }
@@ -375,12 +425,148 @@ footer p { margin: 0 0 4px; }
 </head>
 <body>
 <main>
-<header class="masthead"><div><h1 class="wordmark">Watchlist</h1><p class="company">2 companies, ranked by how soon the cash runs out</p></div><p class="meta">SEC filings as of 2026-11-17</p></header>
-<section class="block"><p class="eyebrow">Cash runway</p><h2>HYPR has the shortest runway: 16 to 19 months.</h2><figure class="chart strip"><div class="legend"><span><i class="sw solid"></i>Cash lasts at both recent burn rates</span><span><i class="sw pale"></i>Only at the lower burn rate</span></div><div class="strip-body named"><div class="strip-grid"><i style="left:8.49%"></i><i style="left:41.79%"></i><i style="left:75.18%"></i><i class="today" style="left:4.38%"><span>today</span></i></div><div class="strip-row"><div class="strip-name"><a href="HYPR/2026-11-17.html">HYPR</a></div><div class="strip-main"><p class="strip-text"><span>16 to 19 months, running out between Feb 2028 and Apr 2028</span></p><div class="track"><span class="fill solid" style="left:0.00%;width:45.80%" tabindex="0" data-tip="Cash lasts at both burn rates|to Feb 2028|HYPR"></span><span class="fill pale end" style="left:calc(45.80% + 2px);width:calc(6.02% - 2px)" tabindex="0" data-tip="Only at the lower burn rate|to Apr 2028|HYPR"></span></div></div></div><div class="strip-row"><div class="strip-name"><a href="BFLY/2026-11-17.html">BFLY</a></div><div class="strip-main"><p class="strip-text"><span>5.2 to 13.5 years, running out between Dec 2031 and Mar 2040</span></p><div class="track"><span class="fill solid" style="left:0.00%;width:100.00%" tabindex="0" data-tip="Cash lasts at both burn rates|to Dec 2031|BFLY"></span></div></div></div><div class="strip-axis"><span style="left:8.49%">2027</span><span style="left:41.79%">2028</span><span style="left:75.18%">2029</span></div></div><p class="chart-foot">Timeline starts at the balance sheet date, 2026-09-30, and shows 3 years. A bar that reaches the right edge continues past it.</p></figure><div class="table-wrap"><table><thead><tr><th class="ticker">Ticker</th><th class="date">Balance sheet date</th><th class="num">Cash and investments</th><th class="num">Burn, last quarter</th><th class="num">Burn, four-quarter average</th><th class="num">Runway at last quarter&#x27;s burn</th><th class="num">Runway at average burn</th></tr></thead><tbody><tr><td class="ticker"><a href="HYPR/2026-11-17.html">HYPR</a></td><td class="date">2026-09-30</td><td class="num">$37.9M</td><td class="num">$6.1M</td><td class="num">$6.9M</td><td class="num">19 months</td><td class="num">16 months</td></tr><tr><td class="ticker"><a href="BFLY/2026-11-17.html">BFLY</a></td><td class="date">2026-09-30</td><td class="num">$122.3M</td><td class="num">$2.3M</td><td class="num">$5.8M</td><td class="num">13.5 years</td><td class="num">5.2 years</td></tr></tbody></table></div></section>
-<section class="block"><p class="eyebrow">Dilution</p><h2>HYPR added the most shares: +34% in a year.</h2><div class="table-wrap"><table><thead><tr><th class="ticker">Ticker</th><th class="num">Shares outstanding</th><th class="num">One-year change</th><th class="num">Three-year change</th><th class="num">Potential new shares</th><th class="num">Potential as % of shares</th><th class="num">Net financing, last four quarters</th></tr></thead><tbody><tr><td class="ticker"><a href="HYPR/2026-11-17.html">HYPR</a></td><td class="num">106.2M</td><td class="num">+34%</td><td class="num">+48%</td><td class="num">26.2M</td><td class="num">25%</td><td class="num">$44.5M</td></tr><tr><td class="ticker"><a href="BFLY/2026-11-17.html">BFLY</a></td><td class="num">267.5M</td><td class="num">+6%</td><td class="num">+29%</td><td class="num">19.3M</td><td class="num">7%</td><td class="num">$5.6M</td></tr></tbody></table></div></section>
-<section class="block"><p class="eyebrow">Growth, valuation and setup</p><h2>HYPR is growing fastest: revenue +80% over four quarters.</h2><div class="table-wrap"><table><thead><tr><th class="ticker">Ticker</th><th class="num">Revenue growth, 4 quarters</th><th class="">Growth by stream, 4 quarters unless stated</th><th class="num">Gross margin, 4 quarters</th><th class="num">Operating margin, 4 quarters (change in a year)</th><th class="num">Free cash flow / revenue, 4 quarters</th><th class="num">EV / sales</th><th class="num">EV / next year&#x27;s sales, consensus</th><th class="num">Base case value per share</th><th class="num">Price against 200-day average</th><th class="num">Short interest, % of float</th><th class="num">Insider buys minus sales, 12 months</th><th class="num">8-Ks worth reading, 12 months</th><th class="">Next event</th></tr></thead><tbody><tr><td class="ticker"><a href="HYPR/2026-11-17.html">HYPR</a></td><td class="num">+80%</td><td class="">Product +100% · Service +10%</td><td class="num">53%</td><td class="num">-168% (+212 pts)</td><td class="num">-146%</td><td class="num">1.8x</td><td class="num">1.3x</td><td class="num">$0.936 (+67%) in 3 years, placeholder</td><td class="num">-49%</td><td class="num">4.4%</td><td class="num">-$39,245</td><td class="num">2</td><td class="">2027-03-31: 10-K due for the period ended 2026-12-31 (estimate)</td></tr><tr><td class="ticker"><a href="BFLY/2026-11-17.html">BFLY</a></td><td class="num">+39%</td><td class="">Core business +6% · Embedded 5.2x (first 9 months)</td><td class="num">70%</td><td class="num">-47% (+32 pts)</td><td class="num">-22%</td><td class="num">11.5x</td><td class="num">9.4x</td><td class="num">$1.22 (-79%) in 3 years</td><td class="num">-7%</td><td class="num">15.9%</td><td class="num">-$103.7M</td><td class="num">1</td><td class="">2027-03-31: 10-K due for the period ended 2026-12-31 (estimate)</td></tr></tbody></table></div><p class="small">Revenue and margins from SEC filings; prices and short interest from yfinance (unofficial). Insider figures count open-market and 10b5-1 trades only. Each ticker's page has the sources.</p></section>
-<section class="block"><p class="eyebrow">Data notes</p><p class="note"><strong>Data note.</strong> HYPR: closed below $1.00 for the last 74 sessions. Exchange minimum bid rules (on Nasdaq, 30 consecutive business days) lead to a deficiency notice and often a reverse split; check recent 8-Ks for item 3.01</p></section>
-<footer><p>Generated 2026-11-17 from SEC EDGAR data and yfinance prices. Analysis of public filings and market data, not financial advice.</p></footer>
+<header class="masthead" id="BFLY"><div><h1 class="wordmark">BFLY</h1><p class="company">Butterfly Network</p></div><p class="quote"><span class="close">$5.60</span> <span class="move">-2.4%</span> <span class="src">close of 2026-11-24, yfinance</span></p></header><section class="block"><p class="eyebrow">What changed today</p><h2>1 new item</h2><p class="small">Price and short interest every day; filings, insider trades and watch reports when new since the last session. ⚑ marks a move past the thresholds (price ±5% on the day, volume 2× its 50-day average, short interest ±10%, a new 52-week high or low) or a filing worth reading.</p><ul class="changes"><li class=""><span class="group">Price</span><span class="line">Closed $5.60, -2.4% on the day (from $5.74 on 2026-11-23); ARKK -2.7% the same session (+0.3 points against it); volume 4.0M, 0.7× its 50-day average</span><span class="src">yfinance (unofficial), session 2026-11-24</span></li><li class=""><span class="group">Short interest</span><span class="line">New report: 34.3M shares short, 15.9% of float, 6.7 days to cover, as of 2026-10-30; +8% against 31.6M on 2026-09-30</span><span class="src">yfinance (unofficial), exchange short interest report</span></li><li class=""><span class="group">Watch report</span><span class="line"><a href="https://github.com/tenacioustuna22/small-cap-analysis/tree/main/research/BFLY/watch/reports">4 reports with nothing new</a></span><span class="src">watch reports 11-24 am, 11-24 am-2, 11-23 pm, 11-23 am</span></li></ul></section><section class="block"><p class="eyebrow">Earlier flags</p><h2>The latest flagged session</h2><p class="small">Every flagged line is kept in <a href="https://github.com/tenacioustuna22/small-cap-analysis/blob/main/research/BFLY/BFLY_flags.csv">the flag log</a>. A note is your commentary: reply on the daily issue and the next run adds it to that session (start with a date, such as "2026-11-20: ", for an earlier one), or edit the log. Notes are opinion, not sourced facts, unless they cite a source.</p><ol class="flaglog"><li><p class="day">2026-11-23</p><ul class="changes"><li><span class="group">Price</span><span class="line">Closed $5.74, +6.3% on the day (from $5.40 on 2026-11-20); ARKK +8.0% the same session (-1.7 points against it); volume 3.9M, 0.7× its 50-day average</span><span class="src">yfinance (unofficial), session 2026-11-23</span></li></ul><p class="note"><span class="label">Note</span> Owner: likely the market-wide rally on Jensen Huang being reinstated as NVIDIA CEO (board decision 2026-11-22, NVDA 8-K item 5.02 filed 2026-11-23, <a href="https://www.sec.gov/Archives/edgar/data/1045810/000104581026000090/nvda-20261122.htm">sec.gov</a>; he had resigned 2026-11-11). Same session, yfinance closes: S&amp;P 500 +4.7%, NVDA +31.5%, ARKK +8.0%. BFLY rose less than ARKK, so no sign of BFLY-specific news. The link between the news and the move is the owner&#x27;s view.</p></li></ol></section><section class="block"><p class="eyebrow">Coming up</p><h2>The next two weeks</h2><ul class="changes"><li class=""><span class="line"><a href="https://ir.butterflynetwork.com/News/press-releases/news-details/2026/Butterfly-Network-to-Present-at-9th-Annual-Evercore-Healthcare-Conference-on-December-1-2026/default.aspx">2026-12-01: Fireside chat at the 9th Annual Evercore Healthcare Conference, Miami, 3:50 pm ET</a></span><span class="src">catalysts.csv</span></li></ul></section><section class="block status"><p class="eyebrow">Where things stand</p><p class="small">From <a href="https://github.com/tenacioustuna22/small-cap-analysis/blob/main/research/BFLY/BFLY_status.md">BFLY_status.md</a>, kept up to date by hand after each watch report; the figures' sources are in the watch file.</p><p>Updated <strong>2026-11-23</strong>, after the watch reports to 2026-11-21 (pm) and a first read of the court dockets.</p>
+<ul>
+<li><strong>Not yet reviewed:</strong> any <a href="https://github.com/tenacioustuna22/small-cap-analysis/issues?q=is%3Aissue+is%3Aopen+label%3Awatch">open <code>watch</code> issue</a>.</li>
+<li><strong>Sources</strong> for every figure: <a href="https://github.com/tenacioustuna22/small-cap-analysis/blob/main/research/BFLY/BFLY_watch.md">BFLY_watch.md</a>, under the same W item. A <strong>*</strong>
+  marks figures from news reports rather than filings or primary records (unverified).</li>
+<li><strong>The thesis and scenarios:</strong> <a href="https://github.com/tenacioustuna22/small-cap-analysis/blob/main/research/BFLY/BFLY.md">BFLY.md</a>.</li>
+</ul>
+<h3>In short</h3>
+<p><strong>The thesis is unchanged since 2026-11-18.</strong> There is no new Embedded deal, and nothing significant
+has happened at the partners. Money keeps flowing to BFLY's kind of buyer: brain-interface funding
+rounds, and AI spending by big tech.</p>
+<p><strong>Worth watching:</strong> Exo Imaging, the main rival chip maker, said in a 2026-11-19 release that it
+is building for "OEM-integrated systems". That is a first hint that it may sell its chip to other
+device makers. No customer has been named.</p>
+<p><strong>Today, 2026-11-23:</strong> the court hears Midjourney's motion for judgment on the pleadings in the
+studios' lawsuit. The judge may rule from the bench or later; a ruling is sent the same day.</p>
+<h3>The seven things we watch</h3>
+<div class="table-wrap"><table class="cards">
+<thead>
+<tr>
+<th>Item</th>
+<th>Where it stands</th>
+<th>Since 2026-11-18</th>
+<th>Last change</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Item"><strong>W1 New Embedded deals</strong> (the core of the thesis)</td>
+<td data-label="Where it stands">11 partners as of Q2 2026; three brain-interface partners added in Q3, no new total. Deal sizes are known only for Midjourney ($65M fixed plus up to $9M of milestones) and Forest ($20M). Mendaera has the only partner product on sale (launched 2026-10-01). One partner is still unnamed</td>
+<td data-label="Since 2026-11-18">Unchanged</td>
+<td data-label="Last change">2026-10-29, Q3 release</td>
+</tr>
+<tr>
+<td data-label="Item"><strong>W2 Partner funding</strong> (can they pay?)</td>
+<td data-label="Where it stands">Merge Labs $252M seed (2026-01-15)*; Bridge $13.5M*; Mendaera $73M Series B (2024-09-26). Sonic Incytes signed a multi-year deal with Madrigal Pharmaceuticals (2026-11-19, no terms). <strong>Open:</strong> whether its Velacur ONE device uses Butterfly's chip</td>
+<td data-label="Since 2026-11-18">Slightly better</td>
+<td data-label="Last change">2026-11-19</td>
+</tr>
+<tr>
+<td data-label="Item"><strong>W3 Midjourney</strong> (the biggest partner, about $10M a year in fixed fees to 2030)</td>
+<td data-label="Where it stands">Scanner: a 40-chip prototype; first spa in San Francisco planned for end-2027 (you expect nearer 2029). Self-funded*. Studio copyright lawsuit: no settlement or trial date. Midjourney's motion for judgment on the pleadings is heard 2026-11-23; a joint mediation report was filed 2026-11-20; the studios moved on 2026-11-21 to compel Midjourney's compliance on its v8 source code. Medical blog unchanged since the June launch post (your check, 2026-11-21)</td>
+<td data-label="Since 2026-11-18">Unchanged; the case is active</td>
+<td data-label="Last change">2026-11-21, docket</td>
+</tr>
+<tr>
+<td data-label="Item"><strong>W4 Sector venture money</strong> (the pool future partners draw from)</td>
+<td data-label="Where it stands">US venture, 2026 to date: $515.8B, of which AI is 82.7%*. Q3 alone: $98.4B*. Brain-interface funding passed $1B in 2026*</td>
+<td data-label="Since 2026-11-18">Unchanged, strong</td>
+<td data-label="Last change">Oct 2026, Q3 report</td>
+</tr>
+<tr>
+<td data-label="Item"><strong>W5 Brain-interface peers, rival chips</strong></td>
+<td data-label="Where it stands">Science Corp raised $400M (2026-11-17/18)*; Precision $250M (2026-09-25)*. Synchron paused trial enrollment over a device-lead problem, not safety (2026-11-12)*. Exo got an $11.6M Gates Foundation grant for a low-cost handheld (2026-11-19), with the "OEM" wording above</td>
+<td data-label="Since 2026-11-18">Mixed: money flowing, Exo to watch</td>
+<td data-label="Last change">2026-11-19</td>
+</tr>
+<tr>
+<td data-label="Item"><strong>W6 AI spending cycle</strong> (the early warning)</td>
+<td data-label="Where it stands">Q3 2026 capex roughly doubled on a year earlier: Alphabet $51.4B, Microsoft $39.4B, Amazon $77.3B. Meta's 2026 guide narrowed to $135-145B. Nvidia data-center revenue $107.6B, up 110% (quarter ended 2026-10-25). No 2027 guidance yet</td>
+<td data-label="Since 2026-11-18">Unchanged, strong</td>
+<td data-label="Last change">2026-11-17, Nvidia</td>
+</tr>
+<tr>
+<td data-label="Item"><strong>W7 AI sentiment or own news?</strong></td>
+<td data-label="Where it stands">60-day correlation with ARKK: +0.62 (2026-08-27 to 2026-11-19). BFLY still trades as an AI stock</td>
+<td data-label="Since 2026-11-18">Unchanged</td>
+<td data-label="Last change">2026-11-20</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Recent changes, newest first</h3>
+<ul>
+<li><strong>2026-11-20/21, W3:</strong> In the studios' lawsuit, a joint mediation report (contents not public on
+  CourtListener), then a studio motion to compel Midjourney's compliance with "its prior agreement
+  and the Court's orders" regarding the v8 and "torch-aesthetic-redux" source code. Neutral for
+  now: no ruling, settlement or damages figure. The hearing on Midjourney's motion is today.</li>
+<li><strong>2026-11-17, W1:</strong> Butterfly will present at the Evercore Healthcare Conference on 2026-12-01.
+  Neutral: a conference notice, with no deal or financial news.</li>
+<li><strong>2026-11-19, W5:</strong> Exo's Gates grant and the "OEM-integrated systems" wording. Neutral, leaning
+  weaker: it competes with Core in global health, and no chip customer has been named yet.</li>
+<li><strong>2026-11-19, W2:</strong> Sonic Incytes and Madrigal sign a deal for liver assessment. Neutral, or
+  slightly positive if the device turns out to use Butterfly's chip.</li>
+<li><strong>2026-11-17/18, W5:</strong> Science Corp's $400M round at a reported $3.5B*. Supportive: big
+  brain-interface rounds are still getting done (its implant uses light, not ultrasound).</li>
+<li><strong>2026-11-17, W6:</strong> Nvidia's data-center revenue up 110%, with Q4 revenue guided to $130.0B ±3%.
+  Supportive: the AI build-out is still growing.</li>
+<li><strong>2026-11-12, W5:</strong> Synchron pauses trial enrollment. Neutral for BFLY.</li>
+</ul>
+<h3>Coming up</h3>
+<div class="table-wrap"><table class="cards">
+<thead>
+<tr>
+<th>When</th>
+<th>What</th>
+<th>Item</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="When">2026-12-01, 3:50 pm ET</td>
+<td data-label="What">Fireside chat at the Evercore Healthcare Conference (webcast on the IR site): listen for Embedded partner news</td>
+<td data-label="Item">W1</td>
+</tr>
+<tr>
+<td data-label="When">2026-11-23, 9:00 am PT</td>
+<td data-label="What">Hearing on Midjourney's motion for judgment on the pleadings (Disney v. Midjourney, #139)</td>
+<td data-label="Item">W3</td>
+</tr>
+<tr>
+<td data-label="When">Every Saturday</td>
+<td data-label="What">Weekend check: the week's routine court filings; the ARKK correlation monthly</td>
+<td data-label="Item">W3, W7</td>
+</tr>
+<tr>
+<td data-label="When">About late Jan 2027</td>
+<td data-label="What">PitchBook-NVCA Q4 report</td>
+<td data-label="Item">W4</td>
+</tr>
+<tr>
+<td data-label="When">Late Jan to early Feb 2027</td>
+<td data-label="What">Big tech Q4 results and the first 2027 capex guidance</td>
+<td data-label="Item">W6</td>
+</tr>
+<tr>
+<td data-label="When">About late Feb 2027</td>
+<td data-label="What">BFLY Q4 results and 2027 guidance (against the $150.2M consensus and our $132M base), and the 2026 10-K</td>
+<td data-label="Item">W1, W3</td>
+</tr>
+<tr>
+<td data-label="When">End of 2027 (stated)</td>
+<td data-label="What">Midjourney's first spa</td>
+<td data-label="Item">W3</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Open questions</h3>
+<ul>
+<li>Does Sonic Incytes' Velacur ONE use Butterfly's chip? If so, it's a second partner product on
+  sale (W1).</li>
+<li>Who is the unnamed brain-interface partner (W1)?</li>
+</ul></section><nav class="links" aria-label="More"><a href="BFLY/full.html">Full analysis (weekly)</a> · <a href="summary.html">Watchlist summary</a> · <a href="https://github.com/tenacioustuna22/small-cap-analysis/tree/main/research/BFLY/watch/reports">Watch reports</a> · <a href="https://github.com/tenacioustuna22/small-cap-analysis/issues?q=is%3Aissue+is%3Aopen+label%3Awatch">Open watch issues</a></nav><footer><p>Built 2026-11-24 13:37 Pacific from SEC EDGAR, yfinance prices and the watch reports. Analysis of public filings and market data, not financial advice.</p></footer>
 </main>
 <div id="tip" class="tip" role="status" hidden></div>
 <script>

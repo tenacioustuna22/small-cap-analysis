@@ -96,10 +96,18 @@ def _market_date(info: dict) -> date | None:
 
 
 def completed_bars(bars: list[Bar], info: dict) -> tuple[list[Bar], bool]:
-    """Drop today's bar while that session is still trading. Returns (bars, dropped)."""
-    if bars and info.get("marketState") in LIVE_STATES and bars[-1].day == _market_date(info):
-        return bars[:-1], True
-    return bars, False
+    """Drop today's bar while that session is still trading. Returns (bars, dropped).
+
+    During trading the quote time is today, so a bar on that day is live. Before the open
+    (PRE, PREPRE) the quote time is still the previous close: that bar is complete, and only a
+    bar dated after it would be a placeholder for today."""
+    if not bars:
+        return bars, False
+    state, market_day = info.get("marketState"), _market_date(info)
+    if market_day is None or state not in LIVE_STATES:
+        return bars, False
+    live = bars[-1].day == market_day if state == "REGULAR" else bars[-1].day > market_day
+    return (bars[:-1], True) if live else (bars, False)
 
 
 def sma(closes: list[float], length: int) -> float | None:

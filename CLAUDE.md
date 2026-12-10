@@ -139,8 +139,8 @@ group; a dropped waiting run loses nothing, since the seen-log is the record.
   - `src/` reusable modules (data fetching, metrics, valuation)
   - `scripts/` runnable entry points that take a ticker argument
   - `data/` cached raw downloads (git-ignored)
-  - `reports/` generated HTML: `index.html` (latest summary), `<TICKER>/<date>.html`,
-    `_summary/<date>.html`
+  - `reports/` generated HTML, overwritten each run (history is in git): `index.html` (the daily
+    page), `<TICKER>/full.html` and `summary.html` (weekly), and `daily_state.json`
   - `tests/` pytest tests for metric calculations
   - `research/<TICKER>/`, one folder per company (`research/watch_agent_prompt.md` is shared):
     - `<TICKER>.md` a brief summary (about a page or two): the story, key numbers, scenarios,
@@ -150,6 +150,7 @@ group; a dropped waiting run loses nothing, since the seen-log is the record.
     - `<TICKER>_detail.md` working, derivations and full sources. Read it and the summary before
       working on that company's assumptions.
     - `<TICKER>_watch.md` the watchlist the automated report reads (thesis, baselines, rules).
+    - `<TICKER>_flags.csv` every line the daily page flagged, by session, with the owner's notes.
     - `watch/` the automation's files: `<TICKER>_feeds.toml`, `<TICKER>_seen.csv`,
       `<TICKER>_watch_state.json` and `reports/`.
 - Cache downloaded data in `data/` and reuse it; don't re-fetch on every run.
@@ -169,14 +170,15 @@ Copy-Item .env.example .env   # then set SEC_USER_AGENT in .env
 # Tests
 .\.venv\Scripts\python.exe -m pytest -q
 
-# Reports: writes reports\index.html, reports\<TICKER>\<date>.html, reports\_summary\<date>.html
-.\.venv\Scripts\python.exe scripts\report.py --open    # active tickers, then open in the browser
+# Daily page: writes reports\index.html, reports\daily_state.json and research\<T>\<T>_flags.csv
+.\.venv\Scripts\python.exe scripts\daily.py --open             # active tickers with a status page
+.\.venv\Scripts\python.exe scripts\daily.py BFLY --refresh     # ignore cached prices and EDGAR lists
+.\.venv\Scripts\python.exe scripts\daily.py --comments c.json  # add the owner's issue replies as notes
+
+# Full analysis (weekly): writes reports\<TICKER>\full.html and reports\summary.html
+.\.venv\Scripts\python.exe scripts\report.py --open    # active tickers, then open the summary
 .\.venv\Scripts\python.exe scripts\report.py HUMA TMC  # ticker pages only; summary is left alone
 .\.venv\Scripts\python.exe scripts\report.py --refresh # ignore cached EDGAR data and prices
-
-# Daily run: Task Scheduler task "Stock analysis daily report", weekdays 1:15 pm Pacific
-# (15 minutes after the US close). Runs report.py --refresh; output in data\logs\daily_report.log
-powershell -NoProfile -ExecutionPolicy Bypass -File scripts\daily_report.ps1
 
 # Cash runway in the terminal: active tickers, specific tickers, or bypass the 24-hour cache
 .\.venv\Scripts\python.exe scripts\runway.py
@@ -280,10 +282,25 @@ powershell -NoProfile -ExecutionPolicy Bypass -File scripts\daily_report.ps1
   deadline for the next 10-Q/10-K, and 8-K items named and flagged by importance.
 - `src/report.py` assembles the ticker page and the summary. `src/sections.py` renders
   every section after runway and dilution, and `src/html_kit.py` holds formatting and HTML
-  helpers. `scripts/report.py` is the main entry point and writes the files. Reports are
-  dated by run day: a same-day rerun overwrites, earlier days are kept as history, and
-  they are tracked in git. New analysis sections belong in the per-ticker page (add the
-  anchor to `SECTIONS` in `report.py` for the nav), with a column in the summary.
+  helpers. `scripts/report.py` writes `reports/<TICKER>/full.html` and `reports/summary.html`,
+  overwriting them (earlier versions are in git history). New analysis sections belong in the
+  per-ticker page (add the anchor to `SECTIONS` in `report.py` for the nav), with a column in
+  the summary.
+- The daily page (`reports/index.html`, owner's design 2026-11-24): `src/daily.py` (pure logic)
+  and `src/daily_page.py` (rendering), run by `scripts/daily.py`. For each active ticker with a
+  status page:
+  - **What changed today:** the price and volume against the 50-day average, with the W7
+    benchmark (ARKK for BFLY, read from the feeds file) for the same session, and short
+    interest. Also new filings, Form 4 trades and watch reports since the previous session.
+    Each item is new on one day only (`reports/daily_state.json`).
+  - **Flags:** price ±5% on the day, volume 2× its 50-day average, short interest ±10% on a
+    new report, a new 52-week high or low, and filings worth reading.
+  - **Earlier flags:** every flagged line goes to `research/<T>/<T>_flags.csv`, with a `note`
+    column. The owner's replies on the daily issue become notes on the session of the notice
+    before them (only the owner's comments count; "2026-11-20: ..." picks an earlier session).
+    Notes are the owner's view unless they cite a source.
+  - Then coming events (14 days), the status page rendered from `<T>_status.md`, and links.
+  - `--notice FILE` writes the one-line issue comment, with a hidden session mark.
 - `src/charts.py` builds the charts (runway timeline, columns, lines with optional
   neutral reference lines such as the 50- and 200-day averages, hover slices for dense
   series) as HTML and CSS.

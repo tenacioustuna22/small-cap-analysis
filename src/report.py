@@ -75,7 +75,6 @@ class TickerReport:
     offerings_since: date | None = None
     periodic_report: Filing | None = None  # the 10-Q or 10-K the quotes come from
     quotes: list[str] = field(default_factory=list)
-    earlier_reports: list[str] = field(default_factory=list)  # file names of older reports
     financials: Financials | None = None
     profitability: Profitability | None = None
     filing_notes: list[FilingNote] = field(default_factory=list)  # from filing_notes.csv
@@ -203,7 +202,7 @@ def render_ticker_report(report: TickerReport) -> str:
         + (f'<p class="company">{e(report.company)}</p>' if report.company else "")
         + "</div>"
         f'<p class="meta">SEC filings as of {report.generated}<br>'
-        '<a href="../index.html">Watchlist summary</a></p></header>'
+        '<a href="../index.html">Daily page</a> · <a href="../summary.html">Watchlist summary</a></p></header>'
     ]
 
     # Cash runway
@@ -389,12 +388,8 @@ def render_ticker_report(report: TickerReport) -> str:
     parts.append(price_section(report.technicals, report.price_error))
     parts.append(ownership_section(report.insiders, report.holders, report.holders_since, report.ownership_error))
 
-    footer = [f"<p>Generated {report.generated} from SEC EDGAR data and yfinance prices. {DISCLAIMER}</p>"]
-    if report.earlier_reports:
-        links = ", ".join(
-            f'<a href="{e(name)}">{e(name.removesuffix(".html"))}</a>' for name in report.earlier_reports
-        )
-        footer.append(f"<p>Earlier reports: {links}</p>")
+    footer = [f"<p>Generated {report.generated} from SEC EDGAR data and yfinance prices. Rebuilt weekly; "
+              f"earlier versions are in the repository's history. {DISCLAIMER}</p>"]
     parts.append("<footer>" + "".join(footer) + "</footer>")
     parts.insert(1, section_nav("".join(parts)))
 
@@ -446,11 +441,11 @@ def _comparison(earlier: Fact | None) -> str:
 
 # --- watchlist summary --------------------------------------------------------------
 
-def render_summary(reports: list[TickerReport], generated: date, link_prefix: str = "../") -> str:
+def render_summary(reports: list[TickerReport], generated: date, link_prefix: str = "") -> str:
     """One page comparing every ticker. `link_prefix` leads from this page to reports/."""
 
     def href(report: TickerReport) -> str:
-        return f"{link_prefix}{report.ticker}/{generated}.html"
+        return f"{link_prefix}{report.ticker}/full.html"
 
     def link(report: TickerReport) -> str:
         return f'<a href="{e(href(report))}">{e(report.ticker)}</a>'
@@ -463,7 +458,7 @@ def render_summary(reports: list[TickerReport], generated: date, link_prefix: st
     parts = [
         '<header class="masthead"><div><h1 class="wordmark">Watchlist</h1>'
         f'<p class="company">{len(reports)} companies, ranked by how soon the cash runs out</p></div>'
-        f'<p class="meta">SEC filings as of {generated}</p></header>'
+        f'<p class="meta">SEC filings as of {generated}<br><a href="{link_prefix}index.html">Daily page</a></p></header>'
     ]
 
     block = ['<section class="block"><p class="eyebrow">Cash runway</p>']
