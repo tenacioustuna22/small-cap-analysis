@@ -1,11 +1,17 @@
 {
   "correlation": {
     "BFLY vs ARKK correlation": {
-      "from": "2026-09-11",
-      "to": "2026-12-04",
-      "value": 0.707,
+      "from": "2026-09-18",
+      "to": "2026-12-11",
+      "value": 0.692,
       "window": 60
     }
   },
-  "failures": {}
+  "failures": {
+    "News: Mendaera": {
+      "count": 1,
+      "last_error": "HTTP 429",
+      "since": "2026-12-12"
+    }
+  }
 }
