@@ -1,9 +1,9 @@
 {
   "correlation": {
     "BFLY vs ARKK correlation": {
-      "from": "2026-09-18",
-      "to": "2026-12-11",
-      "value": 0.692,
+      "from": "2026-09-25",
+      "to": "2026-12-18",
+      "value": 0.779,
       "window": 60
     }
   },
