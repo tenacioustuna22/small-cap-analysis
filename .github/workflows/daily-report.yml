@@ -38,6 +38,7 @@ permissions:
   issues: write
   pages: write
   id-token: write
+  actions: read   # to see whether the packed site is listed yet
 
 concurrency:
   group: daily-report
@@ -138,14 +139,26 @@ jobs:
         with:
           path: reports
 
+      # GitHub can take a moment to list the packed site after the upload, and publishing fails if it
+      # looks too early ("Found 0 artifact(s)", two of the first three runs, 2026-12-22).
+      - name: Wait until the packed site is listed
+        if: ${{ !cancelled() && steps.pack.outcome == 'success' }}
+        run: |
+          for try in $(seq 1 15); do
+            n=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/artifacts?name=github-pages" --jq .total_count || echo 0)
+            echo "try $try: $n listed"
+            if [ "$n" -gt 0 ]; then break; fi
+            sleep 2
+          done
+          sleep 3
+
       - name: Publish on GitHub Pages
         id: deploy
         if: ${{ !cancelled() && steps.pack.outcome == 'success' }}
         continue-on-error: true
         uses: actions/deploy-pages@v5
 
-      # GitHub sometimes doesn't list the packed site for a moment after the upload ("Found 0
-      # artifact(s)", 2026-12-22), so a failed publish gets one more try.
+      # A failed publish gets one more try.
       - name: Wait before publishing again
         if: ${{ !cancelled() && steps.deploy.outcome == 'failure' }}
         run: sleep 20
