@@ -1,4 +1,7 @@
+import importlib.util
+import json
 from datetime import date, timedelta
+from pathlib import Path
 
 import pytest
 
@@ -61,7 +64,7 @@ def test_short_interest_flagged_only_on_a_new_report_past_ten_percent():
     assert not line.flagged and line.text.startswith("No new report")
 
 
-def test_short_report_is_new_on_the_first_day_seen_and_on_a_rerun_that_day():
+def test_short_report_is_new_for_the_first_session_seen_and_on_a_rerun_of_it():
     state = {}
     s = short(11e6, 10e6)
     assert daily.short_is_new(s, state, date(2026, 11, 24))
@@ -137,7 +140,7 @@ def test_watch_report_count_line_and_findings(tmp_path):
     assert not quiet.significant and quiet.findings == [] and quiet.slot == "am-2"
 
 
-def test_first_shown_keeps_items_on_a_rerun_and_drops_them_the_next_day():
+def test_first_shown_keeps_items_on_a_rerun_and_drops_them_the_next_session():
     shown = {"old": "2026-09-01"}
     assert daily.first_shown(["a", "b"], shown, date(2026, 11, 24)) == ["a", "b"]
     assert daily.first_shown(["a", "b"], shown, date(2026, 11, 24)) == ["a", "b"]  # rerun
@@ -172,7 +175,9 @@ def test_nothing_changed_and_the_notice():
     assert "1 new filing ·" in text and "watch: nothing significant" in text
 
     none = daily.Daily("BFLY", "", date(2026, 11, 24), price_error="HTTP 429")
-    assert "prices unavailable (HTTP 429)" in daily.notice_text(none, "u")
+    text = daily.notice_text(none, "u")
+    assert "prices unavailable (HTTP 429)" in text
+    assert "<!--" not in text  # unmarked, so a later run can still post the session
 
 
 def test_quiet_watch_reports_share_one_line():
@@ -276,3 +281,99 @@ def test_note_links_are_short_and_escaped():
     assert html == 'See <a href="https://www.sec.gov/Archives/x.htm">sec.gov</a>; &lt;b&gt;bold&lt;/b&gt;'
     one = flag_log_html([daily.FlagDay("2026-11-23", [], ["n"])], "log")
     assert "The latest flagged session" in one and "No note yet" not in one
+
+
+# ------------------------------------------------------------------ one notice per session
+
+QUIET = [10.0] * 30 + [11.0] + [10.0] * 30 + [10.1]
+UP = [10.0] * 60 + [11.0]
+
+
+def a_day(closes, *changes):
+    move = daily.price_move(bars(closes))
+    return daily.Daily("BFLY", "", move.day, move=move, routine=daily.price_lines(move), changes=list(changes))
+
+
+def test_only_a_flag_or_missing_prices_needs_a_push():
+    significant = daily.Line("Watch report", "BFLY: 1 significant", "watch report", "w", flagged=True)
+    filing = daily.Line("SEC filing", "8-K: 2.02", "SEC EDGAR", "k", flagged=True)
+    assert not daily.needs_push(a_day(QUIET))
+    assert not daily.needs_push(a_day(QUIET, significant))  # its own issue already pushed
+    assert daily.needs_push(a_day(QUIET, significant, filing))
+    assert daily.needs_push(a_day(UP))
+    assert daily.needs_push(daily.Daily("BFLY", "", date(2026, 11, 24), price_error="HTTP 429"))
+
+
+def test_posted_sessions_come_from_the_bots_marks_only():
+    mark = "<!-- daily BFLY 2026-11-24 -->"
+    comments = [{"user": {"login": "github-actions[bot]"}, "body": f"text {mark}"},
+                {"user": {"login": "someone"}, "body": mark.replace("24", "25")},
+                {"user": None, "body": None}]
+    assert daily.posted_sessions(comments) == {("BFLY", "2026-11-24")}
+
+
+@pytest.fixture
+def script(tmp_path, monkeypatch):
+    """scripts/daily.py writing to tmp_path, with build() replaced: the returned function runs it
+    for a day's closes and filings, and gives the exit code and the notice (None if not written)."""
+    path = Path(__file__).resolve().parents[1] / "scripts" / "daily.py"
+    spec = importlib.util.spec_from_file_location("daily_script", path)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    monkeypatch.setattr(module, "ROOT", tmp_path)
+    monkeypatch.setattr(module, "REPORTS_DIR", tmp_path / "reports")
+    monkeypatch.setattr(module, "STATE_PATH", tmp_path / "reports" / "daily_state.json")
+    monkeypatch.setattr(module, "RESEARCH", tmp_path / "research")
+    monkeypatch.setattr(module, "OWNER", "me")
+    monkeypatch.setattr(module.sys.stdout, "reconfigure", lambda **kw: None, raising=False)
+    (tmp_path / "research" / "BFLY").mkdir(parents=True)
+    notice, comments = tmp_path / "out" / "notice.md", tmp_path / "comments.json"
+
+    def run(closes, filings=(), posted=()):
+        def build(ticker, company, today, state, refresh):
+            if closes is None:
+                raise module.edgar.EdgarError("HTTP 503")
+            d = a_day(closes)
+            new = daily.first_shown(list(filings), state.setdefault("shown", {}), d.session)
+            d.changes = [daily.Line("SEC filing", k, "SEC EDGAR", k, flagged=True) for k in new]
+            return d
+        monkeypatch.setattr(module, "build", build)
+        comments.write_text(json.dumps(list(posted)), encoding="utf-8")
+        monkeypatch.setattr(module.sys, "argv", ["daily.py", "BFLY", "--notice", str(notice), "--comments", str(comments)])
+        code = module.main()
+        return code, notice.read_text(encoding="utf-8") if notice.exists() else None
+
+    run.root = tmp_path
+    return run
+
+
+def test_a_posted_session_is_not_repeated_but_takes_notes_and_keeps_late_items_for_the_next(script):
+    flags, state = script.root / "research/BFLY/BFLY_flags.csv", script.root / "reports/daily_state.json"
+    code, first = script(UP, ["8-K a"])
+    assert code == 0 and "cc @me" in first
+    logged, before = daily.load_flags(flags), json.loads(state.read_text(encoding="utf-8"))
+    posted = [comment(1, daily.BOT, first, "2026-11-24T21:50:00Z"), comment(2, "me", "my view", "2026-11-24T22:00:00Z")]
+
+    code, notice = script(UP, ["8-K a", "8-K late"], posted)
+    page = (script.root / "reports/index.html").read_text(encoding="utf-8")
+    assert code == 0 and notice is None
+    assert "8-K a" in page and "8-K late" in page
+    rows = daily.load_flags(flags)
+    assert len(rows) == len(logged) and rows[0]["note"] == "my view"
+    assert json.loads(state.read_text(encoding="utf-8"))["BFLY"] == before["BFLY"]
+
+    code, notice = script(UP + [11.1], ["8-K a", "8-K late"], posted)
+    assert "1 new filing (1 flagged" in notice and "cc @me" in notice
+
+
+def test_a_quiet_session_is_posted_without_a_mention(script):
+    code, notice = script(QUIET)
+    assert code == 0 and "nothing else changed" in notice and "@" not in notice
+
+
+def test_a_failed_build_keeps_the_last_page_and_mentions_the_owner(script):
+    script(QUIET)
+    page = (script.root / "reports/index.html").read_text(encoding="utf-8")
+    code, notice = script(None)
+    assert code == 1 and "could not be built: HTTP 503" in notice and "cc @me" in notice
+    assert (script.root / "reports/index.html").read_text(encoding="utf-8") == page

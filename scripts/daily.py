@@ -1,6 +1,6 @@
 """The daily page: what changed today for each ticker with a status page, then where its watch
 items stand. Writes reports/index.html (served on GitHub Pages) and reports/daily_state.json
-(what earlier runs have shown, so each item is new on one day only).
+(what earlier runs have shown, so each item is new for one session only).
 
 Usage:
     python scripts/daily.py                    active tickers that have research/<T>/<T>_status.md
@@ -10,15 +10,23 @@ Usage:
     python scripts/daily.py --open             open the page in the browser
 
 Flagged lines are also kept in research/<T>/<T>_flags.csv, with a note column for the owner's
-commentary. --comments takes the issue's comments as the GitHub API returns them
-(gh api --paginate repos/OWNER/REPO/issues/N/comments); a reply after a notice becomes a note
-on that notice's session. Comments already applied are remembered in the state file.
+commentary. --comments takes the issue's comments as one JSON list of GitHub API
+comment objects; a reply after a notice becomes a note on that notice's session. Comments already
+applied are remembered in the state file.
+
+--comments also shows which sessions have a notice. For one of those (a late backup run, a market
+holiday, a Saturday) the page is rebuilt and new notes are added, but no notice is written, no flag
+is logged, and the state is left alone, so whatever arrived after the notice is new in the next one.
+The notice mentions the owner only when something is flagged or failed (daily.needs_push).
+
+.github/workflows/daily-report.yml runs this after each close.
 
 The weekly full analysis is scripts/report.py (reports/<T>/full.html and reports/summary.html).
 """
 from __future__ import annotations
 
 import argparse
+import copy
 import json
 import os
 import sys
@@ -93,10 +101,10 @@ def build(ticker: str, company: str, today: date, state: dict, refresh: bool) ->
         d.routine.append(daily.Line("Price", f"Prices unavailable: {d.price_error}", "yfinance (unofficial)", flagged=True))
     short = short_interest(info) if info else None
     if short:
-        d.routine.append(daily.short_line(short, daily.short_is_new(short, state, today)))
+        d.routine.append(daily.short_line(short, daily.short_is_new(short, state, d.session)))
 
     # Anything since the previous completed session (a Monday covers the weekend). Items
-    # already shown on an earlier day drop out through the state file.
+    # already shown for an earlier session drop out through the state file.
     since = d.move.previous_day if d.move else today - timedelta(days=4)
     filing_lines, form4s = daily.filing_lines(filings, since)
     trades, unread = [], []
@@ -112,7 +120,7 @@ def build(ticker: str, company: str, today: date, state: dict, refresh: bool) ->
                               folder_url)
     candidates = filing_lines + daily.insider_lines(trades, unread) + watch
     keys = [f"{x.url}|{x.text[:60]}" for x in candidates]  # short, and stable for a given item
-    new = set(daily.first_shown(keys, state.setdefault("shown", {}), today))
+    new = set(daily.first_shown(keys, state.setdefault("shown", {}), d.session))
     d.changes = [x for x, k in zip(candidates, keys) if k in new]
 
     events = load_catalysts(ticker)
@@ -143,21 +151,24 @@ def main() -> int:
     now = datetime.now(PACIFIC)
     today = now.date()
     state = json.loads(STATE_PATH.read_text(encoding="utf-8")) if STATE_PATH.exists() else {}
-    notes = []
-    if args.comments and args.comments.exists():
-        notes = daily.notes_from_comments(json.loads(args.comments.read_text(encoding="utf-8")), OWNER)
+    comments = json.loads(args.comments.read_text(encoding="utf-8")) if args.comments else []
+    notes, posted = daily.notes_from_comments(comments, OWNER), daily.posted_sessions(comments)
     applied = set(state.setdefault("_notes_applied", []))
 
-    blocks, notices, failed = [], [], False
+    blocks, notices, failed, push = [], [], False, False
     for ticker in tickers:
+        before = copy.deepcopy(state.get(ticker, {}))
         try:
             d = build(ticker, watchlist.get(ticker, {}).get("company", ""), today, state.setdefault(ticker, {}), args.refresh)
         except edgar.EdgarError as error:
             print(f"{ticker}: ERROR: {error}")
             notices.append(f"**{ticker}:** the daily page could not be built: {error}")
-            failed = True
+            failed = push = True
             continue
         failed = failed or d.move is None
+        repeat = (ticker, d.session.isoformat()) in posted
+        if repeat:
+            state[ticker] = before
         path = status_path(ticker)
         if path.exists():
             note = (f'From <a href="https://github.com/{REPO}/blob/main/research/{ticker}/{path.name}">{path.name}</a>, '
@@ -173,7 +184,7 @@ def main() -> int:
         ]
         log_path = flags_path(ticker)
         rows = daily.load_flags(log_path)
-        added = daily.log_flags(rows, d)
+        added = 0 if repeat else daily.log_flags(rows, d)
         mine = [n for n in notes if n.ticker == ticker and n.id not in applied]
         for n in mine:
             daily.add_note(rows, n.day, n.text, n.url)
@@ -185,20 +196,25 @@ def main() -> int:
         log_url = f"https://github.com/{REPO}/blob/main/research/{ticker}/{log_path.name}"
         flag_log = flag_log_html(daily.flag_days(rows, before=d.session), log_url)
         blocks.append(ticker_block(d, status, note, links, flag_log))
-        notices.append(daily.notice_text(d, PAGE_URL))
-        print(daily.notice_text(d, PAGE_URL))
+        notice = daily.notice_text(d, PAGE_URL)
+        print(f"{notice}{' (already posted)' if repeat else ''}")
+        if not repeat:
+            notices.append(notice)
+            push = push or daily.needs_push(d)
 
     index = REPORTS_DIR / "index.html"
     index.parent.mkdir(parents=True, exist_ok=True)
-    index.write_text(render_daily(blocks, now), encoding="utf-8")
+    if blocks:  # with no ticker built, the last good page stays
+        index.write_text(render_daily(blocks, now), encoding="utf-8")
+        print(f"Wrote {index.relative_to(ROOT)}")
     state["_notes_applied"] = sorted(applied)
     STATE_PATH.write_text(json.dumps(state, indent=2, sort_keys=True) + "\n", encoding="utf-8")
-    print(f"Wrote {index.relative_to(ROOT)}")
     if args.notice:
-        args.notice.parent.mkdir(parents=True, exist_ok=True)
-        hint = ("_Reply with a note on the session and the next run adds it to the flag log. Start "
-                "with a date (2026-11-20: ...) for an earlier session._")
-        args.notice.write_text("\n\n".join(notices + [hint]) + "\n", encoding="utf-8")
+        args.notice.unlink(missing_ok=True)  # no file means there is nothing to post
+        if notices:
+            args.notice.parent.mkdir(parents=True, exist_ok=True)
+            lines = notices + ([f"cc @{OWNER}"] if push else [])
+            args.notice.write_text("\n\n".join(lines) + "\n", encoding="utf-8")
     if args.open:
         webbrowser.open(index.as_uri())
     return 1 if failed else 0

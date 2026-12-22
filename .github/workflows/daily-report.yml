@@ -1,0 +1,169 @@
+# The daily page after each close, and the full analysis on Saturdays. No Claude usage.
+#
+# 1. scripts/daily.py builds reports/index.html: what changed in the session, then where each
+#    watch item stands. The owner's replies on the "daily" issue become notes in
+#    research/<TICKER>/<TICKER>_flags.csv.
+# 2. Weekly runs also rebuild reports/<TICKER>/full.html and reports/summary.html.
+# 3. reports/ and the flag logs are committed, and reports/ is published on GitHub Pages:
+#    https://tenacioustuna22.github.io/small-cap-analysis/
+# 4. The session's one-line notice is posted on the open issue labelled "daily". It mentions the
+#    owner (the phone notification) only when something is flagged or failed (owner, 2026-12-22).
+#
+# Each session is posted once. When it already has a notice (a late backup run, a market holiday, a
+# Saturday), the page is rebuilt but nothing is posted. The issue's comments are the record of that.
+#
+# Who starts the runs: cron-job.org, through workflow_dispatch, as for watch-check.yml (GitHub's own
+# schedule runs hours late). Its jobs, in Pacific time:
+#   daily    1:45 pm, Monday to Friday
+#   weekly   8:00 am, Saturday
+# GitHub's schedule below is the backup.
+#
+# Repo secret: SEC_USER_AGENT (name and contact email for EDGAR).
+name: Daily page
+
+on:
+  schedule:
+    - cron: "45 22 * * 1-5"   # daily, 2:45 pm Pacific in winter
+    - cron: "13 16 * * 6"     # weekly, 8:13 am Pacific in winter
+  workflow_dispatch:
+    inputs:
+      kind:
+        description: "daily = the daily page; weekly = also the full analysis"
+        type: choice
+        options: [daily, weekly]
+        default: daily
+
+permissions:
+  contents: write
+  issues: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: daily-report
+  cancel-in-progress: false
+
+env:
+  GH_TOKEN: ${{ github.token }}
+  KIND: ${{ inputs.kind || (github.event.schedule == '13 16 * * 6' && 'weekly') || 'daily' }}
+  RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+
+jobs:
+  report:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main   # the latest state, also for a run that waited behind another
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install
+        id: install
+        run: pip install -r requirements.txt
+
+      # Filing documents never change, so they are kept between runs. Prices and filing lists are
+      # always fetched fresh (--refresh).
+      - uses: actions/cache@v5
+        with:
+          path: data/edgar/documents
+          key: edgar-documents-${{ github.run_id }}
+          restore-keys: edgar-documents-
+
+      - name: Find the daily issue and read its comments
+        id: issue
+        run: |
+          mkdir -p out
+          number=$(gh issue list --label daily --state open --limit 1 --json number --jq '.[0].number // empty')
+          if [ -z "$number" ]; then
+            gh label create daily --color 0E8A16 --description "Daily page notices" --force
+            cat > out/issue.md <<'BODY'
+          One comment per trading session, after the close. The page: https://tenacioustuna22.github.io/small-cap-analysis/
+
+          ⚑ marks a move past the thresholds (price ±5% on the day, volume 2× its 50-day average, short interest ±10%, a new 52-week high or low) or a filing worth reading. Only flagged sessions and failed runs mention the owner.
+
+          **To add a note:** comment here. It goes on the session of the latest notice above it, and the next run adds it to the flag log and the page. For an earlier session, start with its date: `2026-11-20: ...`. Only the repo owner's comments are read.
+          BODY
+            url=$(gh issue create --label daily --title "BFLY daily" --body-file out/issue.md)
+            number="${url##*/}"
+          fi
+          echo "number=$number" >> "$GITHUB_OUTPUT"
+          gh api --paginate --slurp "repos/$GITHUB_REPOSITORY/issues/$number/comments?per_page=100" > out/pages.json
+          jq 'add // []' out/pages.json > out/comments.json
+
+      - name: Build the daily page
+        id: daily
+        env:
+          SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
+        run: python scripts/daily.py --refresh --comments out/comments.json --notice out/notice.md
+
+      - name: Rebuild the full analysis (weekly)
+        id: full
+        if: ${{ !cancelled() && env.KIND == 'weekly' && steps.install.outcome == 'success' }}
+        env:
+          SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
+        run: python scripts/report.py --refresh
+
+      # The steps from here on also run after a failure above, so whatever was built is kept, the
+      # owner hears about it, and the run still ends as failed.
+      - name: Commit the pages and flag logs
+        id: commit
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add reports
+          for f in research/*/*_flags.csv; do [ ! -e "$f" ] || git add "$f"; done
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Daily page $(TZ=America/Los_Angeles date +%F) ($KIND)"
+          # The watch workflow pushes to main too, so another commit can land in between.
+          for try in 1 2 3; do
+            if git pull --rebase && git push; then exit 0; fi
+            git rebase --abort 2>/dev/null || true
+            sleep 5
+          done
+          exit 1
+
+      - name: Pack the site
+        id: pack
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: reports
+
+      - name: Publish on GitHub Pages
+        id: deploy
+        if: ${{ !cancelled() && steps.pack.outcome == 'success' }}
+        uses: actions/deploy-pages@v5
+
+      - name: Post the notice
+        id: post
+        if: ${{ !cancelled() && steps.issue.outcome == 'success' }}
+        run: |
+          if [ -f out/notice.md ]; then
+            gh issue comment "${{ steps.issue.outputs.number }}" --body-file out/notice.md
+            echo "posted=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "Nothing to post: the session already has a notice."
+          fi
+
+      # A failed daily build explains itself in the notice. Anything else that failed is said here.
+      - name: Report a failure
+        if: ${{ failure() && steps.issue.outcome == 'success' }}
+        env:
+          STEPS: "daily page: ${{ steps.daily.outcome }}, full analysis: ${{ steps.full.outcome }}, commit: ${{ steps.commit.outcome }}, publish: ${{ steps.pack.outcome }}/${{ steps.deploy.outcome }}, notice: ${{ steps.post.outcome }}"
+        run: |
+          others="${{ steps.full.outcome }} ${{ steps.commit.outcome }} ${{ steps.pack.outcome }} ${{ steps.deploy.outcome }} ${{ steps.post.outcome }}"
+          case "$others" in
+            *failure*) ;;
+            *) if [ "${{ steps.post.outputs.posted }}" = true ]; then exit 0; fi ;;
+          esac
+          printf 'The %s run failed (%s). [Log](%s)\n\ncc @%s\n' "$KIND" "$STEPS" "$RUN_URL" "$GITHUB_REPOSITORY_OWNER" > out/failure.md
+          gh issue comment "${{ steps.issue.outputs.number }}" --body-file out/failure.md

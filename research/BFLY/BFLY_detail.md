@@ -1193,6 +1193,31 @@ Sources: [Yahoo on the Needham initiation](https://finance.yahoo.com/healthcare/
 [S-3ASR and ATM prospectus](https://www.sec.gov/Archives/edgar/data/1804176/000180417626000043/butterflynetworkincs-3asr1.htm),
 Form 4s and 144s on EDGAR (2026-06 to 2026-11).
 
+## The drop on 2026-12-22 (checked the same day)
+
+**No company-specific cause found.** Our reading, not a sourced fact: a rally that ran ahead of its news
+was given back.
+
+- **The move:** $6.43 to $5.73, -10.9%, against ARKK's -2.3%. Volume was 3.78M shares, 0.9x the
+  50-day average of 4.40M, so it was not heavy selling.
+- **The rally before it:** $5.69 on 12-15 to $6.61 on 12-18, +16.2%, against ARKK's +10.5% (69.44 to
+  76.70). From 12-15 to 12-22 BFLY is +0.7% and ARKK +9.0% (69.44 to 75.71).
+- **12-18 traded 13.60M shares.** Rothberg sold 1.15M of them (below). It was also the third Friday of
+  December, when options expire and indexes rebalance, which usually lifts volume (our inference).
+- **Rothberg's sales:** 1,511,714 shares from 12-16 to 12-18, about $9.8M (each line's shares times its
+  average price: 1,441 at $6.00, 359,503 at $6.20, 1,150,770 at $6.60). They were made under a 10b5-1 plan
+  adopted 2026-08-14 "for estate planning purposes" ([Form 4, filed 2026-12-18](https://www.sec.gov/Archives/edgar/data/1804176/000110465926139242/xslF345X06/tm2632294-2_4seq1.xml)).
+  A [Form 144 filed 12-21](https://www.sec.gov/Archives/edgar/data/1804176/000197415826000126/xsl144X01/primary_doc.xml) covers 215,587 more, with an
+  approximate sale date of 12-21. The plan was set in August, so the sales say nothing about recent news,
+  but they do add supply. Whether any were made on 12-22 was not yet filed.
+- **What was checked:** no 8-K since 12-03, and no offering filing in EDGAR's list since 12-01. The
+  news check found nothing new (one Form D query failed with HTTP 500). A web search found only a
+  MarketBeat price alert that gave no reason.
+- **Short interest:** 36.8M shares, 17.1% of the float, on 2026-11-30, up from 34.3M on 10-30. The next
+  report will show whether shorts added in December.
+
+Prices and short interest: yfinance, unadjusted closes to 2026-12-22.
+
 ## Path to profitability against the comparison companies (2026-11-16)
 
 From `scripts\profitability.py`: last four quarters to 2026-09-30, against the four before, from

@@ -290,27 +290,28 @@ def coming_up(events: list[Catalyst], today: date, days: int = COMING_UP_DAYS) -
 # ------------------------------------------------------------------ what is new today
 
 
-def first_shown(keys: list[str], shown: dict[str, str], today: date) -> list[str]:
-    """Keys new today: never shown before, or first shown today (a repeated run keeps them).
+def first_shown(keys: list[str], shown: dict[str, str], session: date) -> list[str]:
+    """Keys new this session: never shown before, or first shown for this session (a repeated run
+    keeps them, and so does a Saturday or holiday rebuild, which has no session of its own).
     Records the new ones in `shown`, and forgets entries older than STATE_DAYS."""
-    stamp = today.isoformat()
+    stamp = session.isoformat()
     new = [k for k in keys if shown.get(k, stamp) == stamp]
     for k in new:
         shown[k] = stamp
-    cutoff = (today - timedelta(days=STATE_DAYS)).isoformat()
+    cutoff = (session - timedelta(days=STATE_DAYS)).isoformat()
     for k in [k for k, v in shown.items() if v < cutoff]:
         del shown[k]
     return new
 
 
-def short_is_new(short: ShortInterest | None, state: dict, today: date) -> bool:
-    """A short interest report is new on the first day it is seen (and on reruns that day)."""
+def short_is_new(short: ShortInterest | None, state: dict, session: date) -> bool:
+    """A short interest report is new for the first session it is seen (and on reruns of it)."""
     if short is None or short.as_of is None:
         return False
     as_of = short.as_of.isoformat()
     if state.get("short_as_of") != as_of:
-        state["short_as_of"], state["short_seen"] = as_of, today.isoformat()
-    return state.get("short_seen") == today.isoformat()
+        state["short_as_of"], state["short_seen"] = as_of, session.isoformat()
+    return state.get("short_seen") == session.isoformat()
 
 
 @dataclass
@@ -339,8 +340,16 @@ class Daily:
         return not self.changes and not self.flagged
 
 
+def needs_push(d: Daily) -> bool:
+    """Whether the notice mentions the owner, which is the phone notification: any flag, or prices
+    missing (owner, 2026-12-22). A significant watch report alone does not count, because its own
+    issue already mentioned the owner."""
+    return d.move is None or any(line.group != "Watch report" for line in d.flagged)
+
+
 def notice_text(d: Daily, page_url: str) -> str:
-    """One line for the daily issue comment (a phone notification)."""
+    """One line for the daily issue comment. The hidden mark says the session has been posted, so
+    a notice without prices leaves it out and a later run can still post the session."""
     parts = []
     if d.move:
         mark = " ⚑" if abs(d.move.change_pct) >= THRESHOLDS.price_pct else ""
@@ -370,8 +379,8 @@ def notice_text(d: Daily, page_url: str) -> str:
     if d.nothing_changed:
         parts.append("nothing else changed")
     session = f"session {d.move.day}" if d.move else str(d.today)
-    return (f"**{d.ticker} {session}:** " + " · ".join(parts) + f" · [page]({page_url})"
-            f" <!-- daily {d.ticker} {d.session} -->")
+    mark = f" <!-- daily {d.ticker} {d.session} -->" if d.move else ""
+    return f"**{d.ticker} {session}:** " + " · ".join(parts) + f" · [page]({page_url}){mark}"
 
 
 # ------------------------------------------------------------------ the flag log and notes
@@ -383,6 +392,7 @@ def notice_text(d: Daily, page_url: str) -> str:
 
 FLAG_COLUMNS = ["date", "group", "what", "source", "url", "note"]
 NOTE_GROUP = "Note"  # a row that only carries a note, for a session with no flags
+BOT = "github-actions[bot]"  # the author of the notices
 NOTICE_MARK = re.compile(r"<!-- daily (?P<ticker>[A-Z]+) (?P<day>\d{4}-\d{2}-\d{2}) -->")
 NOTE_PREFIX_TICKER = re.compile(r"([A-Z]{1,5}):\s*")
 NOTE_PREFIX_DAY = re.compile(r"(\d{4}-\d{2}-\d{2}):\s*")
@@ -442,7 +452,14 @@ class Note:
     id: int
 
 
-def notes_from_comments(comments: list[dict], owner: str, bot: str = "github-actions[bot]") -> list[Note]:
+def posted_sessions(comments: list[dict], bot: str = BOT) -> set[tuple[str, str]]:
+    """(ticker, day) of every session that already has a notice on the daily issue. Only the bot's
+    comments count, since anyone can comment on a public repo."""
+    return {mark for c in comments if (c.get("user") or {}).get("login") == bot
+            for mark in NOTICE_MARK.findall(c.get("body") or "")}
+
+
+def notes_from_comments(comments: list[dict], owner: str, bot: str = BOT) -> list[Note]:
     """The owner's replies on the daily issue (GitHub API comment objects). A reply is a note on
     the sessions of the notice before it, read from that notice's hidden marks. "HYPR: ..." picks
     one ticker, and "2026-11-20: ..." an earlier session. Quoted lines are dropped. Only the

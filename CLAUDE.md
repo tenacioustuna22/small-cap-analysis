@@ -327,7 +327,7 @@ Copy-Item .env.example .env   # then set SEC_USER_AGENT in .env
   - **What changed today:** the price and volume against the 50-day average, with the W7
     benchmark (ARKK for BFLY, read from the feeds file) for the same session, and short
     interest. Also new filings, Form 4 trades and watch reports since the previous session.
-    Each item is new on one day only (`reports/daily_state.json`).
+    Each item is new for one session only (`reports/daily_state.json`).
   - **Flags:** price ±5% on the day, volume 2× its 50-day average, short interest ±10% on a
     new report, a new 52-week high or low, and filings worth reading.
   - **Earlier flags:** every flagged line goes to `research/<T>/<T>_flags.csv`, with a `note`
@@ -336,6 +336,17 @@ Copy-Item .env.example .env   # then set SEC_USER_AGENT in .env
     Notes are the owner's view unless they cite a source.
   - Then coming events (14 days), the status page rendered from `<T>_status.md`, and links.
   - `--notice FILE` writes the one-line issue comment, with a hidden session mark.
+  - **`.github/workflows/daily-report.yml` runs it** after each close, publishes `reports/` on GitHub
+    Pages (https://tenacioustuna22.github.io/small-cap-analysis/) and posts the notice on the pinned
+    issue labelled `daily`. cron-job.org starts it: `kind=daily` at 1:45 pm Pacific on weekdays,
+    `kind=weekly` (adds `scripts/report.py`) at 8:00 am Saturday. GitHub's own schedule is the backup.
+  - **Each session is posted once.** If the issue already has its notice (a late backup, a market
+    holiday, a Saturday), the page is rebuilt and new replies become notes, but nothing is posted or
+    flagged, and the state is left alone, so later filings are new in the next notice.
+  - **Only a flag or a failed run mentions the owner** (owner, 2026-12-22; `daily.needs_push`), which is
+    the push. A significant watch report alone doesn't, because its own issue already did.
+  - The workflow commits `reports/` and the flag logs, so after a local run discard those files
+    (`git checkout -- reports research/BFLY/BFLY_flags.csv`) unless they are meant to be kept.
 - `src/charts.py` builds the charts (runway timeline, columns, lines with optional
   neutral reference lines such as the 50- and 200-day averages, hover slices for dense
   series) as HTML and CSS.
