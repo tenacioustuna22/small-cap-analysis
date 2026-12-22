@@ -457,3 +457,32 @@ def test_a_page_sources_first_read_is_baselined_and_later_headlines_are_new():
     later = [Item("W2", "now", "Merge Labs blog", "Merge Labs and Butterfly", "merge.io", "https://merge.io/blog#b", None)]
     assert nw.first_reads(rows, sources) == set()
     assert [r["status"] for r in nw.log_rows(later, nw.first_reads(rows, sources), today)] == ["new"]
+
+
+def test_needs_owner_only_for_new_or_significant_findings():
+    # Summary lines from real reports (2026-12).
+    quiet = [
+        "BFLY: 0 significant, 0 new, 7 nothing new, 9 skipped (2 holder filings, 7 routine docket entries)",
+        "BFLY: 0 significant, 0 new, 1 nothing new (Kaon $265M, already reported), 0 skipped; EVOX docket not checked (HTTP 429)",
+        "BFLY: 0 significant, 0 new, 0 nothing new, 1 skipped (broker price-target note)",
+    ]
+    loud = [
+        "BFLY: 0 significant, 1 new (W5 RunYoung Tech round, headline only), 1 nothing new, 1 skipped",
+        "BFLY: 1 significant (W5 Kaon $265M BCI launch), 0 nothing new, 0 skipped; Disney docket not checked (HTTP 429)",
+        "BFLY: 2 significant (W1 tier definitions, W1 Apollo slowed), 4 new, 1 nothing new, 0 skipped",
+    ]
+    assert not any(nw.needs_owner(s) for s in quiet)
+    assert all(nw.needs_owner(s) for s in loud)
+
+
+def test_needs_owner_takes_the_first_count_and_fails_loud():
+    # A figure inside a later parenthesis doesn't override the count.
+    assert not nw.needs_owner("BFLY: 0 significant, 0 new, 1 nothing new (W5 lists 3 new rounds)")
+    # A line without a significant count can't be read, so it notifies.
+    assert nw.needs_owner("BFLY watch report, 2026-12-22")
+    assert nw.needs_owner("")
+
+
+def test_report_summary_is_the_first_non_empty_line():
+    assert nw.report_summary("\n\nBFLY: 0 significant, 0 new\n\nBFLY watch report\n") == "BFLY: 0 significant, 0 new"
+    assert nw.report_summary("") == ""

@@ -103,6 +103,11 @@ group; a dropped waiting run loses nothing, since the seen-log is the record.
   - The report goes to `research/<TICKER>/watch/reports/<TICKER>_<day>_<am|pm|weekend>.md` and
     is posted on the issue.
   - Items are then marked `reported`. A failed report leaves them `new` for the next run.
+  - **Notifications (owner, 2026-12-22):** only a report whose summary line counts a new or
+    significant finding (`news_watch.needs_owner`), or a missing report, mentions the owner and stays
+    open. Any other report is posted and its issue closed at once. The owner watches the repo as
+    "Participating and @mentions", with email off and GitHub Mobile push on, so the mention is the
+    only notice.
 - **Saturday:** the run also covers `notify = "weekend"` sources (routine court docket entries;
   rulings are sent the same day), any `[[weekend_only]]` checks with no free feed, and the W7
   correlation.

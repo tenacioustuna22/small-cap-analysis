@@ -77,5 +77,6 @@ In addition to the waiting items:
   the status page (`<TICKER>_status.md`), the seen-log, the state file or any code. The workflow marks items reported, and the owner
   updates baselines after checking your findings.
 - Use the report format in `<TICKER>_watch.md` exactly. Put a one-line summary at the very top,
-  above the format, for the phone notification, for example: `BFLY: 1 significant (W2 Merge Labs
-  raise), 3 nothing new, 6 skipped`.
+  above the format, for example: `BFLY: 1 significant (W2 Merge Labs raise), 0 new, 3 nothing new,
+  6 skipped`. **Always give the significant and new counts, even when they are 0.** The workflow
+  reads them: the owner gets a phone notification only when one of them is above 0.

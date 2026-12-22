@@ -7,7 +7,8 @@
 #    subscription) follows research/watch_agent_prompt.md and writes
 #    research/<TICKER>/watch/reports/<TICKER>_<day>_<am|pm|weekend|HHMM>.md.
 # 3. The report is posted as a comment on the issue, the items are marked reported and
-#    everything is committed.
+#    everything is committed. Only a report with a new or significant finding mentions the owner
+#    (the phone notification) and stays open; any other report's issue is closed at once.
 #
 # Who starts the runs: an outside scheduler (cron-job.org), through the API's workflow_dispatch,
 # because GitHub's own schedule is best effort and ran 4 to 11 hours late from 2026-11-21 to
@@ -153,10 +154,11 @@ jobs:
         run: |
           day="${{ steps.mode.outputs.day }}"; slot="${{ steps.mode.outputs.slot }}"
           : > watch_out/comment.md
-          missing=""
+          missing=""; files=""
           for t in ${{ steps.check.outputs.tickers }}; do
             f="research/${t}/watch/reports/${t}_${day}_${slot}.md"
             if [ -f "$f" ]; then
+              files="$files $f"
               cat "$f" >> watch_out/comment.md
               printf '\n\nFile: https://github.com/${{ github.repository }}/blob/main/%s\n\n' "$f" >> watch_out/comment.md
             else
@@ -166,9 +168,19 @@ jobs:
           if [ -n "$missing" ]; then
             echo "Claude's report did not arrive for:$missing. Those items stay new and go to the next run. Log: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}" >> watch_out/comment.md
           fi
-          # GitHub mobile pushes mentions reliably, but not new issues in a watched repo.
-          printf 'cc @%s\n' "${{ github.repository_owner }}" >> watch_out/comment.md
+          # The owner is notified only when a report counts a new or significant finding, or a
+          # report is missing (owner, 2026-12-22). The notice is the @mention: with the repo
+          # watched as "Participating and @mentions", a new issue alone sends nothing. A quiet
+          # report is still posted, and its issue is closed so only issues to act on stay open.
+          notify=true
+          if [ -z "$missing" ]; then notify=$(python scripts/watch_check.py --needs-owner $files); fi
+          if [ "$notify" = true ]; then
+            printf 'cc @%s\n' "${{ github.repository_owner }}" >> watch_out/comment.md
+          fi
           gh issue comment "${{ steps.issue.outputs.number }}" --body-file watch_out/comment.md
+          if [ "$notify" != true ]; then
+            gh issue close "${{ steps.issue.outputs.number }}" --reason "not planned"
+          fi
           reported=""
           for t in ${{ steps.check.outputs.tickers }}; do
             case " $missing " in *" $t "*) ;; *) reported="$reported $t";; esac

@@ -512,6 +512,30 @@ def mark_reported(rows: list[dict], notify: tuple[str, ...]) -> int:
     return count
 
 
+# A count right before the word: "1 significant", "2 new". "0 nothing new" has a word in between,
+# so it doesn't count as new. The first match wins, so figures in later parentheses don't.
+_SUMMARY_COUNT = re.compile(r"\b(\d+)\s+(significant|new)\b", re.IGNORECASE)
+
+
+def needs_owner(summary: str) -> bool:
+    """Whether a report's summary line should notify the owner (owner, 2026-12-22).
+
+    Yes when it counts at least one significant or new finding, and also when it can't be read
+    (no "significant" count), so a malformed report is never silenced.
+    """
+    counts: dict[str, int] = {}
+    for number, word in _SUMMARY_COUNT.findall(summary):
+        counts.setdefault(word.lower(), int(number))
+    if "significant" not in counts:
+        return True
+    return counts["significant"] > 0 or counts.get("new", 0) > 0
+
+
+def report_summary(text: str) -> str:
+    """The first non-empty line of a report: the one-line summary the prompt asks for."""
+    return next((line.strip() for line in text.splitlines() if line.strip()), "")
+
+
 # ---------------------------------------------------------------- W7 correlation
 
 

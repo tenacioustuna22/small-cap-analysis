@@ -189,7 +189,20 @@ def main() -> int:
     parser.add_argument("--dry-run", action="store_true", help="print only; change no files")
     parser.add_argument("--issue-body", type=Path, help="write the GitHub issue text here")
     parser.add_argument("--mark-reported", action="store_true", help="set waiting rows to reported")
+    parser.add_argument(
+        "--needs-owner", type=Path, nargs="+", metavar="REPORT",
+        help="print true if any of these reports has a new or significant finding (or is missing)",
+    )
     args = parser.parse_args()
+
+    if args.needs_owner:
+        notify = any(
+            not p.is_file() or news_watch.needs_owner(news_watch.report_summary(p.read_text(encoding="utf-8")))
+            for p in args.needs_owner
+        )
+        print("true" if notify else "false")
+        return 0
+
     load_dotenv(ROOT / ".env")
 
     tickers = [t.upper() for t in args.tickers] or all_tickers()
