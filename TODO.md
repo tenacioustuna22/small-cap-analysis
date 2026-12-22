@@ -26,9 +26,6 @@
 - **Check that the CourtListener links open** in a browser
   (`.../docket/<id>/<slug>/?order_by=desc#entry-N`, fixed 2026-11-26). Code gets 403 from the
   pages, so it can't be tested automatically.
-- **Disney docket #282 (2026-11-25):** likely the minutes of the 11-23 hearing on Midjourney's
-  motion (#139). Its text is on PACER only, which is in practice free under the $30-a-quarter fee
-  waiver. Read it there, or wait for news (W3).
 
 ## Watch review backlog (2026-12-10)
 

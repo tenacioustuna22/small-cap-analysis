@@ -1452,6 +1452,36 @@ How the model works (`src/scenarios.py`):
 - Midjourney stopping payment, which is possible only through breach or insolvency, is a stated
   risk rather than part of the path.
 
+## Status page: older changes
+
+Moved from `BFLY_status.md` as newer changes came in (newest first).
+
+- **2026-12-05, W7:** correlation with ARKK +0.71, up from +0.62. Unchanged in meaning: BFLY still
+  trades on AI sentiment, so W4 and W6 carry more weight.
+- **2026-11-25, W5:** Neuralink cleared for the first US pivotal trial of a brain implant\*.
+  Neutral: good for the field's funding, but it uses electrodes, not ultrasound. (Also: Gestala's
+  $45M headline is unconfirmed, and Alljoined's $16.2M EEG round is too small to matter.)
+- **2026-11-23 to 25, W3:** The hearing on Midjourney's motion for judgment on the pleadings went
+  ahead (transcript orders followed), and entry #282, "Judgment on the Pleadings AND Motion
+  Hearing", was entered 2026-11-25. Its text is on PACER only, so the outcome is not known. Neutral
+  until it is: a grant would narrow the studios' case (only the contributory claim is targeted\*),
+  a denial leaves the risk where it was.
+- **2026-11-20/21, W3:** In the studios' lawsuit, a joint mediation report (contents not public on
+  CourtListener), then a studio motion to compel Midjourney's compliance with "its prior agreement
+  and the Court's orders" regarding the v8 and "torch-aesthetic-redux" source code. Neutral for
+  now: no ruling, settlement or damages figure.
+- **2026-11-17, W1:** Butterfly will present at the Evercore Healthcare Conference on 2026-12-01.
+  Neutral: a conference notice, with no deal or financial news.
+- **2026-11-19, W5:** Exo's Gates grant and the "OEM-integrated systems" wording. Neutral, leaning
+  weaker: it competes with Core in global health, and no chip customer has been named yet.
+- **2026-11-19, W2:** Sonic Incytes and Madrigal sign a deal for liver assessment. Neutral, or
+  slightly positive if the device turns out to use Butterfly's chip.
+- **2026-11-17/18, W5:** Science Corp's $400M round at a reported $3.5B\*. Supportive: big
+  brain-interface rounds are still getting done (its implant uses light, not ultrasound).
+- **2026-11-17, W6:** Nvidia's data-center revenue up 110%, with Q4 revenue guided to $130.0B ±3%.
+  Supportive: the AI build-out is still growing.
+- **2026-11-12, W5:** Synchron pauses trial enrollment. Neutral for BFLY.
+
 ## Sources
 
 - **2025 10-K**, filed 2026-02-27: https://www.sec.gov/Archives/edgar/data/1804176/000180417626000009/bfly-20251231.htm
