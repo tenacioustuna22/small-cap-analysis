@@ -408,7 +408,8 @@ def load_flags(path: Path) -> list[dict]:
 def save_flags(path: Path, rows: list[dict]) -> None:
     rows = sorted(rows, key=lambda r: r["date"])  # stable: a day's rows keep their order
     with open(path, "w", newline="", encoding="utf-8") as f:
-        writer = csv.DictWriter(f, fieldnames=FLAG_COLUMNS, extrasaction="ignore")
+        # \n on every system: GitHub (Linux) and this repo's Windows copies must agree
+        writer = csv.DictWriter(f, fieldnames=FLAG_COLUMNS, extrasaction="ignore", lineterminator="\n")
         writer.writeheader()
         writer.writerows(rows)
 

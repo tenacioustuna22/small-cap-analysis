@@ -377,3 +377,9 @@ def test_a_failed_build_keeps_the_last_page_and_mentions_the_owner(script):
     code, notice = script(None)
     assert code == 1 and "could not be built: HTTP 503" in notice and "cc @me" in notice
     assert (script.root / "reports/index.html").read_text(encoding="utf-8") == page
+
+
+def test_the_flag_log_has_the_same_line_endings_on_every_system(tmp_path):
+    path = tmp_path / "BFLY_flags.csv"
+    daily.save_flags(path, [{"date": "2026-11-24", "group": "Price", "what": "x"}])
+    assert b"\r" not in path.read_bytes()

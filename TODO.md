@@ -7,7 +7,7 @@
   now started by cron-job.org through workflow_dispatch (tested: started within a second).
   - After setup, check a day of runs with `gh run list`: event `workflow_dispatch`, on time.
   - **Renew the cron-job.org GitHub token before it expires on 2027-11-24.** Make a new
-    fine-grained token (this repo only, Actions read and write) and replace it in all four jobs.
+    fine-grained token (this repo only, Actions read and write) and replace it in every job there.
 - Done 2026-11-23: the EDGAR Form D search and the court dockets moved into the free check
   (`sec_fulltext` and `courtlistener` sources); the Midjourney Medical blog check was dropped
   (Cloudflare refuses automated reads, from the PC too).
@@ -43,33 +43,20 @@ a notice as a comment on one pinned issue. BFLY only for now; HYPR joins when it
   - the full page and summary renamed to `reports/<T>/full.html` and `reports/summary.html`
   - the old dated pages and `scripts/daily_report.ps1` deleted (the Windows task was never
     registered).
-- The state file was removed, so the first GitHub run starts empty.
-- **Next, step 4: `.github/workflows/daily-report.yml`.**
-  - **Triggers:** `workflow_dispatch` with input `kind: daily | weekly`. Backup crons: weekdays
-    21:45 UTC, Saturday 16:13 UTC.
-  - **Settings:** concurrency group `daily-report`; `actions/cache` for `data/`; secret
-    `SEC_USER_AGENT`.
-  - **Daily run:**
-    - Find the open issue labelled `daily`, or create and pin it ("BFLY daily").
-    - Fetch its comments: `gh api --paginate repos/$REPO/issues/$N/comments > out/comments.json`.
-    - Run `python scripts/daily.py --refresh --notice out/notice.md --comments out/comments.json`.
-    - Comment the notice on the issue, ending with a mention of the owner's GitHub login.
-  - **Weekly run:** also `python scripts/report.py --refresh`.
-  - **Then, on both:**
-    - Commit `reports/` and `research/*/*_flags.csv`, then `git pull --rebase` and push.
-    - Deploy `reports/` to Pages with `actions/upload-pages-artifact` and `actions/deploy-pages`
-      (permissions `pages: write` and `id-token: write`).
-  - **Turning on Pages:** `gh api -X POST repos/:owner/:repo/pages -f build_type=workflow`. **Ask
-    the owner first**, because it publishes the site.
-  - **Testing:** run one manual `daily` and one `weekly`. The first run shows whether Yahoo answers
-    GitHub's machines. If it doesn't, the page shows the price error and the run fails.
-- **Step 5, the owner:** two more cron-job.org jobs.
+- **Done 2026-12-22, step 4:** `.github/workflows/daily-report.yml` builds the page, publishes it at
+  https://tenacioustuna22.github.io/small-cap-analysis/ and posts the notice on issue #80, "BFLY
+  daily". How it works is in CLAUDE.md, "What exists so far". Yahoo answers GitHub's machines.
+- **Next, step 5 (owner): two more cron-job.org jobs.**
   - They use the same token and headers as the watch jobs.
   - The URL ends `.../actions/workflows/daily-report.yml/dispatches`.
   - Times are Pacific:
     - **daily:** `45 13 * * 1-5`, body `{"ref":"main","inputs":{"kind":"daily"}}`
     - **weekly:** `0 8 * * 6`, body `{"ref":"main","inputs":{"kind":"weekly"}}`.
-  - Then check the first scheduled day.
+  - Then check the first scheduled day (`gh run list --workflow daily-report.yml`). Until the jobs
+    exist, only GitHub's late backup runs.
+- **Pin issue #80.** GitHub allows three pins, and closed issues #29, #31 and #34 hold them.
+- **Still to see live:** a reply on #80 becoming a note (tested in code only), and a session with no
+  flag posting without a push.
 
 ## Readability (owner, 2026-11-21)
 

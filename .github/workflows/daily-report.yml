@@ -54,7 +54,7 @@ jobs:
     timeout-minutes: 30
     environment:
       name: github-pages
-      url: ${{ steps.deploy.outputs.page_url }}
+      url: ${{ steps.deploy.outputs.page_url || steps.redeploy.outputs.page_url }}
     steps:
       - uses: actions/checkout@v5
         with:
@@ -141,6 +141,18 @@ jobs:
       - name: Publish on GitHub Pages
         id: deploy
         if: ${{ !cancelled() && steps.pack.outcome == 'success' }}
+        continue-on-error: true
+        uses: actions/deploy-pages@v5
+
+      # GitHub sometimes doesn't list the packed site for a moment after the upload ("Found 0
+      # artifact(s)", 2026-12-22), so a failed publish gets one more try.
+      - name: Wait before publishing again
+        if: ${{ !cancelled() && steps.deploy.outcome == 'failure' }}
+        run: sleep 20
+
+      - name: Publish again
+        id: redeploy
+        if: ${{ !cancelled() && steps.deploy.outcome == 'failure' }}
         uses: actions/deploy-pages@v5
 
       - name: Post the notice
@@ -158,9 +170,9 @@ jobs:
       - name: Report a failure
         if: ${{ failure() && steps.issue.outcome == 'success' }}
         env:
-          STEPS: "daily page: ${{ steps.daily.outcome }}, full analysis: ${{ steps.full.outcome }}, commit: ${{ steps.commit.outcome }}, publish: ${{ steps.pack.outcome }}/${{ steps.deploy.outcome }}, notice: ${{ steps.post.outcome }}"
+          STEPS: "daily page: ${{ steps.daily.outcome }}, full analysis: ${{ steps.full.outcome }}, commit: ${{ steps.commit.outcome }}, publish: ${{ steps.pack.outcome }}/${{ steps.deploy.outcome }}/${{ steps.redeploy.outcome }}, notice: ${{ steps.post.outcome }}"
         run: |
-          others="${{ steps.full.outcome }} ${{ steps.commit.outcome }} ${{ steps.pack.outcome }} ${{ steps.deploy.outcome }} ${{ steps.post.outcome }}"
+          others="${{ steps.full.outcome }} ${{ steps.commit.outcome }} ${{ steps.pack.outcome }} ${{ steps.redeploy.outcome }} ${{ steps.post.outcome }}"
           case "$others" in
             *failure*) ;;
             *) if [ "${{ steps.post.outputs.posted }}" = true ]; then exit 0; fi ;;
