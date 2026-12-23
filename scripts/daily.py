@@ -15,8 +15,9 @@ comment objects; a reply after a notice becomes a note on that notice's session.
 applied are remembered in the state file.
 
 --comments also shows which sessions have a notice. For one of those (a late backup run, a market
-holiday, a Saturday) the page is rebuilt and new notes are added, but no notice is written, no flag
+holiday, a Saturday) or an earlier one the page is rebuilt and new notes are added, but no notice is written, no flag
 is logged, and the state is left alone, so whatever arrived after the notice is new in the next one.
+The page never goes back to an earlier session, or loses its prices to a failed rerun.
 The notice mentions the owner only when something is flagged or failed (daily.needs_push).
 
 .github/workflows/daily-report.yml runs this after each close.
@@ -45,7 +46,7 @@ from src import daily, edgar, news_watch, prices  # noqa: E402
 from src.catalysts import earnings_from_quote, load_catalysts, next_filing_deadline  # noqa: E402
 from src.daily_page import flag_log_html, render_daily, status_html, ticker_block  # noqa: E402
 from src.ownership import parse_form4  # noqa: E402
-from src.technicals import completed_bars, short_interest  # noqa: E402
+from src.technicals import completed_bars, last_session, short_interest  # noqa: E402
 from src.watchlist import load_tickers, load_watchlist  # noqa: E402
 
 REPORTS_DIR = ROOT / "reports"
@@ -83,6 +84,10 @@ def build(ticker: str, company: str, today: date, state: dict, refresh: bool) ->
     try:
         info = prices.quote_info(ticker, refresh)
         bars, _ = completed_bars(prices.price_history(ticker, refresh), info)
+        finished = last_session(info)
+        if finished and bars and bars[-1].day < finished:  # never pass off an older session as the latest
+            d.missing = finished
+            raise prices.PriceError(f"{ticker}: Yahoo has no complete prices for {finished}")
         d.move = daily.price_move(bars)
         if d.move is None:
             d.price_error = "fewer than two completed sessions"
@@ -90,7 +95,7 @@ def build(ticker: str, company: str, today: date, state: dict, refresh: bool) ->
         d.price_error = str(error)
     if d.move and (bench := benchmark_ticker(ticker)):
         try:
-            bench_bars = prices.price_history(bench, refresh)
+            bench_bars, _ = completed_bars(prices.price_history(bench, refresh), prices.quote_info(bench, refresh))
             change = daily.benchmark_move(bench_bars, d.move.day, d.move.previous_day)
         except prices.PriceError:
             change = None
@@ -155,7 +160,7 @@ def main() -> int:
     notes, posted = daily.notes_from_comments(comments, OWNER), daily.posted_sessions(comments)
     applied = set(state.setdefault("_notes_applied", []))
 
-    blocks, notices, failed, push = [], [], False, False
+    blocks, notices, failed, push, keep_page = [], [], False, False, False
     for ticker in tickers:
         before = copy.deepcopy(state.get(ticker, {}))
         try:
@@ -166,9 +171,12 @@ def main() -> int:
             failed = push = True
             continue
         failed = failed or d.move is None
-        repeat = (ticker, d.session.isoformat()) in posted
+        latest = max((day for t, day in posted if t == ticker), default="")
+        repeat = d.session.isoformat() <= latest
         if repeat:
             state[ticker] = before
+            if d.move is None or d.session.isoformat() < latest:
+                keep_page = True  # it already shows this session, with prices, or a later one
         path = status_path(ticker)
         if path.exists():
             note = (f'From <a href="https://github.com/{REPO}/blob/main/research/{ticker}/{path.name}">{path.name}</a>, '
@@ -204,7 +212,9 @@ def main() -> int:
 
     index = REPORTS_DIR / "index.html"
     index.parent.mkdir(parents=True, exist_ok=True)
-    if blocks:  # with no ticker built, the last good page stays
+    if keep_page:
+        print("Kept the page: it already shows a later session, or this one with prices.")
+    elif blocks:  # with no ticker built, the last good page stays
         index.write_text(render_daily(blocks, now), encoding="utf-8")
         print(f"Wrote {index.relative_to(ROOT)}")
     state["_notes_applied"] = sorted(applied)

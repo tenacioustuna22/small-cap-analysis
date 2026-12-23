@@ -3,7 +3,7 @@ from datetime import date, timedelta
 import pytest
 
 from src.prices import Bar
-from src.technicals import completed_bars, compute_technicals, rolling_sma, rsi, short_interest
+from src.technicals import _bar_from_quote, completed_bars, compute_technicals, rolling_sma, rsi, short_interest
 
 START = date(2025, 1, 1)
 
@@ -86,3 +86,19 @@ def test_short_interest_from_quote_data():
     assert s.as_of == date(2026, 10, 30)
     assert s.change_pct == pytest.approx(8.31, abs=0.01)
     assert short_interest({}) is None
+
+
+def test_a_session_yahoo_blanked_overnight_comes_from_the_quote():
+    """2026-12-23 02:56 UTC: the history had no close for 12-22, so 12-21 passed for the latest."""
+    series = [Bar(date(2026, 12, 18), 6.6, 6.8, 6.5, 6.61, 13602000), Bar(date(2026, 12, 21), 6.5, 6.6, 6.4, 6.43, 3191800)]
+    info = {"marketState": "PREPRE", "regularMarketTime": 1797973202, "gmtOffSetMilliseconds": -18000000,
+            "regularMarketOpen": 6.2, "regularMarketDayHigh": 6.2795, "regularMarketDayLow": 5.66,
+            "regularMarketPrice": 5.73, "regularMarketVolume": 3786745, "regularMarketPreviousClose": 6.43}
+    kept, dropped = completed_bars(series, info)
+    assert not dropped and kept[:2] == series
+    assert kept[2] == Bar(date(2026, 12, 22), 6.2, 6.2795, 5.66, 5.73, 3786745)
+    assert completed_bars(kept, info) == (kept, False)  # nothing to add when the history has it
+    # Not while the market is open, with a value missing, or with a session in between missing too.
+    assert _bar_from_quote(series, {**info, "marketState": "REGULAR"}) is None
+    assert _bar_from_quote(series, {**info, "regularMarketOpen": None}) is None
+    assert _bar_from_quote(series[:1], info) is None

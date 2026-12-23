@@ -331,6 +331,8 @@ def script(tmp_path, monkeypatch):
 
     def run(closes, filings=(), posted=()):
         def build(ticker, company, today, state, refresh):
+            if isinstance(closes, date):
+                return daily.Daily("BFLY", "", closes, price_error="no close", missing=closes)
             if closes is None:
                 raise module.edgar.EdgarError("HTTP 503")
             d = a_day(closes)
@@ -383,3 +385,26 @@ def test_the_flag_log_has_the_same_line_endings_on_every_system(tmp_path):
     path = tmp_path / "BFLY_flags.csv"
     daily.save_flags(path, [{"date": "2026-11-24", "group": "Price", "what": "x"}])
     assert b"\r" not in path.read_bytes()
+
+
+def test_the_page_never_goes_back_to_an_earlier_session_or_loses_its_prices(script):
+    _, notice = script(UP)
+    page = script.root / "reports/index.html"
+    good, state = page.read_text(encoding="utf-8"), (script.root / "reports/daily_state.json").read_text(encoding="utf-8")
+    posted = [comment(1, daily.BOT, notice, "2026-11-24T21:50:00Z")]
+    code, notice = script(UP[:-1], ["8-K a"], posted)  # the late run of 2026-12-22 found only 12-21
+    assert code == 0 and notice is None
+    code, notice = script(a_day(UP).session, [], posted)  # the posted session, now without its close
+    assert code == 1 and notice is None
+    assert page.read_text(encoding="utf-8") == good
+    assert (script.root / "reports/daily_state.json").read_text(encoding="utf-8") == state
+
+
+def test_not_marked_significant_is_not_a_flag():
+    text = ("BFLY: 0 significant, 1 new (W3 minutes), 0 nothing new, 0 skipped\n\nNew findings\n"
+            "- [W3] Minutes of the discovery conference.\n  - Not marked SIGNIFICANT. Not a ruling.\n")
+    report = daily.parse_watch_report("BFLY_2026-12-18_am.md", text)
+    assert not report.significant and not daily.watch_lines([report], str)[0].flagged
+    for mark in ("[W5] SIGNIFICANT: Kaon", '[W7] SIGNIFICANT ("staying high") The', "**SIGNIFICANT** x"):
+        report = daily.parse_watch_report("BFLY_2026-12-18_am.md", f"count line\n\nNew findings\n- {mark}\n")
+        assert report.significant and report.marked == [mark]

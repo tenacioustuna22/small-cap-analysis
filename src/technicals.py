@@ -95,14 +95,39 @@ def _market_date(info: dict) -> date | None:
     return datetime.fromtimestamp(stamp + offset, tz=timezone.utc).date()
 
 
+def last_session(info: dict) -> date | None:
+    """The latest finished session according to the quote, or None while the market is open."""
+    return None if info.get("marketState") in (None, "REGULAR") else _market_date(info)
+
+
+def _bar_from_quote(bars: list[Bar], info: dict) -> Bar | None:
+    """The latest finished session's bar from the quote, when the history lacks it. Overnight Yahoo
+    blanks that day's close in the history (seen 2026-12-23 at 02:56 UTC), but the quote keeps it.
+    Used only if the quote's previous close matches our last bar, so no session is skipped."""
+    day = last_session(info)
+    if day is None or day <= bars[-1].day:
+        return None
+    names = ("Open", "DayHigh", "DayLow", "Price", "Volume", "PreviousClose")
+    values = [info.get(f"regularMarket{n}") for n in names]
+    if not all(isinstance(v, (int, float)) and v > 0 for v in values):
+        return None
+    *bar, previous = values
+    if abs(previous / bars[-1].close - 1) > 0.005:
+        return None
+    return Bar(day, *(float(v) for v in bar))
+
+
 def completed_bars(bars: list[Bar], info: dict) -> tuple[list[Bar], bool]:
-    """Drop today's bar while that session is still trading. Returns (bars, dropped).
+    """Drop today's bar while that session is still trading, and add the last finished session from
+    the quote when the history lacks it. Returns (bars, dropped).
 
     During trading the quote time is today, so a bar on that day is live. Before the open
     (PRE, PREPRE) the quote time is still the previous close: that bar is complete, and only a
     bar dated after it would be a placeholder for today."""
     if not bars:
         return bars, False
+    if added := _bar_from_quote(bars, info):
+        return bars + [added], False
     state, market_day = info.get("marketState"), _market_date(info)
     if market_day is None or state not in LIVE_STATES:
         return bars, False

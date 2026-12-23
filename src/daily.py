@@ -203,6 +203,7 @@ def insider_lines(trades: list[InsiderTrade], unread: list[Filing]) -> list[Line
 # ------------------------------------------------------------------ watch reports
 
 _REPORT_NAME = re.compile(r"^(?P<ticker>[A-Z]+)_(?P<day>\d{4}-\d{2}-\d{2})_(?P<slot>[\w-]+)\.md$")
+_MARKED = re.compile(r"(\[[^\]]*\]\s*)?\W*SIGNIFICANT\b")
 _SECTIONS = ("New findings", "Nothing new", "Skipped", "Not read", "Could not check", "Coming up")
 
 
@@ -215,8 +216,13 @@ class WatchReport:
     findings: list[str] = field(default_factory=list)  # entries under "New findings"
 
     @property
+    def marked(self) -> list[str]:
+        """Findings marked significant: "[W1] SIGNIFICANT ...", not "Not marked SIGNIFICANT"."""
+        return [f for f in self.findings if _MARKED.match(f)]
+
+    @property
     def significant(self) -> bool:
-        return "SIGNIFICANT" in " ".join(self.findings) or bool(re.search(r"\b[1-9]\d* significant", self.summary))
+        return bool(self.marked) or bool(re.search(r"\b[1-9]\d* significant", self.summary))
 
 
 def parse_watch_report(name: str, text: str) -> WatchReport | None:
@@ -262,9 +268,8 @@ def watch_lines(reports: list[WatchReport], url_for, folder_url: str = "") -> li
             quiet.append(r)
             continue
         text = r.summary
-        significant = [f for f in r.findings if "SIGNIFICANT" in f]
-        if significant:
-            text += ". " + " | ".join(_clip(f, 240) for f in significant)
+        if r.marked:
+            text += ". " + " | ".join(_clip(f, 240) for f in r.marked)
         lines.append(Line("Watch report", text, f"watch report {r.day} {r.slot}", url_for(r.name),
                           flagged=r.significant))
     if quiet:
@@ -322,14 +327,16 @@ class Daily:
     move: PriceMove | None = None
     benchmark: Benchmark | None = None
     price_error: str = ""
+    missing: date | None = None  # a finished session whose close Yahoo does not give
     routine: list[Line] = field(default_factory=list)  # price and short interest, every day
     changes: list[Line] = field(default_factory=list)  # filings, trades, watch reports new today
     coming: list[Line] = field(default_factory=list)
 
     @property
     def session(self) -> date:
-        """The session the page is about: the last completed one, or today without prices."""
-        return self.move.day if self.move else self.today
+        """The session the page is about: the last completed one, or without prices the one that
+        is missing, or today."""
+        return self.move.day if self.move else self.missing or self.today
 
     @property
     def flagged(self) -> list[Line]:

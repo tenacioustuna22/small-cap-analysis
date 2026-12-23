@@ -342,7 +342,8 @@ Copy-Item .env.example .env   # then set SEC_USER_AGENT in .env
     `kind=weekly` (adds `scripts/report.py`) at 8:00 am Saturday. GitHub's own schedule is the backup.
   - **Each session is posted once.** If the issue already has its notice (a late backup, a market
     holiday, a Saturday), the page is rebuilt and new replies become notes, but nothing is posted or
-    flagged, and the state is left alone, so later filings are new in the next notice.
+    flagged, and the state is left alone, so later filings are new in the next notice. The page
+    never goes back to an earlier session.
   - **Only a flag or a failed run mentions the owner** (owner, 2026-12-22; `daily.needs_push`), which is
     the push. A significant watch report alone doesn't, because its own issue already did.
   - The workflow commits `reports/` and the flag logs, so after a local run discard those files
@@ -389,6 +390,9 @@ Q3 2025 gross margin (inventory write-down).
 
 ## Known data limits
 
+- Overnight, Yahoo's price history blanks the latest close (seen 2026-12-23, 02:56 and 05:12 UTC), while
+  its quote keeps it. `technicals.completed_bars` fills that session from the quote when the quote's
+  previous close matches the last bar; otherwise the daily page reports the prices as missing.
 - BFLY first split revenue into Core and Embedded in its Q1 2026 10-Q, with 2025 quarters
   as comparatives. No filing gives Q4 2025 or anything earlier by business line, so its
   four-quarter figures stay n/a until the 2026 10-K; the page uses nine-month growth
