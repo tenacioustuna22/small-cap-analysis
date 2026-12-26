@@ -1,17 +1,22 @@
 {
   "correlation": {
     "BFLY vs ARKK correlation": {
-      "from": "2026-09-25",
-      "to": "2026-12-18",
-      "value": 0.779,
+      "from": "2026-10-01",
+      "to": "2026-12-24",
+      "value": 0.761,
       "window": 60
     }
   },
   "failures": {
     "EDGAR: Form D naming a partner": {
-      "count": 3,
-      "last_error": "Mendaera: SEC returned HTTP 500 for https://efts.sec.gov/LATEST/search-index?q=%22Mendaera%22&forms=D&dateRange=custom&startdt=2026-11-18&enddt=2026-12-26",
+      "count": 4,
+      "last_error": "Aleph Neuro: SEC returned HTTP 500 for https://efts.sec.gov/LATEST/search-index?q=%22Aleph+Neuro%22&forms=D&dateRange=custom&startdt=2026-11-18&enddt=2026-12-26",
       "since": "2026-12-25"
+    },
+    "News: Mendaera": {
+      "count": 1,
+      "last_error": "HTTP 429",
+      "since": "2026-12-26"
     }
   }
 }
