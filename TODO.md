@@ -46,14 +46,10 @@ a notice as a comment on one pinned issue. BFLY only for now; HYPR joins when it
 - **Done 2026-12-22, step 4:** `.github/workflows/daily-report.yml` builds the page, publishes it at
   https://tenacioustuna22.github.io/small-cap-analysis/ and posts the notice on issue #80, "BFLY
   daily". How it works is in CLAUDE.md, "What exists so far". Yahoo answers GitHub's machines.
-- **Next, step 5 (owner): two more cron-job.org jobs.**
-  - They use the same token and headers as the watch jobs.
-  - The URL ends `.../actions/workflows/daily-report.yml/dispatches`.
-  - Times are Pacific:
-    - **daily:** `45 13 * * 1-5`, body `{"ref":"main","inputs":{"kind":"daily"}}`
-    - **weekly:** `0 8 * * 6`, body `{"ref":"main","inputs":{"kind":"weekly"}}`.
-  - Then check the first scheduled day (`gh run list --workflow daily-report.yml`). Until the jobs
-    exist, only GitHub's late backup runs.
+- **Done 2026-12-28, step 5:** the owner added the two cron-job.org jobs (daily 1:45 pm Pacific on
+  weekdays, weekly 8:00 am Saturday). Both test runs passed.
+  - **Still to check:** the first scheduled runs, 2026-12-28 and Saturday 2027-01-02
+    (`gh run list --workflow daily-report.yml`, event `workflow_dispatch`, on time).
 - **Pin issue #80.** GitHub allows three pins, and closed issues #29, #31 and #34 hold them.
 - **Still to see live:** a reply on #80 becoming a note (tested in code only), and a session with no
   flag posting without a push.
@@ -281,5 +277,9 @@ Started 2026-11-15. Prices as of 2026-11-13 ($6.08). The research behind these d
     stream.
 - Possibly later: share of recurring revenue, and balance sheet strength (net cash and runway),
   in the comparison table.
-- HYPR: its scenarios, its comparison companies (STXS, ARAY, possibly NNOX), and its September
-  2026 item 3.01 notice and ATM use.
+- HYPR (next company, owner 2026-12-28): its scenarios, its comparison companies (STXS, ARAY, possibly
+  NNOX) and its ATM use. Then its watch files and status page, which put it on the daily page.
+  - Item 3.01 notice read 2026-12-28 ([8-K filed 2026-09-18](https://www.sec.gov/Archives/edgar/data/1833769/000119312526395525/hypr-20260917.htm)):
+    Nasdaq's $1 minimum bid. HYPR has until 2027-03-16 to close at $1.00 or more for 10 business days in a
+    row. It may get 180 more days by moving to the Nasdaq Capital Market, and the filing names a reverse
+    split as a possible cure. It closed at $0.54 on 2026-12-24 (yfinance).
