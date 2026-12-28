@@ -49,7 +49,7 @@ figures. What it changes (working in [BFLY_detail.md](BFLY_detail.md)):
 |---|---|
 | A second Midjourney-sized deal | No new deal of size for several quarters |
 | BCI and AI-application funding rounds continue | A partner's funding fails |
-| A disclosed revenue-share rate, or a scanner count from Midjourney | A rival chip (such as Exo Imaging's) wins a brain-interface deal |
+| A disclosed revenue-share rate, or a scanner count from Midjourney | A rival chip (such as SonoSilicon's or Exo Imaging's) wins a brain-interface deal or a Western customer |
 | 2027 guidance at or above the $150M consensus | 2027 guidance near our $132M base |
 | The spa opens, and roughly on schedule | The correlation with ARKK falls while the price keeps falling (a BFLY-specific problem) |
 

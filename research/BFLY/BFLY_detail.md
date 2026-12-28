@@ -596,6 +596,30 @@ brain interfaces and for Midjourney's scanner. Piezoelectric transducers can't f
       [grant record 2025](https://www.gatesfoundation.org/about/committed-grants/2025/04/inv-084044).
   - Chinese ultrasound BCI companies (Gestala, Sisun) are unlikely to buy from a US supplier
     (InsideBCI).
+  - **SonoSilicon (荷声科技), the closest rival to Embedded so far** (issue #81, checked 2026-12-28; press
+    coverage, unverified). The watch report of 2026-12-23 had only headlines and rated it "not
+    significant"; the full articles say more.
+    - **Why it is the closest:** it sells standard chip modules to other device makers, which is
+      Embedded's business. Exo is better known and has raised more ($300M+), but sells its own handheld,
+      and its chip sales to others are only a hint so far.
+    - **Money:** Series A1 and A2 announced together 2026-12-23, "several hundred million yuan" in total. At
+      least about $28M (RMB 200M at about 7 yuan per dollar, our conversion); no source gives the figure.
+      Investors: Qiming, Geely Capital, a SMIC-linked fund, Delian, and an unnamed "global consumer
+      electronics and semiconductor" giant.
+    - **Technology:** eMUTrix, PMUT-on-CMOS: piezoelectric transducers and circuits made on one wafer.
+      Butterfly's are capacitive (CMUT). "Thousands" of elements is a capability claim for its next
+      platform; no performance figures are given.
+    - **Customers (its own claims):** several leading medical device makers in China and abroad, over 50% of
+      revenue from overseas, revenue at least doubling each year since 2023. No revenue figure and no
+      chip customer named. Maipu Medical (301033.SZ) is a brain-interface partner, with work still planned.
+    - **The Butterfly link:** 36Kr calls CEO Chao Chen a member of Butterfly's "founding team". His TU Delft
+      profile doesn't support that: he was a senior analog chip designer there from 2017, then a consultant
+      from 2021. Co-founder Michiel Pertijs is a TU Delft professor and was his PhD supervisor.
+    - **What it means:** slightly weaker for the thesis. The edge described above ("cost, scale and a ready
+      platform to license") now has a funded competitor making the same pitch. Our reading is that the
+      threat is mainly outside the US: Butterfly's named partners are mostly US companies, and Merge uses
+      only Butterfly for chip ultrasound. It would change if a Western company chose SonoSilicon.
+    - Sources: [36Kr, German edition](https://eu.36kr.com/de/p/4124211596333057), [PEdaily](https://news.pedaily.cn/202612/573566.shtml), [Dealroom](https://dealroom.co/news/184295-sonosilicon-raises-hundreds-of-millions-of-yuan-in-back-to-back-series-a/), [TU Delft profile](https://ei.tudelft.nl/People/bio.php?id=455).
 - **Merge's exclusivity runs one way.** Merge uses only Butterfly for chip ultrasound, and Butterfly
   can license others. No dollar terms were disclosed, and there is no 8-K, so Butterfly does not
   treat the deal as material yet.
@@ -836,6 +860,12 @@ Transcript quotes went through a fetch tool. Check them against the replays befo
 - "the Apollo chip will be a major catalyst of revenue growth for Butterfly" (CEO, Q1 2026).
 - Apollo chips go to Midjourney "by the end of 2027" (Q2 2026 call; the transcript also says
   "beginning of 2028").
+- Q3 2026 release (2026-10-29): "Advanced development of the Apollo chip on schedule"
+  ([Business Wire copy on Finviz](https://finviz.com/news/411190/butterfly-network-reports-third-quarter-2026-financial-results)).
+  No date. It predates the 2026-12-01 write-up saying Apollo's engineers were moved to customer work.
+- Same release: preparing "to launch a next-generation product powered by the P5.1 chip in early 2027".
+  No product name, exact date or FDA status given. Our reading is that this is the fourth-generation Core
+  product due about Q1 2027 (2026-12-01 write-up): the timing matches, but neither source links the two.
 - JPM summary: Poseidon 5.1 in devices by 2027, and Apollo launches through 2031.
 - Apollo combines imaging and stimulation.
 
@@ -1481,6 +1511,8 @@ How the model works (`src/scenarios.py`):
 
 Moved from `BFLY_status.md` as newer changes came in (newest first).
 
+- **2026-12-02, W5:** BCI SONICS, a Chinese ultrasound-stimulation company, about US$42M raised in
+  total. Neutral: a stimulation company, not an imaging buyer, and unlikely to buy from a US supplier.
 - **2026-12-05, W7:** correlation with ARKK +0.71, up from +0.62. Unchanged in meaning: BFLY still
   trades on AI sentiment, so W4 and W6 carry more weight.
 - **2026-11-25, W5:** Neuralink cleared for the first US pivotal trial of a brain implant\*.

@@ -269,6 +269,14 @@ kind = "google_news"
 query = '"Exo Imaging" OR "Exo Iris"'
 title_must = '\bExo\b'
 
+# The closest rival to Embedded: sells ultrasound-on-chip modules to device makers (2026-12-28).
+[[source]]
+name = "News: SonoSilicon"
+item = "W5"
+kind = "google_news"
+query = '"SonoSilicon" OR "Hesheng Technology" OR "荷声科技"'
+title_must = 'SonoSilicon|Hesheng|荷声'
+
 [[source]]
 name = "News: Neuralink funding"
 item = "W5"

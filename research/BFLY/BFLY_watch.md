@@ -348,13 +348,31 @@ in the format at the bottom. Baselines are as of **2026-11-18** unless the item 
     - CoreVision (Beijing; visual-cortex electrodes driven by its own 28nm chip): an angel round of
       "several hundred million yuan", 2026-12-10, led by China Life Capital
       ([Dealroom](https://dealroom.co/news/180771-corevision-raises-hundreds-of-millions-of-yuan-for-visual-brain-implant/)).
-    - RunYoung Tech: "over RMB 300 million" early-stage round led by Ant Group, 2026-12-22. Headline
-      only (manilatimes.net), unconfirmed, technology unknown. It matters only if it turns out to be
+    - RunYoung Tech: "over RMB 300 million" early-stage round led by Ant Group, 2026-12-22 (about
+      $42-44M in later headlines: Crowdfund Insider, 2026-12-27; Citeline, 2026-12-23). Headlines
+      only, technology unknown. It matters only if it turns out to be
       an ultrasound company.
     - None of these is known to use ultrasound.
   - **Korea:** the 2027 economic policy plan reportedly puts 405.6 billion won into a "Korean
     Neuralink" brain-interface program (Maeil Business headline, 2026-12-22, unconfirmed). A
     national BCI R&D strategy was announced 2026-03-18, implant-based.
+  - **SonoSilicon** (荷声科技, Hangzhou, with a Delft subsidiary; recorded 2026-12-28, all unverified).
+    The closest rival to Embedded found so far, because it sells ultrasound-on-chip modules to other
+    device makers.
+    - **Funding:** Series A1 (led by Qiming) and A2 (led by Geely Capital), announced 2026-12-23,
+      "several hundred million yuan" in total; no exact figure. Also a SMIC-linked fund and an unnamed
+      "global consumer electronics and semiconductor" giant ([PEdaily](https://news.pedaily.cn/202612/573566.shtml)). Earlier: a Pre-A led by the
+      AstraZeneca-CICC fund ([g-medtech, 2025-12-19](https://g-medtech.com/news/nl/sonosilicon-secures-pre-a-funding-to-advance-high-end-ultrasound-chip-and-system-development/)).
+    - **Product:** eMUTrix, piezoelectric transducers built with the electronics on one wafer
+      (PMUT-on-CMOS), sold as standard "shelf-type" modules. Targets: medical devices, wearables, brain
+      interfaces.
+    - **The company's own claims** ([36Kr](https://eu.36kr.com/de/p/4124211596333057)): it serves several leading medical device makers in China and
+      abroad, over 50% of revenue is from overseas, and revenue has at least doubled each year. No
+      revenue figure and no chip customer named. One named brain-interface partner: Maipu Medical (China).
+    - **Butterfly link:** founder and CEO Chao Chen was a senior chip designer at Butterfly from 2017, and
+      a consultant from 2021 ([TU Delft profile](https://ei.tudelft.nl/People/bio.php?id=455); its end date is not known).
+    - **Not mentioned in the coverage read:** any regulatory clearance, performance figures, or a
+      Butterfly partner using it.
   - **Exo Imaging:** a piezoelectric ultrasound chip with 4,096 elements, over $300M raised, and a
     Samsung Medison investment in May 2025 ([Pulse 2.0](https://pulse2.com/exo-imaging-35-million/);
     unverified).
@@ -368,7 +386,9 @@ in the format at the bottom. Baselines are as of **2026-11-18** unless the item 
       Its earlier Gates grant was $1,000,000 in April 2025, over 12 months
       ([grant record](https://www.gatesfoundation.org/about/committed-grants/2025/04/inv-084044)).
 - **Significant:**
-  - a brain-interface or imaging company choosing Exo or another chip over Butterfly's
+  - a brain-interface or imaging company choosing SonoSilicon, Exo or another chip over Butterfly's
+  - SonoSilicon naming a chip customer or partner outside China, or getting FDA or CE clearance (more
+    unnamed customers, or another round of similar size, are not significant)
   - Exo licensing its chip to third parties
   - a large round or shutdown at a peer
   - results showing ultrasound brain interfaces working through an intact skull, which would be

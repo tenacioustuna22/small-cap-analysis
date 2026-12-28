@@ -1,6 +1,6 @@
 # BFLY: where things stand
 
-Updated **2026-12-22**, after the watch reports to 2026-12-22 (am-2).
+Updated **2026-12-28**, after the watch reports to 2026-12-27 (am).
 
 - **Not yet reviewed:** any [open `watch` issue](https://github.com/tenacioustuna22/small-cap-analysis/issues?q=is%3Aissue+is%3Aopen+label%3Awatch).
 - **Sources** for every figure: [BFLY_watch.md](BFLY_watch.md), under the same W item. A **\***
@@ -19,9 +19,13 @@ kind of buyer: brain-interface rounds (Kaon's $265M on 2026-12-09\*) and AI spen
 The stock still moves with ARKK (+0.78), so that money and sentiment drive the price more than
 BFLY's own news.
 
-**Worth watching:** Exo Imaging, the main rival chip maker, said in a 2026-11-19 release that it
-is building for "OEM-integrated systems". That is a first hint that it may sell its chip to other
-device makers. No customer has been named.
+**Worth watching: two rival chips.**
+- **SonoSilicon** (Hangzhou) is the closest rival to Embedded so far. It already sells ultrasound-on-chip
+  modules to other device makers, its CEO designed chips at Butterfly from 2017, and it raised several
+  hundred million yuan in December\*. It has named no chip customer, and no Butterfly partner is known
+  to use it.
+- **Exo Imaging** said in a 2026-11-19 release that it is building for "OEM-integrated systems", a first
+  hint that it may sell its chip to other device makers. No customer has been named.
 
 **Waiting on:**
 - **Rulings in the studios' lawsuit against Midjourney.** The judge heard Midjourney's motion for
@@ -41,12 +45,17 @@ device makers. No customer has been named.
 | **W2 Partner funding** (can they pay?) | Merge Labs $252M seed (2026-01-15)\*; Bridge $13.5M\*; Mendaera $73M Series B (2024-09-26). Sonic Incytes signed a multi-year deal with Madrigal Pharmaceuticals (2026-11-19, no terms). **Open:** whether its Velacur ONE device uses Butterfly's chip | Slightly better | 2026-11-19 |
 | **W3 Midjourney** (the biggest partner, about $10M a year in fixed fees to 2030) | Scanner: a 40-chip prototype; first spa in San Francisco planned for end-2027 (you expect nearer 2029). Self-funded\*. Studio copyright lawsuit: Midjourney's motion for judgment on the pleadings was heard 2026-11-23 and **taken under submission, no ruling yet**. Both sides asked (2026-12-15) to push all pretrial deadlines about 2.5 months: fact discovery to 2027-04-12, last motions 2027-07-12; no trial date. The discovery fight over training data and source code goes on; a hearing on Midjourney's second request to review a discovery order is set for 2027-01-25. EVOX suit: a motion-to-dismiss hearing was held 2026-12-10, outcome not public. Medical blog unchanged since the June launch post (your check, 2026-11-21) | Unchanged, slightly weaker: the lawsuit now runs to at least mid-2027 | 2026-12-17, docket |
 | **W4 Sector venture money** (the pool future partners draw from) | US venture, 2026 to date: $515.8B, of which AI is 82.7%\*. Q3 alone: $98.4B\*. Brain-interface funding passed $1B in 2026\* | Unchanged, strong | Oct 2026, Q3 report |
-| **W5 Brain-interface peers, rival chips** | Science Corp raised $400M (2026-11-17/18)\*; Precision $250M (2026-09-25)\*; **Kaon** $265M (2026-12-09)\*, most likely an electrode implant (not confirmed). Neuralink cleared for the first US pivotal brain-implant trial (2026-11-25)\*. Synchron paused trial enrollment over a device-lead problem (2026-11-12)\*. Chinese brain-interface rounds keep coming (BCI SONICS about US$42M in total; CoreVision; RunYoung unconfirmed)\*, but none is a likely buyer of a US chip. Exo got an $11.6M Gates grant (2026-11-19), with the "OEM" wording above. Gestala's $45M headline is unconfirmed | Mixed: money flowing, Exo to watch | 2026-12-22 |
+| **W5 Brain-interface peers, rival chips** | Science Corp raised $400M (2026-11-17/18)\*; Precision $250M (2026-09-25)\*; **Kaon** $265M (2026-12-09)\*, most likely an electrode implant (not confirmed). Neuralink cleared for the first US pivotal brain-implant trial (2026-11-25)\*. Synchron paused trial enrollment over a device-lead problem (2026-11-12)\*. Chinese brain-interface rounds keep coming (BCI SONICS about US$42M in total; CoreVision; RunYoung unconfirmed)\*, but none is a likely buyer of a US chip. **Rival chips:** SonoSilicon raised several hundred million yuan (2026-12-23)\* and sells modules to device makers; Exo got an $11.6M Gates grant (2026-11-19), with the "OEM" wording above. Gestala's $45M headline is unconfirmed | Slightly weaker: money still flowing, but now two rival chips to watch | 2026-12-23 |
 | **W6 AI spending cycle** (the early warning) | Q3 2026 capex roughly doubled on a year earlier: Alphabet $51.4B, Microsoft $39.4B, Amazon $77.3B. Meta's 2026 guide narrowed to $135-145B. Nvidia data-center revenue $107.6B, up 110% (quarter ended 2026-10-25). Oracle reaffirmed FY2027 capex of $90-95B, with cloud revenue up 80% (quarter ended 2026-11-30). No 2027 guidance yet from the others | Unchanged, strong | 2026-12-14, Oracle |
 | **W7 AI sentiment or own news?** | 60-day correlation with ARKK: +0.78 (2026-09-25 to 2026-12-18), up from +0.71. BFLY trades even more as an AI stock | Unchanged, higher | 2026-12-19 |
 
 ## Recent changes, newest first
 
+- **2026-12-23, W5:** SonoSilicon, a Chinese maker of ultrasound-on-chip modules, raised several hundred
+  million yuan\* (Qiming, Geely Capital). It sells to other device makers, as Embedded does, and targets
+  wearables and brain interfaces too. It claims leading device makers as customers and over half its
+  revenue from overseas, but names none. Slightly weaker: Butterfly's chip looks less unique, mainly
+  outside the US. A named Western customer would be the real warning.
 - **2026-12-18, W7:** correlation with ARKK +0.78, up from +0.71. BFLY still trades on AI sentiment,
   so W4 and W6 carry more weight.
 - **2026-12-16, W1:** BFLY will present at the J.P. Morgan Healthcare Conference on 2027-01-13.
@@ -77,8 +86,6 @@ device makers. No customer has been named.
 - **2026-11-25 to 12-04, W3:** in the studios' lawsuit, the hearing on Midjourney's request to
   review a magistrate's discovery order moved to January 2027, and sealed motions and oppositions
   were filed. Neutral: scheduling and discovery only; nothing affects Midjourney's fees.
-- **2026-12-02, W5:** BCI SONICS, a Chinese ultrasound-stimulation company, about US$42M raised in
-  total. Neutral: a stimulation company, not an imaging buyer, and unlikely to buy from a US supplier.
 - **2026-12-01, W1:** Evercore fireside chat (Investing.com's write-up\*; it replaced the owner's
   notes on 2026-12-10):
   - **Partners:** 12, 6 public and 6 in stealth, against 11 in July. Seven are named publicly, and
@@ -113,6 +120,7 @@ Older changes: [BFLY_detail.md](BFLY_detail.md), "Status page: older changes".
 
 ## Open questions
 
+- Who are SonoSilicon's chip customers, and are any outside China (W5)?
 - Does Sonic Incytes' Velacur ONE use Butterfly's chip? If so, it's a second partner product on
   sale (W1).
 - Who is the unnamed brain-interface partner (W1)?
