@@ -277,8 +277,24 @@ Started 2026-11-15. Prices as of 2026-11-13 ($6.08). The research behind these d
     stream.
 - Possibly later: share of recurring revenue, and balance sheet strength (net cash and runway),
   in the comparison table.
-- HYPR (next company, owner 2026-12-28): its scenarios, its comparison companies (STXS, ARAY, possibly
-  NNOX) and its ATM use. Then its watch files and status page, which put it on the daily page.
+- HYPR (in progress, owner 2026-12-28): SEC filings first, then calls, news and competitors.
+  - Done 2026-12-28: filings research in `research/HYPR/HYPR.md` and `research/HYPR/HYPR_detail.md` (units and
+    price, guidance record, burn, loan terms, share sales, Nasdaq, comparison companies). NNOX is left out: it
+    files 20-Fs, which our code doesn't read.
+  - The owner's first review, 2026-12-28: agrees HYPR will need to raise money. Corrected in the notes: what the
+    low multiple means, delisting (a reverse split makes it unlikely) and why the price per scanner rose. Watch
+    revenue per scanner in Q4 2026.
+  - Hypothesis agreed 2026-12-28. Scenarios, one decision at a time (`HYPR_detail.md`, "Scenario decisions"):
+    - Done 2026-12-28 (bear, base, bull): EV/sales of 1.7x, 2.6x and 4.2x; discount on new shares of 75%, 30% and 10%;
+      starting burn of $28M, $27M and $25M a year.
+    - **Next: growth and the break-even year, once Q4 results are out** (possibly early January 2027; nothing watches
+      HYPR's filings automatically yet). Steps are in `HYPR_detail.md`, "After the Q4 results". The owner sees the proposed
+      revenue paths as speculation; the notes work out what today's price requires instead.
+  - Later: calls and news (questions are listed at the end of `HYPR_detail.md`), then the watch files. Create
+    `HYPR_status.md` last, because it puts HYPR on the daily page.
+  - **Fix before 2027-03-16: market value after a reverse split.** Yahoo's price adjusts at once, but our share
+    count comes from the last filing's cover, so market value and EV would be too high by the split ratio until
+    the next 10-Q or 10-K. `src/valuation.py` has no guard for a split after the share count's date.
   - Item 3.01 notice read 2026-12-28 ([8-K filed 2026-09-18](https://www.sec.gov/Archives/edgar/data/1833769/000119312526395525/hypr-20260917.htm)):
     Nasdaq's $1 minimum bid. HYPR has until 2027-03-16 to close at $1.00 or more for 10 business days in a
     row. It may get 180 more days by moving to the Nasdaq Capital Market, and the filing names a reverse

@@ -372,14 +372,15 @@ The general calculations are done. Still open, per company, with the owner:
     - Core's four-quarter start (the `ttm` start takes over automatically)
     - Midjourney's remaining contracted revenue
     - Q4 2026 burn and receivables.
-- HYPR's scenario assumptions are still to write, as one business, starting from
-  `scripts\evidence.py`.
+- HYPR's filings research is in `research/HYPR/`. Its scenarios are part decided (2026-12-28), as one
+  business. Growth and the break-even year wait for Q4 results; steps are in `HYPR_detail.md`,
+  "After the Q4 results". Leave `[HYPR]` out of `assumptions.toml` until every setting is decided.
 - Comparison tickers (chosen 2026-11-15, `peer` in watchlist.csv): LUNG, SGHT, ARAY, PRCT,
   IRTC and STXS for device multiples (read against growth, not averaged), and CEVA alone for
   Embedded's bull case (chip design licensing; IDCC and RMBS were rejected as poor fits).
-  HYPR's own peers wait until BFLY's scenarios are done; NNOX (20-F filer) is untested.
-- Read the filings behind flagged items, for example HYPR's September 2026 item 3.01 notice
-  and ATM use. Done: BFLY's Q4 2025 operating cash flow (+$9.0M) includes the one-time $15M
+  For HYPR, read STXS and ARAY most closely. NNOX is left out: it files 20-Fs, which the code doesn't read.
+- Read the filings behind flagged items. Done: HYPR's September 2026 item 3.01 notice and ATM use
+  (`HYPR_detail.md`). BFLY's Q4 2025 operating cash flow (+$9.0M) includes the one-time $15M
   Midjourney fee, "paid upon entering into" the agreement in November 2025 (2025 10-K,
   filed 2026-02-27). The same 10-K says $63.2M of the $99.6M remaining performance
   obligations was Midjourney's, about 56% to be recognized in 2026; later 10-Qs do not
