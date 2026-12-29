@@ -369,6 +369,10 @@ in the format at the bottom. Baselines are as of **2026-11-18** unless the item 
     - **The company's own claims** ([36Kr](https://eu.36kr.com/de/p/4124211596333057)): it serves several leading medical device makers in China and
       abroad, over 50% of revenue is from overseas, and revenue has at least doubled each year. No
       revenue figure and no chip customer named. One named brain-interface partner: Maipu Medical (China).
+    - **Brain-interface chip:** its first was released in 2026 (month not given) and shipped to
+      universities and institutes in China and abroad. Named research partners outside China: Erasmus MC
+      and ETH Zurich ([VBData, 2026-12-23](https://www.vbdata.cn/1519110647)). These two are already
+      known, so they are not new findings.
     - **Butterfly link:** founder and CEO Chao Chen was a senior chip designer at Butterfly from 2017, and
       a consultant from 2021 ([TU Delft profile](https://ei.tudelft.nl/People/bio.php?id=455); its end date is not known).
     - **Not mentioned in the coverage read:** any regulatory clearance, performance figures, or a

@@ -22,8 +22,9 @@ BFLY's own news.
 **Worth watching: two rival chips.**
 - **SonoSilicon** (Hangzhou) is the closest rival to Embedded so far. It already sells ultrasound-on-chip
   modules to other device makers, its CEO designed chips at Butterfly from 2017, and it raised several
-  hundred million yuan in December\*. It has named no chip customer, and no Butterfly partner is known
-  to use it.
+  hundred million yuan in December\*. Its first brain-interface chip came out in 2026 and has shipped to
+  universities, with Erasmus MC and ETH Zurich as research partners\*. It has named no commercial chip
+  customer, and no Butterfly partner is known to use it.
 - **Exo Imaging** said in a 2026-11-19 release that it is building for "OEM-integrated systems", a first
   hint that it may sell its chip to other device makers. No customer has been named.
 

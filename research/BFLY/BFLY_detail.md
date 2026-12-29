@@ -615,6 +615,10 @@ brain interfaces and for Midjourney's scanner. Piezoelectric transducers can't f
     - **The Butterfly link:** 36Kr calls CEO Chao Chen a member of Butterfly's "founding team". His TU Delft
       profile doesn't support that: he was a senior analog chip designer there from 2017, then a consultant
       from 2021. Co-founder Michiel Pertijs is a TU Delft professor and was his PhD supervisor.
+    - **Dates** (added 2026-12-28): founded in 2023 (Dealroom). It released its first ultrasound
+      brain-interface chip in 2026, month not given, and has shipped it to universities and institutes in
+      China and abroad. It names Erasmus MC and ETH Zurich as brain-interface partners. A wearable
+      patch is planned to enter clinical work in 2027 ([VBData, 2026-12-23](https://www.vbdata.cn/1519110647)).
     - **What it means:** slightly weaker for the thesis. The edge described above ("cost, scale and a ready
       platform to license") now has a funded competitor making the same pitch. Our reading is that the
       threat is mainly outside the US: Butterfly's named partners are mostly US companies, and Merge uses
@@ -1247,6 +1251,36 @@ was given back.
   report will show whether shorts added in December.
 
 Prices and short interest: yfinance, unadjusted closes to 2026-12-22.
+
+## The drop on 2026-12-28 (checked during the session, about 1:40 pm Eastern)
+
+**No company-specific cause found, and SonoSilicon is an unlikely one.** Prices are intraday, not the close.
+
+- **The move:** $5.68 to about $5.00, -12%, against ARKK's -2.0% and IWM's -0.4%. From $6.61 on 12-18 it is
+  about -24%, against ARKK's -1.3%. It opened at $5.52 and slid in steps through the session, with no
+  single gap that would point to a headline.
+- **Other speculative tech fell too, by less:** RGTI -6.2%, QBTS -5.8%, SOUN -5.7%, IONQ -5.6%, ABSI -5.5%
+  (names we picked, not an index). Part of the drop looks like that group; the rest is unexplained.
+- **SonoSilicon's timing doesn't fit.** Its funding news is stamped 2026-12-23 04:24 UTC (Dealroom), which is
+  11:24 pm Eastern on 12-22, after that day's -10.9%. BFLY then closed -3.3% on 12-23 and +2.5% on 12-24,
+  so -0.9% over the two sessions after the news. The only newer item found is a 36Kr weekly roundup
+  (2026-12-27) of the same round. No December product launch was found.
+- **Rothberg is probably not the seller at these prices (our inference).** His last reported sales were
+  12-21 (215,587 at $6.50) and 12-22 (99,118 at $6.09), under the 10b5-1 plan of 2026-08-14
+  ([Form 4, filed 2026-12-23](https://www.sec.gov/Archives/edgar/data/1804176/000110465926140705/xslF345X06/tm2632563-1_4seq1.xml)).
+  The [Form 144 of 12-22](https://www.sec.gov/Archives/edgar/data/1804176/000197415826000127/xsl144X01/primary_doc.xml) lists every sale since 11-13: about 4.07M shares (its 15 lines plus the 99,118).
+  All average about $6.00 or more, with none from 12-10 to 12-15, when BFLY closed at $5.56 to $5.73.
+  That pattern suggests a $6.00 floor in the plan; no filing we read states one. A new Form 144 would
+  disprove it.
+- **Two large prints:** 710,542 shares in the 10:14 am minute (about $5.45) and 1,527,974 in the 11:18 am minute
+  ($5.22), in Yahoo's one-minute data. Yahoo's daily volume (3.4M) appears to leave them out: its
+  five-minute bars summed to 5.37M when the daily figure was 3.27M. They could be negotiated blocks or bad
+  data. The price barely moved in either minute, and they don't show who sold.
+- **What was checked:** no filing since the Form 4 of 12-23, no 8-K since 12-03, no offering document. The
+  news check found only stock-commentary pages. No report of a Midjourney ruling was found by web search
+  (the docket itself was not checked).
+
+Prices: yfinance (unofficial).
 
 ## Path to profitability against the comparison companies (2026-11-16)
 
