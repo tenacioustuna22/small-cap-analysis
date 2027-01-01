@@ -8,10 +8,10 @@
     }
   },
   "failures": {
-    "News: PitchBook-NVCA Venture Monitor": {
+    "EDGAR: Form D naming a partner": {
       "count": 1,
-      "last_error": "HTTP 429",
-      "since": "2026-12-31"
+      "last_error": "Sonic Incytes: SEC returned HTTP 500 for https://efts.sec.gov/LATEST/search-index?q=%22Sonic+Incytes%22&forms=D&dateRange=custom&startdt=2026-11-18&enddt=2027-01-01",
+      "since": "2027-01-01"
     }
   }
 }
