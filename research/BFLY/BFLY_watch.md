@@ -361,7 +361,9 @@ in the format at the bottom. Baselines are as of **2026-11-18** unless the item 
     device makers.
     - **Funding:** Series A1 (led by Qiming) and A2 (led by Geely Capital), announced 2026-12-23,
       "several hundred million yuan" in total; no exact figure. Also a SMIC-linked fund and an unnamed
-      "global consumer electronics and semiconductor" giant ([PEdaily](https://news.pedaily.cn/202612/573566.shtml)). Earlier: a Pre-A led by the
+      "global consumer electronics and semiconductor" giant ([PEdaily](https://news.pedaily.cn/202612/573566.shtml)).
+      Other investors named: SMIC Puyuan, Danlu, Shuimu, Jiacheng and Zhuopu (A1); Delian and Aix Guanggu
+      (A2) ([36Kr, 2026-12-23](https://eu.36kr.com/de/newsflashes/4124172258021376)). Roundups of this round are not new. Earlier: a Pre-A led by the
       AstraZeneca-CICC fund ([g-medtech, 2025-12-19](https://g-medtech.com/news/nl/sonosilicon-secures-pre-a-funding-to-advance-high-end-ultrasound-chip-and-system-development/)).
     - **Product:** eMUTrix, piezoelectric transducers built with the electronics on one wafer
       (PMUT-on-CMOS), sold as standard "shelf-type" modules. Targets: medical devices, wearables, brain

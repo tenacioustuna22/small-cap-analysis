@@ -1,6 +1,7 @@
 # BFLY: where things stand
 
-Updated **2026-12-28**, after the watch reports to 2026-12-27 (am).
+Updated **2026-12-31**, after the watch reports to 2026-12-31 (am). The 11 reports since 2026-12-28
+found nothing new.
 
 - **Not yet reviewed:** any [open `watch` issue](https://github.com/tenacioustuna22/small-cap-analysis/issues?q=is%3Aissue+is%3Aopen+label%3Awatch).
 - **Sources** for every figure: [BFLY_watch.md](BFLY_watch.md), under the same W item. A **\***

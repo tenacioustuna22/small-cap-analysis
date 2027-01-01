@@ -1282,6 +1282,39 @@ Prices and short interest: yfinance, unadjusted closes to 2026-12-22.
 
 Prices: yfinance (unofficial).
 
+## After the drop: 2026-12-29 to 12-31 (checked 2026-12-31)
+
+**Still no company-specific cause found.** BFLY closed 2026 at $5.11: $5.01 (12-28), $5.11 (12-29),
+$4.83 (12-30), $5.11 (12-31).
+
+- **Against ARKK it looks company-specific; against volatile small tech it doesn't.** From 12-18 to 12-31
+  BFLY is -22.7% ($6.61 to $5.11) and ARKK -3.4%. Over the same days RGTI is -25.1%, QBTS -18.9%, ABSI
+  -12.8%, IONQ -11.5% and SOUN -7.4%. BFLY is inside that range, near the bottom. We picked those names
+  (the same ones as on 12-28), so this is a hint, not a test.
+- **12-30 (-5.5%) and 12-31 (+5.8%) don't match the group:** on 12-30 IONQ rose 5.8% and RGTI slipped 0.9%;
+  on 12-31 all but ABSI fell. Over half of the 12-31 gain came in the last hour ($4.95 to $5.11). No
+  news explains either day.
+- **Rothberg didn't sell on 12-28, as far as the filings show.** A Form 4 for that day was due 12-30, and
+  EDGAR lists nothing for BFLY after the Form 4 of 12-23: no Form 4, no Form 144, no 8-K, no offering
+  document. This supports the $6.00 floor we inferred: all 14 sales in the
+  [13D/A filed 12-18](https://www.sec.gov/Archives/edgar/data/1804176/000110465926139241/xslSCHEDULE_13D_X02/primary_doc.xml) averaged $6.00 or more. The floor is still our inference.
+- **He has a lot left to sell:** the 13D/A shows 18,037,232 Class B shares as of 12-18. Less the 314,705
+  sold 12-21 and 12-22, about 17.7M (our arithmetic, assuming those were all Class B). If the floor is
+  real, his selling could resume above about $6.00.
+- **The "stake reduction" article** (Kalkine Media, 2026-12-30) couldn't be opened. It most likely recycles
+  Rothberg's December sales (our guess): the same publisher group ran "Rothberg Sells 314,705 Butterfly
+  Network Shares" on 12-24, and no newer holder filing exists.
+- **Shorts didn't add in early December:** 36.4M shares, 16.9% of the float, on 2026-12-15, against 36.8M on
+  11-30. That is before the drop; the report for 12-31 will cover it.
+- **Ignore the block prints noted on 12-28.** Yahoo's figures for that day don't agree: 17.5M shares from
+  one-minute bars, 10.7M from five-minute bars, 8.3M daily. The one-minute data also shows larger prints
+  later in the day (4.5M and 3.1M), so it can't show who sold or how much.
+- **"BFLY, $32.6 Million, Twice"** (Quantisnow, 2026-12-28, not opened) most likely refers to two quarters of
+  equal revenue: $32.612M in Q2 2026 (10-Q filed 2026-07-30) and $32.598M in Q3 (10-Q filed 2026-10-29).
+  That is known, but a fair point: revenue didn't grow from Q2 to Q3.
+
+Prices, volume and short interest: yfinance (unofficial), unadjusted closes.
+
 ## Path to profitability against the comparison companies (2026-11-16)
 
 From `scripts\profitability.py`: last four quarters to 2026-09-30, against the four before, from
