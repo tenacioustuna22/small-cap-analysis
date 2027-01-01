@@ -63,6 +63,12 @@ blocked_titles = [
   # blocking its domain misses them (2026-11-22: "What Butterfly Network Buyers Were Betting On
   # Before A 104% Rally"). Only when the title names Butterfly: the words can be real sector news.
   '^(?=.*\b(Butterfly|BFLY)\b).*(betting on before|\d+(\.\d+)?% (rally|gain|surge|jump|price jump|share price|plunge|drop|decline|slide|pop|rebound|loss|bounce)|cash burn|(too much|sensibly|responsibly) debt|\b(P/S|P/E|price-to-sales|price-to-earnings)\b|fair value|intrinsic value|undervalued|overvalued|valuation check|share price momentum|narrative|revenues? tells? the story|\b(shareholders|investors|insiders|buyers) (who|have|were|are)\b.*\b(up|down|return|returns|loss|losses|gain|gains|earned|lost|betting)\b|\b(institutional|retail|individual) (investors|owners|shareholders)\b.*\b(own|hold|control)\b)',
+  # Yahoo's standing data pages for the Munich listing, and old call transcripts relisted under it
+  # (2026-12-28 to 12-31: 12 of the 21 items sent to Claude). Call transcripts under BFLY still pass.
+  '\b7JA\.MU\b',
+  # The same kind of standing quote and data page under the US ticker.
+  '^(?=.*\b(Butterfly|BFLY)\b).*(share price today|latest stock news|(interactive|live) (stock )?chart|options chain|major holders|company profile and facts|analyst ratings, estimates)',
+  '\(BFLY\) (income statement|balance sheet|cash flow)( - Yahoo Finance)?$',
 ]
 
 # ---------------------------------------------------------------- W1 Embedded deals

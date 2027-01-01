@@ -26,7 +26,12 @@ _last_request: dict[str, float] = {}
 
 
 class FeedError(RuntimeError):
-    pass
+    """A source could not be read, or only in part: `entries` holds what was read before or
+    after the failure, so one bad query doesn't lose the rest."""
+
+    def __init__(self, message: str, entries: list[Entry] | None = None):
+        super().__init__(message)
+        self.entries = entries or []
 
 
 def google_news_url(query: str, days: int = GOOGLE_NEWS_DAYS) -> str:
@@ -110,13 +115,16 @@ def earnings_entries(ticker: str, since: date) -> list[Entry]:
 
 def form_d_search_entries(queries: list[str], forms: list[str], since: date) -> list[Entry]:
     """EDGAR full-text search for filings naming any of `queries` (exact phrases), filed since
-    `since`. Each Form D found is opened (cached permanently) so the title carries the amounts."""
-    entries = []
+    `since`. Each Form D found is opened (cached permanently) so the title carries the amounts.
+    A failed query doesn't stop the others: the error raised at the end names every query that
+    failed and carries the entries found."""
+    entries, failed = [], []
     for query in queries:
         try:
             response = edgar.full_text_search(query, forms, since)
         except (edgar.EdgarError, requests.RequestException) as error:
-            raise FeedError(f"{query}: {error}") from error
+            failed.append(f"{query}: {error}")
+            continue
         for hit in news_watch.efts_hits(response, since):
             summary = ""
             if hit.form in ("D", "D/A"):
@@ -126,6 +134,8 @@ def form_d_search_entries(queries: list[str], forms: list[str], since: date) -> 
                     summary = f"amounts not read: {error}"
             title = f"{hit.form} filed {hit.filed}: {hit.filer} (names {query})"
             entries.append(Entry(f"{title}; {summary}" if summary else title, hit.index_url, hit.filed, "sec.gov"))
+    if failed:
+        raise FeedError("; ".join(failed), entries)
     return entries
 
 

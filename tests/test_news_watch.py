@@ -1,8 +1,10 @@
 from datetime import date, timedelta
 from pathlib import Path
+from types import SimpleNamespace
 
 import pytest
 
+from src import feeds
 from src import news_watch as nw
 from src.news_watch import Entry, Item
 
@@ -486,3 +488,72 @@ def test_needs_owner_takes_the_first_count_and_fails_loud():
 def test_report_summary_is_the_first_non_empty_line():
     assert nw.report_summary("\n\nBFLY: 0 significant, 0 new\n\nBFLY watch report\n") == "BFLY: 0 significant, 0 new"
     assert nw.report_summary("") == ""
+
+
+def test_bfly_blocks_quote_pages_and_munich_listing_but_not_news():
+    cfg = nw.load_config(ROOT / "research" / "BFLY" / "watch" / "BFLY_feeds.toml")
+    blocked = [
+        "Butterfly Network Inc (7JA.MU) Options Chain - Yahoo Finance",
+        "Butterfly Network Inc. R (7JA.MU) Q2 FY2026 earnings call transcript",
+        "Butterfly Network Inc (BFLY) Share Price Today, Live Chart and News",
+        "Butterfly Network, Inc. (BFLY) Latest Stock News & Headlines - Yahoo Finance",
+        "Butterfly Network, Inc. (BFLY) balance sheet",
+    ]
+    kept = [
+        "Butterfly Network, Inc. (BFLY) Q4 2026 earnings call transcript",
+        "Butterfly Network signs Embedded deal to strengthen its balance sheet",
+        "Butterfly Network (BFLY) Ends 11.8% Lower Ahead of 2027",
+        "Butterfly Network (NYSE:BFLY) Tumbles As Stake Reduction Weighs on Sentiment",
+    ]
+    for title in blocked:
+        assert any(p.search(title) for p in cfg.blocked_titles), title
+    for title in kept:
+        assert not any(p.search(title) for p in cfg.blocked_titles), title
+
+
+FORM_D_FEED = """ticker = "T"
+baseline_date = 2026-11-18
+[[source]]
+name = "Form D"
+item = "W2"
+kind = "sec_fulltext"
+queries = ["Bad", "Good"]
+forms = ["D"]
+"""
+
+
+def _search_failing_for(bad):
+    def search(query, forms, since):
+        if query == bad:
+            raise feeds.edgar.EdgarError("SEC returned HTTP 500")
+        return query
+    return search
+
+
+def _one_hit_per_query(monkeypatch):
+    monkeypatch.setattr(feeds.news_watch, "efts_hits", lambda response, since: [
+        SimpleNamespace(form="S-1", filed=date(2026, 12, 1), filer="Filer", index_url=f"https://sec.gov/{response}")
+    ])
+
+
+def test_form_d_search_goes_on_after_a_failed_query(monkeypatch):
+    _one_hit_per_query(monkeypatch)
+    monkeypatch.setattr(feeds.edgar, "full_text_search", _search_failing_for("Bad"))
+    with pytest.raises(feeds.FeedError, match="^Bad: SEC returned HTTP 500$") as caught:
+        feeds.form_d_search_entries(["First", "Bad", "Last"], ["D"], date(2026, 11, 18))
+    assert [e.url for e in caught.value.entries] == ["https://sec.gov/First", "https://sec.gov/Last"]
+
+
+def test_check_keeps_what_was_found_when_part_of_a_source_fails(monkeypatch, tmp_path):
+    from scripts import watch_check
+
+    feeds_file = tmp_path / "T_feeds.toml"
+    feeds_file.write_text(FORM_D_FEED, encoding="utf-8")
+    monkeypatch.setattr(watch_check, "paths", lambda t: {
+        "feeds": feeds_file, "seen": tmp_path / "seen.csv", "state": tmp_path / "state.json"})
+    _one_hit_per_query(monkeypatch)
+    monkeypatch.setattr(feeds.edgar, "full_text_search", _search_failing_for("Bad"))
+    waiting, failures = watch_check.check("T", "now", False, date(2026, 12, 2))
+    assert [r["url"] for r in waiting] == ["https://sec.gov/Good"]
+    assert list(failures) == ["Form D"]
+    assert len(nw.load_seen(tmp_path / "seen.csv")) == 1

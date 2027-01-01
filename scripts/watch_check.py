@@ -140,6 +140,7 @@ def check(ticker: str, mode: str, dry_run: bool, today: date) -> tuple[list[dict
                 found += news_watch.to_items(entries_for(source, config), source, config)
         except feeds.FeedError as error:
             failures[name] = str(error)
+            found += news_watch.to_items(error.entries, source, config)  # what was read despite it
             record = state.setdefault("failures", {}).setdefault(name, {"count": 0, "since": str(today)})
             record["count"] += 1
             record["last_error"] = str(error)
