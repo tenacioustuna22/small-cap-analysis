@@ -7,5 +7,11 @@
       "window": 60
     }
   },
-  "failures": {}
+  "failures": {
+    "EDGAR: Form D naming a partner": {
+      "count": 1,
+      "last_error": "Bridge Neurotech: SEC returned HTTP 500 for https://efts.sec.gov/LATEST/search-index?q=%22Bridge+Neurotech%22&forms=D&dateRange=custom&startdt=2026-11-18&enddt=2027-01-02; Mendaera: SEC returned HTTP 500 for https://efts.sec.gov/LATEST/search-index?q=%22Mendaera%22&forms=D&dateRange=custom&startdt=2026-11-18&enddt=2027-01-02; Forest Neurotech: SEC returned HTTP 500 for https://efts.sec.gov/LATEST/search-index?q=%22Forest+Neurotech%22&forms=D&dateRange=custom&startdt=2026-11-18&enddt=2027-01-02",
+      "since": "2027-01-02"
+    }
+  }
 }
